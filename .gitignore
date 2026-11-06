@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+*.apk
+expo-env.d.ts
+build.log
+metro.log

@@ -1,0 +1,69 @@
+// Source of truth for colour, type, spacing, radius and motion.
+// Palette name: Paper and Moss. Never hard-code these values in screens.
+// TODO: no error colour chosen yet. Pick a muted clay and check it reaches 4.5:1 on both backgrounds.
+
+export const colors = {
+  light: {
+    bg: '#F6F1E7',
+    surface: '#FBF8F1',
+    surfaceVariant: '#EFE8DA',
+    text: '#2A2622',
+    text2: '#5E564C',
+    accent: '#3F6246',
+    onAccent: '#FFFFFF',
+    outline: '#8A8173',
+    // used in the reference mocks, not in the original palette table
+    border: '#E4DCCB',
+    track: '#DDD3C0',
+    accentContainer: '#DCE6DA',
+  },
+  dark: {
+    bg: '#15130F',
+    surface: '#1D1A15',
+    surfaceVariant: '#26221C',
+    text: '#E8E2D6',
+    text2: '#B3AA9B',
+    accent: '#9CC3A0',
+    onAccent: '#10200F',
+    outline: '#7A7266',
+    border: '#2E2A23',
+    track: '#3A352C',
+    accentContainer: '#2B3A2D',
+  },
+} as const;
+
+export const fonts = {
+  serif: 'Newsreader', // quotes and reader body
+  sans: 'Inter', // everything else
+} as const;
+
+// sizes in sp, lineHeight in sp
+export const type = {
+  quoteHero: { size: 30, line: 38, family: 'serif' },
+  readerBody: { size: 18, line: 29, family: 'serif', min: 15, max: 26 },
+  ui: { size: 16, line: 24, family: 'sans' },
+  label: { size: 14, line: 20, family: 'sans' },
+  caption: { size: 12, line: 16, family: 'sans' },
+} as const;
+
+export const radius = {
+  quoteCard: 28,
+  button: 16,
+  row: 16,
+  pill: 24,
+} as const;
+
+export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+
+export const touch = {
+  min: 48, // dp, every tappable thing
+  mainButton: 56,
+} as const;
+
+export const motion = {
+  microMs: 120, // 100 to 150
+  componentMs: 300, // 250 to 350
+  breathe: { inMs: 4000, outMs: 6000 },
+} as const;
+
+export type Scheme = keyof typeof colors;

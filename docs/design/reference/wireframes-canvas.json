@@ -1,0 +1,26 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-06T12:50:00Z" },
+  "title": "Enough wireframes",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "1. Today", "is_interactive": false },
+    "Deck.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "2. Quote deck" },
+    "Read.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "3. Read player" },
+    "Recall.dc.html": { "x": 0, "y": 1300, "w": 390, "h": 844, "title": "4. Recall" },
+    "Urge.dc.html": { "x": 470, "y": 1300, "w": 390, "h": 844, "title": "5. Urge sheet" },
+    "Done.dc.html": { "x": 940, "y": 1300, "w": 390, "h": 844, "title": "6. Done for today" }
+  },
+  "order": ["Main.dc.html", "Deck.dc.html", "Read.dc.html", "Recall.dc.html", "Urge.dc.html", "Done.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -260, "text": "Enough: daily loop wireframes", "kind": "title1", "maxW": 1330 },
+    "n1": { "x": 0, "y": 880, "w": 390, "size": "s", "text": "Today: one primary button. The ring shows minutes, not a streak. The urge button is always one tap away and sits above the tab bar." },
+    "n2": { "x": 470, "y": 880, "w": 390, "size": "s", "text": "Deck: one card at a time, a visible counter, a hard stop at the daily number. Next and Save are buttons, swipe is optional." },
+    "n3": { "x": 940, "y": 880, "w": 390, "size": "s", "text": "Read: the length is shown before you start. Highlight and save are in the bottom bar. The self-written line at the end is optional." },
+    "n4": { "x": 0, "y": 2180, "w": 390, "size": "s", "text": "Recall: you write what you remember first, then reveal the answer, then rate yourself. The three rating buttons only appear after the answer is shown." },
+    "n5": { "x": 470, "y": 2180, "w": 390, "size": "s", "text": "Urge sheet: a 10-second pause with a visible countdown, then three choices. Close is always available and every choice is logged." },
+    "n6": { "x": 940, "y": 2180, "w": 390, "size": "s", "text": "Done: the main button closes the app. Reading more is a small text link, not a button, and nothing new is promised." }
+  },
+  "designSystems": []
+}

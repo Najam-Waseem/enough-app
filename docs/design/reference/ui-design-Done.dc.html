@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Done for today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F1E7; color: #2A2622; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; padding: 32px 24px 36px 24px">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="#3F6246" stroke-width="6"/><path d="M32 49l11 11 21-23" fill="none" stroke="#3F6246" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="margin-top: 28px; font-family: 'Newsreader', Georgia, serif; font-size: 36px; line-height: 44px; font-weight: 400">That's enough for today.</div>
+<div style="margin-top: 12px; max-width: 280px; font-size: 16px; line-height: 24px; color: #5E564C">You read 14 minutes, saved 2 quotes and recalled 3 items.</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<button style="width: 100%; height: 56px; border: 0; border-radius: 16px; background: #3F6246; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; font-weight: 600">Close the app</button>
+<button style="height: 48px; border: 0; background: transparent; color: #5E564C; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; text-decoration: underline">Read more anyway</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

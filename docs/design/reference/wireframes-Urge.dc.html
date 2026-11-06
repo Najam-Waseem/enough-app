@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Urge sheet wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f4f4f2; color: #333333; font-family: system-ui, sans-serif; display: flex; flex-direction: column; justify-content: flex-end">
+<div style="flex: 1; background: #d9d9d4; opacity: 0.6"></div>
+<div style="box-sizing: border-box; background: #fbfbf9; border-radius: 28px 28px 0 0; border: 1px solid #b8b8b2; padding: 28px 24px 32px 24px; display: flex; flex-direction: column; align-items: center">
+<div style="font-size: 20px; font-weight: 700">Take a breath first</div>
+<div style="margin-top: 6px; font-size: 14px; color: #6b6b66; text-align: center">The urge usually passes. You can scroll after this if you still want to.</div>
+<div style="margin-top: 24px; width: 120px; height: 120px; box-sizing: border-box; border: 8px solid #cfcfca; border-radius: 60px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700">8</div>
+<div style="margin-top: 8px; font-size: 12px; color: #6b6b66">seconds</div>
+<div style="margin-top: 24px; width: 100%; display: flex; flex-direction: column; gap: 10px">
+<button style="height: 52px; border: 0; border-radius: 12px; background: #4a4a46; color: #ffffff; font-size: 16px; font-weight: 600; font-family: inherit">Read for one minute</button>
+<button style="height: 52px; border: 1px solid #4a4a46; border-radius: 12px; background: transparent; color: #333333; font-size: 16px; font-weight: 600; font-family: inherit">Breathe for a minute</button>
+<button style="height: 52px; border: 1px solid #b8b8b2; border-radius: 12px; background: transparent; color: #333333; font-size: 16px; font-family: inherit">Close the app</button>
+</div>
+<button style="margin-top: 8px; height: 44px; border: 0; background: transparent; font-size: 14px; color: #6b6b66; font-family: inherit">Skip the pause</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

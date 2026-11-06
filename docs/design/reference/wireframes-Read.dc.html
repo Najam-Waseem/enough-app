@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Read player wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f4f4f2; color: #333333; font-family: system-ui, sans-serif; display: flex; flex-direction: column; padding: 32px 24px 0 24px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button style="height: 44px; border: 0; background: transparent; font-size: 15px; color: #333333; font-family: inherit; padding: 0">Back</button>
+<div style="font-size: 13px; color: #6b6b66">5-minute read</div>
+<div style="width: 44px"></div>
+</div>
+<div style="height: 3px; background: #d9d9d4; border-radius: 2px"><div style="width: 30%; height: 3px; background: #4a4a46; border-radius: 2px"></div></div>
+<div style="margin-top: 28px; font-size: 24px; font-weight: 700; line-height: 1.25">Read title goes here, up to two lines</div>
+<div style="margin-top: 8px; font-size: 13px; color: #6b6b66">About 750 words. Source: public-domain text</div>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 100%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 97%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 100%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 90%"></div>
+<div style="height: 12px; background: #b9b9b3; border-radius: 4px; width: 100%"></div>
+<div style="height: 12px; background: #b9b9b3; border-radius: 4px; width: 76%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 100%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 94%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 99%"></div>
+<div style="height: 12px; background: #d9d9d4; border-radius: 4px; width: 55%"></div>
+</div>
+<div style="margin-top: 14px; font-size: 12px; color: #6b6b66">Darker lines are a highlight</div>
+<div style="flex: 1"></div>
+<div style="height: 64px; margin: 0 -24px; border-top: 1px solid #b8b8b2; background: #eeeeea; display: flex; align-items: center; justify-content: space-around; font-size: 14px">
+<button style="height: 44px; border: 0; background: transparent; font-size: 14px; color: #333333; font-family: inherit">Highlight</button>
+<button style="height: 44px; border: 0; background: transparent; font-size: 14px; color: #333333; font-family: inherit">Save</button>
+<button style="height: 44px; border: 0; background: transparent; font-size: 14px; color: #333333; font-family: inherit">Text size</button>
+<button style="height: 44px; border: 0; background: #4a4a46; border-radius: 10px; padding: 0 16px; font-size: 14px; color: #ffffff; font-family: inherit">Finish</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

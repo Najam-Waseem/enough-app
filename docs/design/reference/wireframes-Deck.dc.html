@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quote deck wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f4f4f2; color: #333333; font-family: system-ui, sans-serif; display: flex; flex-direction: column; padding: 32px 24px 28px 24px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button style="height: 44px; border: 0; background: transparent; font-size: 15px; color: #333333; font-family: inherit; padding: 0">Close</button>
+<div style="font-size: 14px; font-weight: 700">4 of 10</div>
+<div style="width: 44px"></div>
+</div>
+<div style="height: 4px; background: #d9d9d4; border-radius: 2px; margin-top: 4px"><div style="width: 40%; height: 4px; background: #4a4a46; border-radius: 2px"></div></div>
+<div style="flex: 1; margin: 28px 0; box-sizing: border-box; border: 1px solid #b8b8b2; border-radius: 24px; background: #fbfbf9; padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 12px; color: #6b6b66; letter-spacing: 0.04em">STOICISM</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="height: 14px; background: #d9d9d4; border-radius: 4px; width: 100%"></div>
+<div style="height: 14px; background: #d9d9d4; border-radius: 4px; width: 92%"></div>
+<div style="height: 14px; background: #d9d9d4; border-radius: 4px; width: 96%"></div>
+<div style="height: 14px; background: #d9d9d4; border-radius: 4px; width: 60%"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 15px; font-weight: 600">Author name</div>
+<div style="font-size: 13px; color: #6b6b66">Work, book and section</div>
+</div>
+</div>
+<div style="display: flex; gap: 12px">
+<button style="flex: 1; height: 52px; border: 1px solid #4a4a46; border-radius: 12px; background: transparent; font-size: 15px; font-weight: 600; font-family: inherit; color: #333333">Save</button>
+<button style="flex: 1; height: 52px; border: 0; border-radius: 12px; background: #4a4a46; font-size: 15px; font-weight: 600; font-family: inherit; color: #ffffff">Next</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
