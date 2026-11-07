@@ -1,6 +1,6 @@
 import { getDb } from '../db';
 
-export type ItemKind = 'quote_shown' | 'read_done' | 'deck_done';
+export type ItemKind = 'quote_shown' | 'read_done' | 'deck_done' | 'recall_done';
 
 // ref_ids of `kind` logged on dates in [from, to).
 export async function idsBetween(kind: ItemKind, from: string, to: string): Promise<string[]> {

@@ -1,0 +1,10 @@
+{
+  "_note": "Journal prompts. One sentence, second person, no guilt (docs/content-spec.md).",
+  "prompts": [
+    { "id": "p001", "kind": "journal", "text": "What is one thing from today you want to remember?" },
+    { "id": "p002", "kind": "journal", "text": "What did you do today with the time you didn't spend scrolling?" },
+    { "id": "p003", "kind": "journal", "text": "What did you notice today that you might have missed?" },
+    { "id": "p004", "kind": "journal", "text": "What would make tomorrow a little easier?" },
+    { "id": "p005", "kind": "journal", "text": "What are you glad you read or heard today?" }
+  ]
+}

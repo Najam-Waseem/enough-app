@@ -1,5 +1,5 @@
-import { LADDER_DAYS, nextDue, nextStep } from './recallLadder';
-import { addDays, weekStart } from './dates';
+import { applyRating, LADDER_DAYS, nextDue, nextStep } from './recallLadder';
+import { addDays, dayNumber, weekStart } from './dates';
 
 describe('recall ladder', () => {
   it('got moves up one step and stops at the top', () => {
@@ -39,5 +39,20 @@ describe('dates', () => {
 
   it('addDays goes backwards too', () => {
     expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+  });
+});
+
+describe('applyRating', () => {
+  it('got moves up and schedules the next ladder gap from today', () => {
+    expect(applyRating(0, 'got', '2026-11-08')).toEqual({ step: 1, due: '2026-11-11' });
+  });
+  it('partly keeps the step and repeats its gap', () => {
+    expect(applyRating(2, 'partly', '2026-11-08')).toEqual({ step: 2, due: '2026-11-15' });
+  });
+  it('again goes back to step 1 and is due tomorrow', () => {
+    expect(applyRating(5, 'again', '2026-11-08')).toEqual({ step: 0, due: '2026-11-09' });
+  });
+  it('dayNumber counts whole days', () => {
+    expect(dayNumber('2026-11-09') - dayNumber('2026-11-08')).toBe(1);
   });
 });

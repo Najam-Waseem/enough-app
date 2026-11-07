@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
-import { useToday } from '@/hooks/useToday';
+import { afterStep, useToday } from '@/hooks/useToday';
 import { readById, type Read } from '@/data/repos/reads';
 import { logItem } from '@/data/repos/sessions';
+import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, space, type } from '@/ui/tokens';
+import { fonts, radius, space, type } from '@/ui/tokens';
 
 // shortcut: renders "# Title" plus plain paragraphs only; swap for a markdown renderer if reads need more.
 function parse(md: string) {
@@ -22,9 +23,11 @@ export default function ReadScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const today = useToday();
   const [read, setRead] = useState<Read | null | undefined>(undefined);
+  const [marked, setMarked] = useState<string[]>([]);
 
   useEffect(() => {
     readById(id).then(setRead).catch(() => setRead(null));
+    highlightAnchors(id).then(setMarked).catch(console.error);
   }, [id]);
 
   if (read === undefined || !today) return <Screen />;
@@ -38,10 +41,12 @@ export default function ReadScreen() {
   const { title, paragraphs } = parse(read.body_md);
   const finish = async () => {
     await logItem(today.plan.date, 'read_done', read.id, read.duration_min);
-    const step = today.steps.find((s) => s.href === `/read/${read.id}`);
-    const othersDone = today.steps.every((s) => s === step || s.done);
-    if (othersDone) router.replace('/done');
-    else router.back();
+    afterStep(today, read.duration_min === 1 ? 'oneMin' : 'fiveMin');
+  };
+  const toggle = async (k: number) => {
+    const anchor = `p${k}`;
+    const on = await toggleHighlight(read.id, anchor, paragraphs[k], today.plan.date);
+    setMarked(on ? [...marked, anchor] : marked.filter((a) => a !== anchor));
   };
 
   return (
@@ -57,12 +62,22 @@ export default function ReadScreen() {
             {title}
           </Text>
         )}
-        <Text style={[styles.meta, { color: c.text2 }]}>About {read.word_count} words</Text>
-        {paragraphs.map((p, k) => (
-          <Text key={k} style={[styles.para, { color: c.text }]}>
-            {p}
-          </Text>
-        ))}
+        <Text style={[styles.meta, { color: c.text2 }]}>About {read.word_count} words. Tap a paragraph to highlight it.</Text>
+        {paragraphs.map((p, k) => {
+          const on = marked.includes(`p${k}`);
+          return (
+            <Pressable
+              key={k}
+              accessibilityRole="button"
+              accessibilityLabel={`${on ? 'Remove highlight from' : 'Highlight'} paragraph ${k + 1}`}
+              accessibilityState={{ selected: on }}
+              onPress={() => toggle(k).catch(console.error)}
+              style={[styles.para, on && { backgroundColor: c.accentContainer }]}
+            >
+              <Text style={[styles.body, { color: c.text }]}>{p}</Text>
+            </Pressable>
+          );
+        })}
         <View style={styles.end}>
           <Button label="Finish" onPress={finish} />
         </View>
@@ -75,9 +90,10 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   spacer: { width: 48 },
   kind: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
-  content: { gap: space.lg, paddingBottom: space.xl },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
-  meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  para: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  content: { gap: space.sm, paddingBottom: space.xl },
+  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
+  meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line, marginBottom: space.md },
+  para: { borderRadius: radius.row, padding: space.sm, marginHorizontal: -space.sm },
+  body: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   end: { marginTop: space.lg },
 });

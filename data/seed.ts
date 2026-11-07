@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import quoteSeed from '../content/quotes.seed.json';
 import readSeed from '../content/reads.seed.json';
+import promptSeed from '../content/prompts.seed.json';
 
 // INSERT OR IGNORE: safe on every launch, never overwrites existing rows.
 export async function seedContent(db: SQLiteDatabase) {
@@ -21,6 +22,9 @@ export async function seedContent(db: SQLiteDatabase) {
          VALUES (?,?,?,?,?,?,?,?,?)`,
         r.id, r.kind, r.duration_min, r.word_count, r.body_md, null, 'original', 'claude', 0,
       );
+    }
+    for (const p of promptSeed.prompts) {
+      await tx.runAsync('INSERT OR IGNORE INTO prompts (id, kind, text) VALUES (?,?,?)', p.id, p.kind, p.text);
     }
   });
 }

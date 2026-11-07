@@ -1,13 +1,14 @@
 import { useCallback, useState } from 'react';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { addDays, localDate } from '@/core/dates';
 import { DEFAULT_SETTINGS, NO_REPEAT_DAYS, planToday, type Plan } from '@/core/sessionPlanner';
 import { deckQuotes, type Quote } from '@/data/repos/quotes';
 import { allReads, type Read } from '@/data/repos/reads';
 import { idsBetween, itemsOn } from '@/data/repos/sessions';
+import { dueCards, type CardRef } from '@/data/repos/srs';
 
-export type Step = { key: 'deck' | 'oneMin' | 'fiveMin'; title: string; detail: string; done: boolean; href: string };
-export type Today = { plan: Plan<Quote, Read, never>; steps: Step[]; doneCount: number; allDone: boolean };
+export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall'; title: string; detail: string; done: boolean; href: string };
+export type Today = { plan: Plan<Quote, Read, CardRef>; steps: Step[]; doneCount: number; allDone: boolean };
 
 // Recomputes the plan on every focus. The planner is deterministic, so this is stable all day.
 export function useToday(): Today | null {
@@ -18,15 +19,16 @@ export function useToday(): Today | null {
       let live = true;
       (async () => {
         const date = localDate();
-        const [quotes, recentQuoteIds, reads, seenReadIds, items] = await Promise.all([
+        const [quotes, recentQuoteIds, reads, seenReadIds, cards, items] = await Promise.all([
           deckQuotes(),
           idsBetween('quote_shown', addDays(date, -NO_REPEAT_DAYS), date),
           allReads(),
           idsBetween('read_done', '0000-00-00', date),
+          dueCards(date),
           itemsOn(date),
         ]);
-        // shortcut: no recall cards until M5 writes srs_cards; settings table arrives with the Settings screen.
-        const plan = planToday<Quote, Read, never>(date, DEFAULT_SETTINGS, { quotes, recentQuoteIds, reads, seenReadIds, cards: [] });
+        // shortcut: default settings until the Settings screen has a settings table to read.
+        const plan = planToday<Quote, Read, CardRef>(date, DEFAULT_SETTINGS, { quotes, recentQuoteIds, reads, seenReadIds, cards });
         const has = (kind: string, id: string) => items.some((i) => i.kind === kind && i.ref_id === id);
 
         const steps: Step[] = [];
@@ -36,6 +38,10 @@ export function useToday(): Today | null {
           steps.push({ key: 'oneMin', title: 'One-minute read', detail: '1 min', done: has('read_done', plan.oneMin.id), href: `/read/${plan.oneMin.id}` });
         if (plan.fiveMin)
           steps.push({ key: 'fiveMin', title: 'Five-minute read', detail: '5 min', done: has('read_done', plan.fiveMin.id), href: `/read/${plan.fiveMin.id}` });
+        // Rating moves a card's due date, so "done" is a logged marker, not "nothing is due".
+        const recallDone = has('recall_done', 'recall');
+        if (plan.recall.length > 0 || recallDone)
+          steps.push({ key: 'recall', title: 'Recall', detail: `${plan.recall.length} due`, done: recallDone, href: '/recall' });
 
         const doneCount = steps.filter((s) => s.done).length;
         if (live) setToday({ plan, steps, doneCount, allDone: steps.length > 0 && doneCount === steps.length });
@@ -47,4 +53,10 @@ export function useToday(): Today | null {
   );
 
   return today;
+}
+
+// After finishing a step: the Done screen if it was the last one, otherwise back to Today.
+export function afterStep(today: Today, key: Step['key']) {
+  if (today.steps.every((s) => s.key === key || s.done)) router.replace('/done');
+  else router.back();
 }

@@ -13,3 +13,9 @@ export function nextStep(step: number, rating: Rating): number {
 export function nextDue(from: string, step: number): string {
   return addDays(from, LADDER_DAYS[step]);
 }
+
+// The new step and due date after rating a card on `today`.
+export function applyRating(step: number, rating: Rating, today: string): { step: number; due: string } {
+  const s = nextStep(step, rating);
+  return { step: s, due: nextDue(today, s) };
+}

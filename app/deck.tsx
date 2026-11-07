@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
-import { useToday } from '@/hooks/useToday';
+import { afterStep, useToday } from '@/hooks/useToday';
 import { logItem } from '@/data/repos/sessions';
+import { saveQuote, savedQuoteIds } from '@/data/repos/saved';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { fonts, radius, space, type } from '@/ui/tokens';
@@ -13,6 +14,7 @@ export default function Deck() {
   const { c } = useTheme();
   const today = useToday();
   const [i, setI] = useState(0);
+  const [saved, setSaved] = useState<string[]>([]);
   const quotes = today?.plan.quotes ?? [];
   const q = quotes[i];
 
@@ -20,14 +22,16 @@ export default function Deck() {
     if (today && q) logItem(today.plan.date, 'quote_shown', q.id).catch(console.error);
   }, [today, q]);
 
+  useEffect(() => {
+    savedQuoteIds().then(setSaved).catch(console.error);
+  }, []);
+
   if (!today || !q) return <Screen />;
   const last = i === quotes.length - 1;
 
   const finish = async () => {
     await logItem(today.plan.date, 'deck_done', 'deck');
-    const othersDone = today.steps.every((s) => s.key === 'deck' || s.done);
-    if (othersDone) router.replace('/done');
-    else router.back();
+    afterStep(today, 'deck');
   };
 
   return (
@@ -58,12 +62,25 @@ export default function Deck() {
         <Text style={[styles.author, { color: c.text }]}>{q.author}</Text>
       </View>
 
-      <Button label={last ? 'Finish' : 'Next'} onPress={last ? finish : () => setI(i + 1)} />
+      <View style={styles.actions}>
+        <Button
+          label={saved.includes(q.id) ? 'Saved' : 'Save'}
+          variant="outline"
+          flex
+          disabled={saved.includes(q.id)}
+          onPress={() => {
+            setSaved([...saved, q.id]);
+            saveQuote(q.id, today.plan.date).catch(console.error);
+          }}
+        />
+        <Button label={last ? 'Finish' : 'Next'} flex onPress={last ? finish : () => setI(i + 1)} />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  actions: { flexDirection: 'row', gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   spacer: { width: 48 },
   count: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
