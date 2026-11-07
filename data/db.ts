@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { migrations } from './migrations';
-import { seedQuotes } from './seed';
+import { seedContent } from './seed';
 
 let opened: Promise<SQLite.SQLiteDatabase> | null = null;
 
@@ -16,7 +16,7 @@ export function getDb(): Promise<SQLite.SQLiteDatabase> {
         await tx.execAsync(`PRAGMA user_version = ${v + 1}`);
       });
     }
-    await seedQuotes(db);
+    await seedContent(db);
     return db;
   })();
   return opened;

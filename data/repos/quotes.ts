@@ -1,7 +1,13 @@
 import { getDb } from '../db';
 
-export async function countQuotes(): Promise<number> {
+export type Quote = { id: string; text: string; author: string; work_id: string | null; locator: string; status: string };
+
+// Release builds take verified quotes only (docs/content-spec.md). Dev builds also take unchecked ones.
+export async function deckQuotes(): Promise<Quote[]> {
   const db = await getDb();
-  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM quotes');
-  return row?.n ?? 0;
+  const statuses = __DEV__ ? ['verified', 'paraphrase', 'unchecked'] : ['verified', 'paraphrase'];
+  return db.getAllAsync<Quote>(
+    `SELECT id, text, author, work_id, locator, status FROM quotes WHERE status IN (${statuses.map(() => '?').join(',')})`,
+    ...statuses,
+  );
 }

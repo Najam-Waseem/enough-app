@@ -1,16 +1,79 @@
-import { useEffect, useState } from 'react';
-import { countQuotes } from '@/data/repos/quotes';
+import { StyleSheet, Text, View } from 'react-native';
+import { router, type Href } from 'expo-router';
+import { useTheme } from '@/hooks/useTheme';
+import { useToday } from '@/hooks/useToday';
 import { Body, Screen } from '@/ui/components/Screen';
+import { Button } from '@/ui/components/Button';
+import { ProgressRing } from '@/ui/components/ProgressRing';
+import { Row } from '@/ui/components/Row';
+import { fonts, space, type } from '@/ui/tokens';
 
 export default function Today() {
-  const [count, setCount] = useState<number | null>(null);
-  useEffect(() => {
-    countQuotes().then(setCount).catch(() => setCount(0));
-  }, []);
+  const { c } = useTheme();
+  const today = useToday();
+  if (!today) return <Screen />;
+
+  const { plan, steps, doneCount, allDone } = today;
+  const next = steps.find((s) => !s.done);
+  const hero = plan.quotes[0];
+  const dateLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
-    <Screen title="Today">
-      <Body>{count === null ? ' ' : `${count} quotes are ready.`}</Body>
+    <Screen>
+      <Text style={[styles.date, { color: c.text2 }]}>{dateLabel}</Text>
+      {hero && (
+        <View accessible accessibilityLabel={`Quote by ${hero.author}: ${hero.text}`} style={styles.hero}>
+          <Text style={[styles.quote, { color: c.text }]}>{hero.text}</Text>
+          <Text style={[styles.meta, { color: c.text2 }]}>
+            {hero.author}
+            {hero.work_id ? `, ${hero.work_id}` : ''}
+          </Text>
+        </View>
+      )}
+
+      {steps.length === 0 ? (
+        <Body>Nothing is planned for today. That's enough for today.</Body>
+      ) : (
+        <>
+          <View style={styles.progress}>
+            <ProgressRing done={doneCount} total={steps.length} />
+            <View>
+              <Text style={[styles.progressTitle, { color: c.text }]}>
+                {doneCount} of {steps.length} done
+              </Text>
+              <Text style={[styles.meta, { color: c.text2 }]}>
+                {allDone ? 'You have finished today.' : `${steps.length - doneCount} left today`}
+              </Text>
+            </View>
+          </View>
+
+          <Button
+            label={allDone ? 'Finish today' : doneCount === 0 ? 'Start today' : 'Continue today'}
+            onPress={() => router.push((allDone ? '/done' : next!.href) as Href)}
+          />
+
+          <View style={styles.rows}>
+            {steps.map((s) => (
+              <Row
+                key={s.key}
+                title={s.title}
+                detail={s.done ? 'Done' : s.detail}
+                onPress={s.done ? undefined : () => router.push(s.href as Href)}
+              />
+            ))}
+          </View>
+        </>
+      )}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  date: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
+  hero: { gap: space.md, marginBottom: space.md },
+  quote: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
+  progress: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginVertical: space.sm },
+  progressTitle: { fontFamily: fonts.sansStrong, fontSize: type.ui.size, lineHeight: type.ui.line },
+  rows: { gap: space.sm, marginTop: space.sm },
+});

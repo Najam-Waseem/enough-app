@@ -35,6 +35,7 @@ export const colors = {
 export const fonts = {
   serif: 'Newsreader', // quotes and reader body
   sans: 'Inter', // everything else
+  sansStrong: 'Inter-SemiBold', // buttons, labels that need weight 600
 } as const;
 
 // sizes in sp, lineHeight in sp

@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Newsreader_400Regular } from '@expo-google-fonts/newsreader';
-import { Inter_400Regular } from '@expo-google-fonts/inter';
+import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { getDb } from '@/data/db';
 import { useTheme } from '@/hooks/useTheme';
 
@@ -16,6 +16,7 @@ export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     Newsreader: Newsreader_400Regular,
     Inter: Inter_400Regular,
+    'Inter-SemiBold': Inter_600SemiBold,
   });
   const [dbReady, setDbReady] = useState(false);
 

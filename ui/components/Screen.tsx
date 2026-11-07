@@ -4,15 +4,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/hooks/useTheme';
 import { fonts, space, type } from '@/ui/tokens';
 
-// Edge-to-edge screen with a title. Body text is plain UI text unless children say otherwise.
-export function Screen({ title, children }: { title: string; children?: ReactNode }) {
+// Edge-to-edge screen with an optional title. Pads for the status bar, and for the nav bar when `bottom`.
+export function Screen({ title, bottom, children }: { title?: string; bottom?: boolean; children?: ReactNode }) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top + space.xl }]}>
-      <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
-        {title}
-      </Text>
+    <View
+      style={[
+        styles.root,
+        { backgroundColor: c.bg, paddingTop: insets.top + space.xl, paddingBottom: bottom ? insets.bottom + space.lg : 0 },
+      ]}
+    >
+      {title && (
+        <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
+          {title}
+        </Text>
+      )}
       {children}
     </View>
   );
@@ -24,7 +31,7 @@ export function Body({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: space.lg, gap: space.md },
+  root: { flex: 1, paddingHorizontal: space.xl, gap: space.md },
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
 });

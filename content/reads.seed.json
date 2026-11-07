@@ -1,0 +1,12 @@
+{
+  "_note": "Drafted by Claude for development. human_reviewed stays false until Najam reviews it; the validator must block release while it is false.",
+  "reads": [
+    {
+      "id": "r001",
+      "kind": "1min",
+      "duration_min": 1,
+      "word_count": 152,
+      "body_md": "# The moment before the reach\n\nThere is a moment just before you pick up your phone. It is short, often less than a second, and most days you never see it. A small itch of boredom, a pause in a conversation, a task that feels hard. Then your hand is already moving.\n\nYou don't have to fight that moment. You only have to notice it. Noticing is enough to turn an automatic act into a choice, and a choice can go either way.\n\nNext time it comes, try naming what you feel in one word. Tired. Restless. Avoiding. Then decide what you want to do with the next few minutes. Sometimes the answer will still be the phone, and that is fine. Other times you will stand up, look out of a window, or finish the sentence you were writing.\n\nThe moment is small. What you do with it adds up."
+    }
+  ]
+}
