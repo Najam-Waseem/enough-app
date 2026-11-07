@@ -40,3 +40,13 @@ export async function completedDates(): Promise<string[]> {
   const rows = await db.getAllAsync<{ date: string }>('SELECT date FROM sessions WHERE completed = 1');
   return rows.map((r) => r.date);
 }
+
+// Dev builds only (Settings): clears what was shown and finished so the deck and reads come back.
+// Never touches reviews, which are kept forever.
+export async function resetHistory() {
+  const db = await getDb();
+  await db.withExclusiveTransactionAsync(async (tx) => {
+    await tx.runAsync('DELETE FROM session_items');
+    await tx.runAsync('DELETE FROM sessions');
+  });
+}
