@@ -55,7 +55,7 @@ export default function Deck() {
         <View style={styles.cardTop}>
           <Text style={[styles.kicker, { color: c.text2 }]}>{(q.work_id ?? '').toUpperCase()}</Text>
           {q.status === 'unchecked' && (
-            <Text style={[styles.pill, { color: c.text2, borderColor: c.outline }]}>Unchecked</Text>
+            <Text style={[styles.pill, { color: c.text2, borderColor: c.outline }]}>Unverified</Text>
           )}
         </View>
         <Text style={[styles.quote, { color: c.text }]}>{q.text}</Text>

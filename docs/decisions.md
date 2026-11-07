@@ -11,7 +11,8 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - Recall ladder is fixed: 1, 3, 7, 14, 30, 60, 120 days. Got = up one step, partly = hold, again = back to step 1. The review log is kept forever so FSRS can replace the ladder later.
 - Forgiving streak: low bar, 2 freezes per week, "Welcome back", never a reset-to-zero screen.
 - The planner is deterministic. A quote doesn't repeat within 14 days.
-- Content rule: public-domain only. Translations published before 1931 whose translators died before 1976. Every quote has a checked locator.
+- Content tiers (changed by Najam, 8 Nov 2026). Verified: public domain, translations published before 1931 whose translators died before 1976, with a checked locator. Modern: short quotes from living people, each with a primary source, labelled. Feed: quotes from a public feed, shown as Unverified. Nothing is called verified without a checked locator, and no locator is ever invented.
+- Network (changed by Najam, 8 Nov 2026): the app may use the internet. The quote library refreshes from a public feed at most once a week and is cached in SQLite, so the app works offline and the day's set stays stable. The news fetcher stays in v1.2.
 - Palette "Paper and Moss", Newsreader + Inter. Values are in `ui/tokens.ts`.
 - No infinite scroll, confetti, XP, red streak states, guilt copy, or analytics.
 
@@ -26,10 +27,13 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - "One a day" reminder limit, and the streak numbers (2 freezes, low bar), are my own limits.
 - Streak details (M2): weeks start Monday. A missed day uses a freeze silently. With no freeze left, the count holds and the next visit says "Welcome back". The count never goes down. Today is never a missed day.
 - With fewer fresh quotes than the deck size, the deck is smaller rather than repeating a quote.
-- Development builds let `unchecked` quotes into the deck with an "Unchecked" label so the loop can be tested. Release builds take `verified` only.
+- Unchecked feed quotes are in the deck in every build, labelled "Unverified". Disputed and misattributed quotes never are.
 
 ## Open
 
+- [ ] Modern tier: a primary source for every quote from a living person (book page, or video with timestamp). None added yet.
+- [ ] DummyJSON is a free test API and may change or disappear. The cache protects installed apps. Find a second source.
+- [ ] Feed quotes are unchecked. Rumi and the Companions are among the most misattributed names online. They show as Unverified.
 - [ ] Test every candidate RSS feed with curl from Najam's machine. None were reachable during research.
 - [ ] Book IDs, translators and edition years for the 21 starter titles other than Meditations (Gutenberg #2680).
 - [ ] Check Pakistan's current copyright term and each outlet's terms before showing news snippets.

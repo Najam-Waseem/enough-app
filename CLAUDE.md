@@ -2,7 +2,7 @@
 
 Enough is a personal Android app for one user (Najam), installed as a sideloaded APK. It replaces doom scrolling with a short, finite daily session: a quote deck, a 1-minute and a 5-minute read, spaced recall, an urge button, and (later) one capped news edition. The day ends with a "That's enough for today" screen. "Enough" is a working title.
 
-There are no accounts, no server, no sharing and no leaderboards. Everything runs on the phone and works offline, except the news fetch in v1.2.
+There are no accounts, no server, no sharing and no leaderboards. Everything runs on the phone and works offline. The only network use is the quote-library refresh and, in v1.2, the news fetch. Both cache locally.
 
 ## Where to look
 
@@ -56,7 +56,7 @@ docs/       the specs
 - Log every urge press to `urge_events` with the choice and seconds paused.
 - Database changes go in a new numbered migration. Never edit a migration that has already run.
 - Keep the review log forever. Never delete rows from `reviews`.
-- No network calls except the news fetcher (v1.2).
+- No network calls except the quote-library refresh (`data/quoteFeed.ts`) and the news fetcher (v1.2). Cache everything in SQLite so the app works offline.
 
 ## Never
 
@@ -64,7 +64,7 @@ docs/       the specs
 - Confetti, coins, XP, levels, completion sounds, or red for streak and progress states.
 - A reset-to-zero streak screen, countdown timers on streaks, guilt copy, or notification re-nags.
 - Accounts, login, analytics, crash-reporting services, or any server for user data.
-- Commercial book summaries, or text copied from Wikiquote. Ship no quote without a checked locator.
+- Commercial book summaries, or text copied from Wikiquote. Never label a quote verified without a checked locator. Feed quotes show as Unverified.
 - Invented quotes, citations, study names or library versions. If you don't know, write a TODO and add it to the open items in `docs/decisions.md`.
 - Changing a settled decision in `docs/decisions.md` without asking first.
 

@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 import { Newsreader_400Regular } from '@expo-google-fonts/newsreader';
 import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { getDb } from '@/data/db';
+import { refreshQuoteFeed } from '@/data/quoteFeed';
 import { useTheme } from '@/hooks/useTheme';
 
 SplashScreen.preventAutoHideAsync();
@@ -22,7 +23,10 @@ export default function RootLayout() {
 
   useEffect(() => {
     getDb()
-      .then(() => setDbReady(true))
+      .then(() => {
+        setDbReady(true);
+        refreshQuoteFeed().catch(() => {}); // weekly, in the background; offline is fine
+      })
       .catch((e) => {
         console.error('Database setup failed', e);
         setDbReady(true); // still show the app; screens handle missing data
