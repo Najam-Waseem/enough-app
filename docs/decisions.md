@@ -24,6 +24,9 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - Background news refresh: on app open when more than 12 hours stale. `expo-background-task` is a bonus.
 - Recall volume: 3 a day, adjustable to 10.
 - "One a day" reminder limit, and the streak numbers (2 freezes, low bar), are my own limits.
+- Streak details (M2): weeks start Monday. A missed day uses a freeze silently. With no freeze left, the count holds and the next visit says "Welcome back". The count never goes down. Today is never a missed day.
+- With fewer fresh quotes than the deck size, the deck is smaller rather than repeating a quote.
+- Development builds let `unchecked` quotes into the deck with an "Unchecked" label so the loop can be tested. Release builds take `verified` only.
 
 ## Open
 
@@ -32,6 +35,7 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - [ ] Check Pakistan's current copyright term and each outlet's terms before showing news snippets.
 - [ ] Error colour for the palette, with 4.5:1 contrast on both backgrounds.
 - [ ] Whether to build a pause overlay on other apps (needs Accessibility or Usage Access permission; not researched).
-- [ ] Jest, MMKV, NativeWind/Reanimated/Moti, expo-speech, expo-local-authentication: not researched. Verify on a dev build before relying on them.
+- [x] Jest: `jest-expo@57.0.6` with Jest 29 runs the `core/` tests on SDK 57 (M2).
+- [ ] MMKV, NativeWind/Reanimated/Moti, expo-speech, expo-local-authentication: not researched. Verify on a dev build before relying on them.
 - [ ] Whether `expo-sqlite` and Zustand behave on SDK 57 with the New Architecture.
 - [ ] Reminder reliability on Najam's phone brand (Xiaomi, Oppo and Vivo kill background apps).
