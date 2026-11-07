@@ -64,6 +64,10 @@ export default function Today() {
           </View>
         </>
       )}
+      <View style={styles.flex} />
+      <View style={styles.urge}>
+        <Button label="I want to scroll" variant="pill" onPress={() => router.push('/urge')} />
+      </View>
     </Screen>
   );
 }
@@ -76,4 +80,6 @@ const styles = StyleSheet.create({
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginVertical: space.sm },
   progressTitle: { fontFamily: fonts.sansStrong, fontSize: type.ui.size, lineHeight: type.ui.line },
   rows: { gap: space.sm, marginTop: space.sm },
+  flex: { flex: 1 },
+  urge: { marginBottom: space.lg },
 });
