@@ -4,11 +4,12 @@ export type Settings = { deckSize: number; recallCap: number };
 export const DEFAULT_SETTINGS: Settings = { deckSize: 10, recallCap: 3 };
 export const RECALL_CAP_MAX = 10;
 export const NO_REPEAT_DAYS = 14;
-// About half the deck comes from quotes whose wording has been checked, so they are not lost among the feed's.
-export const CHECKED_SHARE = 0.5;
+// About half the deck comes from the hand-picked tier, so those quotes are not lost among the feed's.
+export const CURATED_SHARE = 0.5;
 
 type HasId = { id: string };
-type QuoteLike = HasId & { status?: string };
+// feed: came from the public feed (SQLite gives 0 or 1). Everything else is hand-picked.
+type QuoteLike = HasId & { feed?: boolean | number };
 type ReadLike = HasId & { duration_min: number };
 type CardLike = { id: number; due: string };
 
@@ -32,10 +33,10 @@ export function planToday<Q extends QuoteLike, R extends ReadLike, C extends Car
   const fresh = byId(input.quotes).filter((q) => !recent.has(q.id));
   // A smaller deck beats a repeat: the no-repeat rule is settled.
   const size = Math.max(0, s.deckSize);
-  const checked = shuffle(fresh.filter((q) => q.status !== 'unchecked'), rng);
-  const unchecked = shuffle(fresh.filter((q) => q.status === 'unchecked'), rng);
-  const takeChecked = Math.min(checked.length, Math.max(Math.ceil(size * CHECKED_SHARE), size - unchecked.length));
-  const quotes = shuffle([...checked.slice(0, takeChecked), ...unchecked.slice(0, size - takeChecked)], rng);
+  const curated = shuffle(fresh.filter((q) => !q.feed), rng);
+  const feed = shuffle(fresh.filter((q) => !!q.feed), rng);
+  const takeCurated = Math.min(curated.length, Math.max(Math.ceil(size * CURATED_SHARE), size - feed.length));
+  const quotes = shuffle([...curated.slice(0, takeCurated), ...feed.slice(0, size - takeCurated)], rng);
 
   const seen = new Set(input.seenReadIds);
   const unseen = byId(input.reads).filter((r) => !seen.has(r.id));

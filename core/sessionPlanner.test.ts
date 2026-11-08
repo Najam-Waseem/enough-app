@@ -83,10 +83,10 @@ describe('session planner', () => {
   });
 });
 
-describe('checked quotes get a share of the deck', () => {
+describe('hand-picked quotes get a share of the deck', () => {
   const mix = (checked: number, unchecked: number) => [
-    ...Array.from({ length: checked }, (_, i) => ({ id: `c${i}`, status: 'verified' })),
-    ...Array.from({ length: unchecked }, (_, i) => ({ id: `u${i}`, status: 'unchecked' })),
+    ...Array.from({ length: checked }, (_, i) => ({ id: `c${i}` })),
+    ...Array.from({ length: unchecked }, (_, i) => ({ id: `u${i}`, feed: 1 })),
   ];
   const count = (qs: { id: string }[], p: string) => qs.filter((q) => q.id.startsWith(p)).length;
 

@@ -13,6 +13,7 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - The planner is deterministic. A quote doesn't repeat within 14 days.
 - Content tiers (changed by Najam, 8 Nov 2026). Verified: public domain, translations published before 1931 whose translators died before 1976, with a checked locator. Modern: short quotes from living people, each with a primary source, labelled. Feed: quotes from a public feed, shown as Unverified. Nothing is called verified without a checked locator, and no locator is ever invented.
 - Network (changed by Najam, 8 Nov 2026): the app may use the internet. The quote library refreshes from a public feed at most once a week and is cached in SQLite, so the app works offline and the day's set stays stable. The news fetcher stays in v1.2.
+- Attributed tier (Najam, 8 Nov 2026): well-known lines credited to founders, athletes and others, written from memory with no source checked, are allowed as long as they show as Unverified. 27 added in content/quotes.attributed.json. The deck takes about half its cards from the hand-picked tier (verified, attributed and the Stoic seeds) and the rest from the feed.
 - Palette "Paper and Moss", Newsreader + Inter. Values are in `ui/tokens.ts`.
 - No infinite scroll, confetti, XP, red streak states, guilt copy, or analytics.
 

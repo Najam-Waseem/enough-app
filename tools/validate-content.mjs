@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { normalize, pageText } from './pageText.mjs';
 
-const FILES = ['content/quotes.seed.json', 'content/quotes.modern.json'];
+const FILES = ['content/quotes.seed.json', 'content/quotes.modern.json', 'content/quotes.attributed.json'];
 const STATUSES = ['unchecked', 'verified', 'paraphrase', 'disputed', 'misattributed'];
 const online = process.argv.includes('--online');
 const errors = [];
