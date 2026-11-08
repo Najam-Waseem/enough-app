@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { afterStep, useToday } from '@/hooks/useToday';
@@ -52,14 +52,16 @@ export default function Deck() {
         accessibilityLabel={`Quote by ${q.author}: ${q.text}`}
         style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}
       >
-        <View style={styles.cardTop}>
-          <Text style={[styles.kicker, { color: c.text2 }]}>{(q.work_id ?? '').toUpperCase()}</Text>
-          {q.status === 'unchecked' && (
-            <Text style={[styles.pill, { color: c.text2, borderColor: c.outline }]}>Unverified</Text>
-          )}
-        </View>
-        <Text style={[styles.quote, { color: c.text }]}>{q.text}</Text>
-        <Text style={[styles.author, { color: c.text }]}>{q.author}</Text>
+        <ScrollView contentContainerStyle={styles.cardBody}>
+          <View style={styles.cardTop}>
+            <Text style={[styles.kicker, { color: c.text2 }]}>{(q.work_id ?? '').toUpperCase()}</Text>
+            {q.status === 'unchecked' && (
+              <Text style={[styles.pill, { color: c.text2, borderColor: c.outline }]}>Unverified</Text>
+            )}
+          </View>
+          <Text style={[styles.quote, { color: c.text }]}>{q.text}</Text>
+          <Text style={[styles.author, { color: c.text }]}>{q.author}</Text>
+        </ScrollView>
       </View>
 
       <View style={styles.actions}>
@@ -90,10 +92,10 @@ const styles = StyleSheet.create({
     marginVertical: space.xl,
     borderWidth: 1,
     borderRadius: radius.quoteCard,
-    paddingVertical: space.xxl,
-    paddingHorizontal: space.xl,
-    justifyContent: 'space-between',
+    overflow: 'hidden',
   },
+  // A long quote at a large text size scrolls inside the card instead of spilling out of it.
+  cardBody: { flexGrow: 1, justifyContent: 'space-between', gap: space.lg, paddingVertical: space.xxl, paddingHorizontal: space.xl },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.sm },
   kicker: { fontFamily: fonts.sansStrong, fontSize: type.caption.size, lineHeight: type.caption.line, letterSpacing: 1 },
   pill: {

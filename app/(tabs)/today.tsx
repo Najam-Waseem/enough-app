@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useToday } from '@/hooks/useToday';
@@ -20,6 +20,7 @@ export default function Today() {
 
   return (
     <Screen>
+      <ScrollView style={styles.flex} contentContainerStyle={styles.scroll}>
       <Text style={[styles.date, { color: c.text2 }]}>{dateLabel}</Text>
       {hero && (
         <View accessible accessibilityLabel={`Quote by ${hero.author}: ${hero.text}`} style={styles.hero}>
@@ -64,7 +65,7 @@ export default function Today() {
           </View>
         </>
       )}
-      <View style={styles.flex} />
+      </ScrollView>
       <View style={styles.urge}>
         <Button label="I want to scroll" variant="pill" onPress={() => router.push('/urge')} />
       </View>
@@ -81,5 +82,6 @@ const styles = StyleSheet.create({
   progressTitle: { fontFamily: fonts.sansStrong, fontSize: type.ui.size, lineHeight: type.ui.line },
   rows: { gap: space.sm, marginTop: space.sm },
   flex: { flex: 1 },
+  scroll: { gap: space.md, paddingBottom: space.lg },
   urge: { marginBottom: space.lg },
 });

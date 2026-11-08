@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useNavigation, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useToday } from '@/hooks/useToday';
@@ -46,7 +46,7 @@ export default function Urge() {
 
   return (
     <Screen bottom>
-      <View style={styles.center}>
+      <ScrollView contentContainerStyle={styles.center}>
         <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
           Take a breath first
         </Text>
@@ -62,7 +62,7 @@ export default function Urge() {
           <Text style={[styles.number, { color: c.accent }]}>{left}</Text>
           <Text style={[styles.body, { color: c.text2 }]}>seconds</Text>
         </View>
-      </View>
+      </ScrollView>
 
       <View style={styles.choices}>
         {oneMin && (
@@ -86,7 +86,7 @@ export default function Urge() {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: 'center', gap: space.lg },
+  center: { flexGrow: 1, justifyContent: 'center', gap: space.lg },
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
   count: { alignItems: 'center', marginTop: space.xl },

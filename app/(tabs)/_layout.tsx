@@ -1,3 +1,4 @@
+import { Text } from 'react-native';
 import { Tabs } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
@@ -33,6 +34,12 @@ export default function TabsLayout() {
           options={{
             title: t.title,
             tabBarAccessibilityLabel: t.title,
+            // Capped so four labels still fit side by side at the largest text size.
+            tabBarLabel: ({ color }) => (
+              <Text maxFontSizeMultiplier={1.2} style={{ color, fontFamily: fonts.sans, fontSize: type.caption.size }}>
+                {t.title}
+              </Text>
+            ),
             tabBarIcon: ({ color, size }) => <MaterialIcons name={t.icon} color={color} size={size} />,
           }}
         />

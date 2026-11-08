@@ -8,7 +8,7 @@ import { logItem } from '@/data/repos/sessions';
 import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, radius, space, type } from '@/ui/tokens';
+import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 // shortcut: renders "# Title" plus plain paragraphs only; swap for a markdown renderer if reads need more.
 function parse(md: string) {
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   content: { gap: space.sm, paddingBottom: space.xl },
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line, marginBottom: space.md },
-  para: { borderRadius: radius.row, padding: space.sm, marginHorizontal: -space.sm },
+  para: { borderRadius: radius.row, padding: space.sm, marginHorizontal: -space.sm, minHeight: touch.min, justifyContent: 'center' },
   body: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   end: { marginTop: space.lg },
 });
