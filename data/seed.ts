@@ -10,10 +10,15 @@ import promptSeed from '../content/prompts.seed.json';
 export async function seedContent(db: SQLiteDatabase) {
   await db.withExclusiveTransactionAsync(async (tx) => {
     for (const q of [...quoteSeed.quotes, ...modernSeed.quotes, ...attributedSeed.quotes]) {
+      // Hand-picked quotes follow the bundled files, so a corrected quote reaches phones that already have it.
       await tx.runAsync(
-        `INSERT OR IGNORE INTO quotes
+        `INSERT INTO quotes
          (id, text, author, work_id, locator, translator, edition_year, categories, status, verified_against, license)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+         VALUES (?,?,?,?,?,?,?,?,?,?,?)
+         ON CONFLICT(id) DO UPDATE SET text = excluded.text, author = excluded.author, work_id = excluded.work_id,
+           locator = excluded.locator, translator = excluded.translator, edition_year = excluded.edition_year,
+           categories = excluded.categories, status = excluded.status,
+           verified_against = excluded.verified_against, license = excluded.license`,
         q.id, q.text, q.author, q.work, q.locator, q.translator, q.edition_year,
         JSON.stringify(q.categories), q.status, q.verified_against, q.license,
       );

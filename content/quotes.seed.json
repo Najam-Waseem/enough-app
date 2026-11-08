@@ -1,15 +1,172 @@
 {
-  "_note": "Wording written from memory. Every item is 'unchecked' until compared with the exact translation named in verified_against. The validator must fail release builds while any item is 'unchecked'.",
+  "_note": "Stoic and transcendentalist seeds. q001, q002, q005, q006, q007, q010 and q011 were checked on 8 Nov 2026 against the Project Gutenberg text named in verified_against; the original wording from memory was a modern paraphrase or joined two passages, so the text now follows the book. q003, q004, q008 and q009 are still unchecked.",
   "quotes": [
-    { "id": "q001", "text": "You have power over your mind, not outside events. Realize this, and you will find strength.", "author": "Marcus Aurelius", "work": "Meditations", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q002", "text": "The happiness of your life depends upon the quality of your thoughts.", "author": "Marcus Aurelius", "work": "Meditations", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q003", "text": "It is not that we have a short time to live, but that we waste a lot of it.", "author": "Seneca", "work": "On the Shortness of Life", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic", "time"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q004", "text": "Men are disturbed not by things, but by the views which they take of them.", "author": "Epictetus", "work": "Enchiridion", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q005", "text": "The mass of men lead lives of quiet desperation.", "author": "Henry David Thoreau", "work": "Walden", "locator": "Economy", "translator": null, "edition_year": null, "categories": ["philosophy"], "status": "unchecked", "verified_against": "TODO", "license": "public domain, original English" },
-    { "id": "q006", "text": "Nothing can bring you peace but yourself.", "author": "Ralph Waldo Emerson", "work": "Self-Reliance", "locator": "TODO", "translator": null, "edition_year": null, "categories": ["philosophy"], "status": "unchecked", "verified_against": "TODO", "license": "public domain, original English" },
-    { "id": "q007", "text": "Waste no more time arguing what a good man should be. Be one.", "author": "Marcus Aurelius", "work": "Meditations", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q008", "text": "We suffer more often in imagination than in reality.", "author": "Seneca", "work": "Letters to Lucilius", "locator": "TODO", "translator": "TODO", "edition_year": null, "categories": ["stoic", "mind"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q009", "text": "The unexamined life is not worth living.", "author": "Socrates", "work": "Apology (Plato)", "locator": "38a", "translator": "TODO", "edition_year": null, "categories": ["philosophy"], "status": "unchecked", "verified_against": "TODO", "license": "TODO" },
-    { "id": "q010", "text": "Our life is frittered away by detail. Simplify, simplify.", "author": "Henry David Thoreau", "work": "Walden", "locator": "Where I Lived, and What I Lived For", "translator": null, "edition_year": null, "categories": ["philosophy", "attention"], "status": "unchecked", "verified_against": "TODO", "license": "public domain, original English" }
+    {
+      "id": "q001",
+      "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Book VIII, section 47",
+      "translator": "George Long",
+      "edition_year": 1862,
+      "categories": [
+        "stoic"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: George Long's translation, Project Gutenberg #15877. Year (1862) and Long's death (1879) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q002",
+      "text": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Book V, section 16",
+      "translator": "George Long",
+      "edition_year": 1862,
+      "categories": [
+        "stoic"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: George Long's translation, Project Gutenberg #15877. Year (1862) and Long's death (1879) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q003",
+      "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": "TODO",
+      "translator": "TODO",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "time"
+      ],
+      "status": "unchecked",
+      "verified_against": "TODO",
+      "license": "TODO"
+    },
+    {
+      "id": "q004",
+      "text": "Men are disturbed not by things, but by the views which they take of them.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "TODO",
+      "translator": "TODO",
+      "edition_year": null,
+      "categories": [
+        "stoic"
+      ],
+      "status": "unchecked",
+      "verified_against": "TODO",
+      "license": "TODO"
+    },
+    {
+      "id": "q005",
+      "text": "The mass of men lead lives of quiet desperation.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "chapter \"Economy\"",
+      "translator": null,
+      "edition_year": 1854,
+      "categories": [
+        "transcendentalist"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Year (1854) and death (1862) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q006",
+      "text": "Nothing can bring you peace but yourself.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Self-Reliance",
+      "locator": "essay \"Self-Reliance\", final paragraph",
+      "translator": null,
+      "edition_year": 1841,
+      "categories": [
+        "transcendentalist"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "license": "public domain: Project Gutenberg #2944, Essays: First Series. Year (1841) and death (1882) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q007",
+      "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Book X, section 16",
+      "translator": "George Long",
+      "edition_year": 1862,
+      "categories": [
+        "stoic"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: George Long's translation, Project Gutenberg #15877. Year (1862) and Long's death (1879) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q008",
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "locator": "TODO",
+      "translator": "TODO",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "mind"
+      ],
+      "status": "unchecked",
+      "verified_against": "TODO",
+      "license": "TODO"
+    },
+    {
+      "id": "q009",
+      "text": "The unexamined life is not worth living.",
+      "author": "Socrates",
+      "work": "Apology (Plato)",
+      "locator": "38a",
+      "translator": "TODO",
+      "edition_year": null,
+      "categories": [
+        "philosophy"
+      ],
+      "status": "unchecked",
+      "verified_against": "TODO",
+      "license": "TODO"
+    },
+    {
+      "id": "q010",
+      "text": "Our life is frittered away by detail.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "chapter \"Where I Lived, and What I Lived For\"",
+      "translator": null,
+      "edition_year": 1854,
+      "categories": [
+        "transcendentalist"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Year (1854) and death (1862) are from memory, not in the Gutenberg text"
+    },
+    {
+      "id": "q011",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "translator": null,
+      "edition_year": 1854,
+      "categories": [
+        "transcendentalist"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Year (1854) and death (1862) are from memory, not in the Gutenberg text",
+      "text": "Simplify, simplify.",
+      "locator": "chapter \"Where I Lived, and What I Lived For\""
+    }
   ]
 }
