@@ -31,7 +31,7 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 
 ## Open
 
-- [ ] Modern tier: a primary source for every quote from a living person (book page, or video with timestamp). None added yet.
+- [ ] Modern tier has 18 quotes (Rowling, Winfrey, Gates, Zuckerberg from Harvard transcripts; Hamilton and Ronaldo from news reports). Still to add, each with a source I can read: David Goggins (no readable primary text found yet), Steve Jobs (Stanford transcript refuses automated reads), Jeff Bezos (Princeton transcript refuses automated reads), Warren Buffett letters, tech founders, more athletes. The 10 Stoic seeds stay and are still unchecked: verify them against Meditations, the Enchiridion and Seneca (public domain).
 - [ ] DummyJSON is a free test API and may change or disappear. The cache protects installed apps. Find a second source.
 - [ ] Feed quotes are unchecked. Rumi and the Companions are among the most misattributed names online. They show as Unverified.
 - [ ] Test every candidate RSS feed with curl from Najam's machine. None were reachable during research.

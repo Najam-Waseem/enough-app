@@ -82,3 +82,31 @@ describe('session planner', () => {
     expect(planToday('2026-11-06', { ...DEFAULT_SETTINGS, recallCap: 0 }, input()).recall).toHaveLength(0);
   });
 });
+
+describe('checked quotes get a share of the deck', () => {
+  const mix = (checked: number, unchecked: number) => [
+    ...Array.from({ length: checked }, (_, i) => ({ id: `c${i}`, status: 'verified' })),
+    ...Array.from({ length: unchecked }, (_, i) => ({ id: `u${i}`, status: 'unchecked' })),
+  ];
+  const count = (qs: { id: string }[], p: string) => qs.filter((q) => q.id.startsWith(p)).length;
+
+  it('takes half from each when both are plentiful', () => {
+    const plan = planToday('2026-11-06', DEFAULT_SETTINGS, input({ quotes: mix(30, 500) }));
+    expect(plan.quotes).toHaveLength(10);
+    expect(count(plan.quotes, 'c')).toBe(5);
+  });
+
+  it('fills from checked when unchecked run short, and the other way round', () => {
+    const a = planToday('2026-11-06', DEFAULT_SETTINGS, input({ quotes: mix(20, 2) }));
+    expect([count(a.quotes, 'c'), count(a.quotes, 'u')]).toEqual([8, 2]);
+    const b = planToday('2026-11-06', DEFAULT_SETTINGS, input({ quotes: mix(3, 50) }));
+    expect([count(b.quotes, 'c'), count(b.quotes, 'u')]).toEqual([3, 7]);
+  });
+
+  it('stays deterministic for the same date', () => {
+    const q = mix(30, 500);
+    expect(ids(planToday('2026-11-06', DEFAULT_SETTINGS, input({ quotes: q })).quotes)).toEqual(
+      ids(planToday('2026-11-06', DEFAULT_SETTINGS, input({ quotes: [...q].reverse() })).quotes),
+    );
+  });
+});

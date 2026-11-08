@@ -4,12 +4,15 @@ export type Settings = { deckSize: number; recallCap: number };
 export const DEFAULT_SETTINGS: Settings = { deckSize: 10, recallCap: 3 };
 export const RECALL_CAP_MAX = 10;
 export const NO_REPEAT_DAYS = 14;
+// About half the deck comes from quotes whose wording has been checked, so they are not lost among the feed's.
+export const CHECKED_SHARE = 0.5;
 
 type HasId = { id: string };
+type QuoteLike = HasId & { status?: string };
 type ReadLike = HasId & { duration_min: number };
 type CardLike = { id: number; due: string };
 
-export type PlanInput<Q extends HasId, R extends ReadLike, C extends CardLike> = {
+export type PlanInput<Q extends QuoteLike, R extends ReadLike, C extends CardLike> = {
   quotes: Q[]; // quotes allowed in the deck
   recentQuoteIds: string[]; // shown in the NO_REPEAT_DAYS before today (not today)
   reads: R[];
@@ -19,7 +22,7 @@ export type PlanInput<Q extends HasId, R extends ReadLike, C extends CardLike> =
 
 export type Plan<Q, R, C> = { date: string; quotes: Q[]; oneMin: R | null; fiveMin: R | null; recall: C[] };
 
-export function planToday<Q extends HasId, R extends ReadLike, C extends CardLike>(
+export function planToday<Q extends QuoteLike, R extends ReadLike, C extends CardLike>(
   date: string,
   s: Settings,
   input: PlanInput<Q, R, C>,
@@ -28,7 +31,11 @@ export function planToday<Q extends HasId, R extends ReadLike, C extends CardLik
   const recent = new Set(input.recentQuoteIds);
   const fresh = byId(input.quotes).filter((q) => !recent.has(q.id));
   // A smaller deck beats a repeat: the no-repeat rule is settled.
-  const quotes = shuffle(fresh, rng).slice(0, Math.max(0, s.deckSize));
+  const size = Math.max(0, s.deckSize);
+  const checked = shuffle(fresh.filter((q) => q.status !== 'unchecked'), rng);
+  const unchecked = shuffle(fresh.filter((q) => q.status === 'unchecked'), rng);
+  const takeChecked = Math.min(checked.length, Math.max(Math.ceil(size * CHECKED_SHARE), size - unchecked.length));
+  const quotes = shuffle([...checked.slice(0, takeChecked), ...unchecked.slice(0, size - takeChecked)], rng);
 
   const seen = new Set(input.seenReadIds);
   const unseen = byId(input.reads).filter((r) => !seen.has(r.id));

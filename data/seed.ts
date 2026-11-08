@@ -1,12 +1,13 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import quoteSeed from '../content/quotes.seed.json';
+import modernSeed from '../content/quotes.modern.json';
 import readSeed from '../content/reads.seed.json';
 import promptSeed from '../content/prompts.seed.json';
 
 // INSERT OR IGNORE: safe on every launch, never overwrites existing rows.
 export async function seedContent(db: SQLiteDatabase) {
   await db.withExclusiveTransactionAsync(async (tx) => {
-    for (const q of quoteSeed.quotes) {
+    for (const q of [...quoteSeed.quotes, ...modernSeed.quotes]) {
       await tx.runAsync(
         `INSERT OR IGNORE INTO quotes
          (id, text, author, work_id, locator, translator, edition_year, categories, status, verified_against, license)
