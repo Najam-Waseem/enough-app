@@ -27,3 +27,30 @@ describe('parseFeed', () => {
     expect(parseFeed(undefined)).toEqual([]);
   });
 });
+
+import { fixCase } from './quoteFeed';
+
+describe('fixCase', () => {
+  it('turns Title Case into sentence case', () => {
+    expect(fixCase(['Intellectuals Solve Problems, Geniuses Prevent Them.'])).toEqual(['Intellectuals solve problems, geniuses prevent them.']);
+  });
+
+  it('keeps words other quotes capitalise mid-sentence, with possessives', () => {
+    const out = fixCase(['Trust in God and be patient.', 'Rely on God when you are tired.', "Trust In God's Plan And Be Patient With Everything Always."]);
+    expect(out[2]).toBe("Trust in God's plan and be patient with everything always.");
+  });
+
+  it('keeps I and I\'m, and capitalises each sentence start', () => {
+    expect(fixCase(["Whatever I Do Today I Will Do Well. Then I'm Resting Always Tonight."])).toEqual(["Whatever I do today I will do well. Then I'm resting always tonight."]);
+  });
+
+  it('one stray capital elsewhere does not make a common word a name', () => {
+    const out = fixCase(['What Is The Meaning of it?', 'See the sky and the sea.', 'Hold the line and the door.', 'Keep Calm And Carry On Through Every Storm.']);
+    expect(out[3]).toBe('Keep calm and carry on through every storm.');
+  });
+
+  it('leaves normal quotes alone', () => {
+    const normal = ['Be the change you seek.', 'Nothing can bring you peace but yourself.', 'The Bay of Bengal is hit by cyclones.'];
+    expect(fixCase(normal)).toEqual(normal);
+  });
+});

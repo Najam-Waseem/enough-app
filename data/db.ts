@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { migrations } from './migrations';
-import { seedContent } from './seed';
+import { fixFeedCase, seedContent } from './seed';
 
 let opened: Promise<SQLite.SQLiteDatabase> | null = null;
 
@@ -17,6 +17,7 @@ export function getDb(): Promise<SQLite.SQLiteDatabase> {
       });
     }
     await seedContent(db);
+    await fixFeedCase(db);
     return db;
   })();
   return opened;

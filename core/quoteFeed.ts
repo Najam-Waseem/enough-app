@@ -19,5 +19,60 @@ export function parseFeed(json: unknown): FeedQuote[] {
     seen.add(text);
     out.push({ id: `f${id}`, text, author: who });
   }
-  return out;
+  const fixed = fixCase(out.map((q) => q.text));
+  return out.map((q, i) => ({ ...q, text: fixed[i] }));
+}
+
+const WORD = /[A-Za-z][A-Za-z']*/g;
+const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+
+function startsSentence(text: string, index: number): boolean {
+  const before = text.slice(0, index).replace(/[\s"'(\-–—]+$/, '');
+  return before === '' || /[.!?]$/.test(before);
+}
+
+// Always capitalised. Found by scanning the real feed for names that only appeared in Title Case quotes.
+const KNOWN_NAMES = [
+  'god', 'allah', 'lord', 'jesus', 'christ', 'christian', 'christians', 'christianity', 'islam', 'muslim', 'muslims',
+  'bible', 'quran', 'buddha', 'jew', 'jews', 'jewish', 'european', 'american', 'americans', 'america', 'english',
+  'irish', 'british', 'french', 'german', 'greek', 'roman', 'indian', 'india', 'chinese',
+];
+
+// Title Case: nearly every word of four letters or more starts with a capital.
+function isTitleCase(text: string): boolean {
+  const words = (text.match(WORD) ?? []).filter((w) => w.length >= 4);
+  return words.length >= 3 && words.filter((w) => /^[A-Z]/.test(w)).length / words.length >= 0.8;
+}
+
+// The feed has some quotes in Title Case. Convert those to sentence case, and leave the rest alone.
+// shortcut: names are learned from the other quotes (words they capitalise mid-sentence, like God or India),
+// so a name that only appears in Title Case quotes is lowercased. Fix by hand if one shows up.
+export function fixCase(texts: string[]): string[] {
+  // A word is a name when the other quotes capitalise it at least twice, and 90% of the time, mid-sentence.
+  const caps = new Map<string, number>();
+  const lows = new Map<string, number>();
+  for (const t of texts) {
+    if (isTitleCase(t)) continue;
+    t.replace(WORD, (w, i: number) => {
+      const base = w.split("'")[0];
+      if (base === 'I' || startsSentence(t, i)) return w;
+      const m = /^[A-Z]/.test(base) ? caps : lows;
+      m.set(base.toLowerCase(), (m.get(base.toLowerCase()) ?? 0) + 1);
+      return w;
+    });
+  }
+  const proper = new Set<string>(KNOWN_NAMES);
+  for (const [k, n] of caps) if (n >= 2 && n / (n + (lows.get(k) ?? 0)) >= 0.9) proper.add(k);
+
+  return texts.map((t) =>
+    !isTitleCase(t)
+      ? t
+      : t.replace(WORD, (w, i: number) => {
+          const [base, ...rest] = w.split("'");
+          const tail = rest.length ? "'" + rest.join("'").toLowerCase() : '';
+          if (base === 'I' || (base.length > 1 && base === base.toUpperCase())) return base + tail;
+          if (proper.has(base.toLowerCase())) return cap(base) + tail;
+          return (startsSentence(t, i) ? cap(base) : base.toLowerCase()) + tail;
+        }),
+  );
 }
