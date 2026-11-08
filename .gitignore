@@ -7,3 +7,4 @@ ios/
 expo-env.d.ts
 build.log
 metro.log
+build-release.log
