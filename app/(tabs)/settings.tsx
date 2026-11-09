@@ -13,6 +13,7 @@ import { backupFileName, parseBackup } from '@/core/backup';
 import { exportBackup, restoreBackup } from '@/data/exportImport';
 import { readBackupFile, saveBackupFile } from '@/services/backupFile';
 import { changePref, loadPrefsIntoStore } from '@/services/prefs';
+import { sendTestReminder } from '@/services/reminder';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -42,6 +43,14 @@ export default function Settings() {
   const setPref = async <K extends keyof Prefs>(name: K, value: Prefs[K]) => {
     const result = await changePref(name, value);
     if (name === 'reminder') setReminderNote(result === 'denied' ? NOTIFICATIONS_OFF : '');
+  };
+  const testReminder = async () => {
+    try {
+      setReminderNote((await sendTestReminder()) === 'sent' ? 'A test reminder will arrive in a few seconds.' : NOTIFICATIONS_OFF);
+    } catch (e) {
+      console.error(e);
+      setReminderNote("The test reminder couldn't be sent.");
+    }
   };
   const exportIt = async () => {
     try {
@@ -109,6 +118,7 @@ export default function Settings() {
             <Chip key={m} label={reminderLabel(m)} on={prefs.reminder === m} onPress={() => void setPref('reminder', m)} />
           ))}
         </View>
+        <Button label="Send a test reminder" variant="outline" onPress={() => void testReminder()} />
         {reminderNote !== '' && <Body>{reminderNote}</Body>}
 
         <Text style={head}>Theme</Text>
