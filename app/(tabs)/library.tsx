@@ -1,9 +1,58 @@
+import { useCallback, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { router, useFocusEffect, type Href } from 'expo-router';
+import { useTheme } from '@/hooks/useTheme';
+import library from '@/content/books/library.json';
+import { allPositions, type Position } from '@/data/repos/library';
 import { Body, Screen } from '@/ui/components/Screen';
+import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
+// Public-domain books you can read on the phone. Tapping one opens it where you stopped.
 export default function Library() {
+  const { c } = useTheme();
+  const [positions, setPositions] = useState<Record<string, Position>>({});
+  useFocusEffect(
+    useCallback(() => {
+      allPositions().then(setPositions).catch(console.error);
+    }, []),
+  );
+
   return (
     <Screen title="Library">
-      <Body>Your books will be here.</Body>
+      <ScrollView contentContainerStyle={styles.list}>
+        <Body>Public-domain books, stored on your phone.</Body>
+        {library.books.map((b) => {
+          const pos = positions[b.id];
+          const where = pos ? b.chapters[pos.chapter]?.title : null;
+          const words = b.chapters.reduce((n, ch) => n + ch.words, 0);
+          return (
+            <Pressable
+              key={b.id}
+              accessibilityRole="button"
+              accessibilityLabel={`${b.title}, ${b.author}${where ? `. Continue at ${where}` : ''}`}
+              onPress={() => router.push(`/book/${b.id}` as Href)}
+              style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}
+            >
+              <Text style={[styles.title, { color: c.text }]}>{b.title}</Text>
+              <Text style={[styles.meta, { color: c.text2 }]}>
+                {b.author}
+                {b.translator ? `, translated by ${b.translator}` : ''}
+              </Text>
+              <Text style={[styles.meta, { color: c.text2 }]}>
+                {b.chapters.length > 1 ? `${b.chapters.length} chapters, ` : ''}about {Math.round(words / 200)} minutes
+                {where ? `. Continue at ${where}.` : ''}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  list: { gap: space.sm, paddingBottom: space.xl },
+  card: { minHeight: touch.mainButton, borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.xs },
+  title: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
+});

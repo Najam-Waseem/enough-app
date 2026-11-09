@@ -2,37 +2,21 @@
 // according to content/reads.spec.json and writes content/reads.excerpts.json.
 // A spec entry: { id, kind: "1min" | "5min", title, book: "b001", start: "exact opening words", locator }.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { bodyText, paragraphsOf, wordCount } from './gutenberg.mjs';
 
 const TARGET = { '1min': { duration: 1, words: 150, min: 110, max: 210 }, '5min': { duration: 5, words: 750, min: 600, max: 900 } };
 const books = JSON.parse(readFileSync('content/books.seed.json', 'utf8')).books;
 const specs = JSON.parse(readFileSync('content/reads.spec.json', 'utf8')).reads;
 
 const sentenceSplit = /(?<=[.!?]["”’']?)\s+(?=["“‘']?[A-Z])/;
-const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
 const cache = new Map();
 // Curly and straight quotes count as the same when looking for the start, so the spec can use plain ones.
 const plain = (x) => x.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
-// Paragraphs of the book's own text, with page markers, footnote letters and italics marks removed.
+// Paragraphs of the book's own text (cleaned by tools/gutenberg.mjs), cached per book.
 function paragraphs(book) {
-  if (cache.has(book.id)) return cache.get(book.id);
-  const pg = /pg(\d+)\.txt/.exec(book.source_url)[1];
-  let t = readFileSync(`tools/.cache/pg${pg}.txt`, 'utf8').replace(/\r/g, '');
-  t = t.slice(t.indexOf('\n', t.indexOf('*** START OF')) + 1, t.indexOf('*** END OF'));
-  const paras = t
-    .split(/\n\s*\n/)
-    .map((p) =>
-      p
-        .replace(/\{\d+\}/g, ' ')
-        .replace(/\[Illustration[^\]]*\]|\[(?:[A-Z]|\d+)\]/g, '')
-        .replace(/_/g, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .map((p) => (book.id === 'b001' ? p.replace(/^\d{1,2}\.\s+/, '') : book.id === 'b005' ? p.replace(/^[IVXLC]+\.\s+/, '') : p))
-    .filter((p) => p && !/^[IVXLC]+\.?$/.test(p) && !(p === p.toUpperCase() && wordCount(p) < 12));
-  cache.set(book.id, paras);
-  return paras;
+  if (!cache.has(book.id)) cache.set(book.id, paragraphsOf(bodyText(/pg(\d+)\.txt/.exec(book.source_url)[1]), book.id));
+  return cache.get(book.id);
 }
 
 function cut(spec) {

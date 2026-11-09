@@ -1,0 +1,220 @@
+{
+  "books": [
+    {
+      "id": "b001",
+      "title": "Thoughts of Marcus Aurelius Antoninus (Meditations)",
+      "author": "Marcus Aurelius",
+      "translator": "George Long",
+      "chapters": [
+        {
+          "title": "Book I",
+          "words": 3405
+        },
+        {
+          "title": "Book II",
+          "words": 2386
+        },
+        {
+          "title": "Book III",
+          "words": 2868
+        },
+        {
+          "title": "Book IV",
+          "words": 4417
+        },
+        {
+          "title": "Book V",
+          "words": 4478
+        },
+        {
+          "title": "Book VI",
+          "words": 4560
+        },
+        {
+          "title": "Book VII",
+          "words": 4601
+        },
+        {
+          "title": "Book VIII",
+          "words": 4662
+        },
+        {
+          "title": "Book IX",
+          "words": 4520
+        },
+        {
+          "title": "Book X",
+          "words": 5186
+        },
+        {
+          "title": "Book XI",
+          "words": 4234
+        },
+        {
+          "title": "Book XII",
+          "words": 3424
+        }
+      ]
+    },
+    {
+      "id": "b002",
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "translator": null,
+      "chapters": [
+        {
+          "title": "Economy",
+          "words": 25546
+        },
+        {
+          "title": "Where I Lived, and What I Lived For",
+          "words": 6079
+        },
+        {
+          "title": "Reading",
+          "words": 3766
+        },
+        {
+          "title": "Sounds",
+          "words": 5697
+        },
+        {
+          "title": "Solitude",
+          "words": 3432
+        },
+        {
+          "title": "Visitors",
+          "words": 4746
+        },
+        {
+          "title": "The Bean-Field",
+          "words": 3871
+        },
+        {
+          "title": "The Village",
+          "words": 2020
+        },
+        {
+          "title": "The Ponds",
+          "words": 9156
+        },
+        {
+          "title": "Baker Farm",
+          "words": 2553
+        },
+        {
+          "title": "Higher Laws",
+          "words": 4206
+        },
+        {
+          "title": "Brute Neighbors",
+          "words": 4789
+        },
+        {
+          "title": "House-Warming",
+          "words": 10395
+        },
+        {
+          "title": "Winter Animals",
+          "words": 3634
+        },
+        {
+          "title": "The Pond in Winter",
+          "words": 5205
+        },
+        {
+          "title": "Spring",
+          "words": 6628
+        },
+        {
+          "title": "Conclusion",
+          "words": 13951
+        }
+      ]
+    },
+    {
+      "id": "b010",
+      "title": "Narrative of the Life of Frederick Douglass",
+      "author": "Frederick Douglass",
+      "translator": null,
+      "chapters": [
+        {
+          "title": "Preface",
+          "words": 4433
+        },
+        {
+          "title": "Chapter I",
+          "words": 2040
+        },
+        {
+          "title": "Chapter II",
+          "words": 2008
+        },
+        {
+          "title": "Chapter III",
+          "words": 1448
+        },
+        {
+          "title": "Chapter IV",
+          "words": 1569
+        },
+        {
+          "title": "Chapter V",
+          "words": 1654
+        },
+        {
+          "title": "Chapter VI",
+          "words": 1279
+        },
+        {
+          "title": "Chapter VII",
+          "words": 2456
+        },
+        {
+          "title": "Chapter VIII",
+          "words": 1786
+        },
+        {
+          "title": "Chapter IX",
+          "words": 2029
+        },
+        {
+          "title": "Chapter X",
+          "words": 12752
+        },
+        {
+          "title": "Chapter XI",
+          "words": 5266
+        },
+        {
+          "title": "Appendix",
+          "words": 1873
+        }
+      ]
+    },
+    {
+      "id": "b004",
+      "title": "The Enchiridion",
+      "author": "Epictetus",
+      "translator": "Thomas Wentworth Higginson",
+      "chapters": [
+        {
+          "title": "The Enchiridion",
+          "words": 7087
+        }
+      ]
+    },
+    {
+      "id": "b011",
+      "title": "Abraham Lincoln's Second Inaugural Address",
+      "author": "Abraham Lincoln",
+      "translator": null,
+      "chapters": [
+        {
+          "title": "Second Inaugural Address",
+          "words": 696
+        }
+      ]
+    }
+  ]
+}
