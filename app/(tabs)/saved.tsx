@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { listEntries, type Entry } from '@/data/repos/journal';
 import { listHighlights, listSavedQuotes, type SavedHighlight, type SavedQuote } from '@/data/repos/saved';
@@ -32,6 +32,7 @@ export default function Saved() {
   return (
     <Screen title="Saved">
       <Button label="Write in your journal" variant="outline" onPress={() => router.push('/journal')} />
+      <Button label="Your week" variant="outline" onPress={() => router.push('/review' as Href)} />
       <ScrollView contentContainerStyle={styles.list}>
         {empty && <Body>Nothing saved yet.</Body>}
 
