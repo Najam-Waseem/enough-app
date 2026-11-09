@@ -1,0 +1,188 @@
+{
+  "_note": "Books that reads are cut from. Source text from Project Gutenberg; sha256 is of the file as downloaded on 9 Nov 2026.",
+  "books": [
+    {
+      "id": "b001",
+      "title": "Thoughts of Marcus Aurelius Antoninus (Meditations)",
+      "author": "Marcus Aurelius",
+      "translator": "George Long",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "sha256": "6584df7e90d6035eece30d8028527290bf2508076963ee0376cb41db9cf88d5b",
+      "categories": [
+        "stoic"
+      ]
+    },
+    {
+      "id": "b002",
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "translator": null,
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "sha256": "2d9a76a2e3e8195c69430516ebd33c4d0757a53ad432ff6186b7b794e6fe99f9",
+      "categories": [
+        "transcendentalist"
+      ]
+    },
+    {
+      "id": "b003",
+      "title": "Essays: First Series",
+      "author": "Ralph Waldo Emerson",
+      "translator": null,
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #2944. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "sha256": "5d9d28c12da8bd9aaf3043e9a2d08fbd46116efd5a3736490a393599aef6d278",
+      "categories": [
+        "transcendentalist"
+      ]
+    },
+    {
+      "id": "b004",
+      "title": "The Enchiridion",
+      "author": "Epictetus",
+      "translator": "Thomas Wentworth Higginson",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "sha256": "15a09ebd7f782cb64390459a29555140d86fb07f168675d41088a717978c3e4f",
+      "categories": [
+        "stoic"
+      ]
+    },
+    {
+      "id": "b005",
+      "title": "Minor Dialogues, with the Dialogue on Clemency",
+      "author": "Seneca",
+      "translator": "Aubrey Stewart",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "sha256": "ff92ddd84505a319d6346113900312315ab58e0ff46570fdb808c5995c5a483b",
+      "categories": [
+        "stoic"
+      ]
+    },
+    {
+      "id": "b006",
+      "title": "Apology",
+      "author": "Plato",
+      "translator": "Benjamin Jowett",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #1656. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+      "sha256": "f4cc548bd8c8b59e14effdbaab9df97f29bd48f317a466fe8c3c63ad288b964c",
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "id": "b007",
+      "title": "The Persian Literature, Volume 2 (includes The Gulistan)",
+      "author": "Sa'di",
+      "translator": "James Ross",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #13060. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/13060/pg13060.txt",
+      "sha256": "5b506afa0c9e5ba973f1b6b47ca858d3d211a54df5a6059fccf5ea339fdd4334",
+      "categories": [
+        "historical",
+        "muslim"
+      ]
+    },
+    {
+      "id": "b008",
+      "title": "The Confessions of Al Ghazzali",
+      "author": "Al-Ghazali",
+      "translator": "Claud Field",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #58977. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/58977/pg58977.txt",
+      "sha256": "6ded1a2be85e7035b17c063cc9af6a4262f6a22249a66e2a869c9e3da51bd06d",
+      "categories": [
+        "historical",
+        "muslim"
+      ]
+    },
+    {
+      "id": "b009",
+      "title": "Franklin's Way to Wealth",
+      "author": "Benjamin Franklin",
+      "translator": null,
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "sha256": "66528adb3ebc218fbe12488549757fe766ad7a61ca027acb791b403c69ba591d",
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "id": "b010",
+      "title": "Narrative of the Life of Frederick Douglass",
+      "author": "Frederick Douglass",
+      "translator": null,
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #23. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/23/pg23.txt",
+      "sha256": "234c15348a66919bad1d534cdd48ee8ddf91f50115a706cbefaa8edd049672fd",
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "id": "b011",
+      "title": "Abraham Lincoln's Second Inaugural Address",
+      "author": "Abraham Lincoln",
+      "translator": null,
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #8. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/8/pg8.txt",
+      "sha256": "060853cffcbafcea4c8b5893410cd92fd9106323dcd8542b82bc50c78b1cbf94",
+      "categories": [
+        "historical"
+      ]
+    },
+    {
+      "id": "b012",
+      "title": "Poems from the Divan of Hafiz",
+      "author": "Hafiz",
+      "translator": "Gertrude Lowthian Bell",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #74883. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/74883/pg74883.txt",
+      "sha256": "e9f3581fe9fa21b4631cf853ea098fe9f7500354410e68b7c689a819ac73ecbf",
+      "categories": [
+        "historical",
+        "muslim"
+      ]
+    }
+  ]
+}

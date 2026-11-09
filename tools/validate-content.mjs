@@ -1,6 +1,6 @@
 // Usage: npm run validate:content [-- --online]
 // Offline: structure, required fields, word range, duplicates. Online: each quote's exact wording must appear on its verified_against page.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { normalize, pageText } from './pageText.mjs';
 
 const FILES = ['content/quotes.seed.json', 'content/quotes.modern.json', 'content/quotes.attributed.json', 'content/quotes.historical.json'];
@@ -27,6 +27,39 @@ for (const q of quotes) {
   else if (/todo/i.test(`${q.locator} ${q.verified_against} ${q.license}`)) errors.push(`${at}: checked quote still has a TODO`);
 }
 
+// Reads: structure, length, a real source book, and (when the book is in tools/.cache) wording that is verbatim.
+const RANGE = { '1min': [100, 215, 1], '5min': [600, 900, 5] };
+const books = JSON.parse(readFileSync('content/books.seed.json', 'utf8')).books;
+const reads = ['content/reads.seed.json', 'content/reads.excerpts.json'].flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).reads.map((r) => ({ ...r, file: f })));
+const sourceText = new Map();
+const clean = (s) => normalize(s.replace(/\{\d+\}/g, ' ').replace(/\[Illustration[^\]]*\]|\[(?:[A-Z]|\d+)\]/g, '').replace(/_/g, ''));
+const readIds = new Set();
+for (const r of reads) {
+  const at = `${r.file} ${r.id}`;
+  const body = r.body_md.replace(/^# .*\n+/, '');
+  const words = body.split(/\s+/).filter(Boolean).length;
+  const [lo, hi, minutes] = RANGE[r.kind] ?? [0, 0, 0];
+  if (!RANGE[r.kind]) errors.push(`${at}: bad kind ${r.kind}`);
+  else {
+    if (r.duration_min !== minutes) errors.push(`${at}: duration_min ${r.duration_min} for ${r.kind}`);
+    if (words < lo || words > hi) errors.push(`${at}: ${words} words, outside ${lo}-${hi}`);
+  }
+  if (Math.abs(words - r.word_count) > Math.max(8, r.word_count * 0.05)) errors.push(`${at}: word_count ${r.word_count} but the text has ${words}`);
+  if (readIds.has(r.id)) errors.push(`${at}: duplicate id`);
+  readIds.add(r.id);
+  if (!r.human_reviewed) warnings.push(`${at}: not yet read by a human (blocks a release build)`);
+  if (r.origin !== 'excerpt') continue;
+  const book = books.find((b) => b.id === r.source_work_id);
+  if (!book) { errors.push(`${at}: source book ${r.source_work_id} is not in books.seed.json`); continue; }
+  const pg = /pg(\d+)\.txt/.exec(book.source_url)?.[1];
+  const file = `tools/.cache/pg${pg}.txt`;
+  if (!existsSync(file)) { warnings.push(`${at}: ${file} is missing, wording not checked`); continue; }
+  if (!sourceText.has(pg)) sourceText.set(pg, clean(readFileSync(file, 'utf8')));
+  body.split(/\n\n/).forEach((p, i) => {
+    if (!sourceText.get(pg).includes(clean(p))) errors.push(`${at}: paragraph ${i + 1} is not verbatim in ${book.title}`);
+  });
+}
+
 if (online) {
   const cache = new Map();
   for (const q of quotes.filter((x) => x.status !== 'unchecked')) {
@@ -42,5 +75,5 @@ if (online) {
 for (const w of warnings.slice(0, 3)) console.log('warn', w);
 if (warnings.length > 3) console.log(`warn ... and ${warnings.length - 3} more unchecked`);
 for (const e of errors) console.log('ERROR', e);
-console.log(`${quotes.length} quotes, ${quotes.filter((q) => q.status !== 'unchecked').length} checked, ${errors.length} errors${online ? ' (online check on)' : ''}`);
+console.log(`${reads.length} reads, ${quotes.length} quotes, ${quotes.filter((q) => q.status !== 'unchecked').length} checked, ${errors.length} errors${online ? ' (online check on)' : ''}`);
 process.exit(errors.length ? 1 : 0);

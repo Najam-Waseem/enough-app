@@ -64,6 +64,13 @@ export default function ReadScreen() {
             {title}
           </Text>
         )}
+        {read.source_title && (
+          <Text style={[styles.meta, { color: c.text2 }]}>
+            {read.source_author}, {read.source_title}
+            {read.source_translator ? `, translated by ${read.source_translator}` : ''}
+            {read.locator ? `. ${read.locator}` : ''}
+          </Text>
+        )}
         <Text style={[styles.meta, { color: c.text2 }]}>About {read.word_count} words. Tap a paragraph to highlight it.</Text>
         {paragraphs.map((p, k) => {
           const on = marked.includes(`p${k}`);
