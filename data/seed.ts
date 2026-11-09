@@ -3,13 +3,14 @@ import { fixCase } from '@/core/quoteFeed';
 import quoteSeed from '../content/quotes.seed.json';
 import modernSeed from '../content/quotes.modern.json';
 import attributedSeed from '../content/quotes.attributed.json';
+import historicalSeed from '../content/quotes.historical.json';
 import readSeed from '../content/reads.seed.json';
 import promptSeed from '../content/prompts.seed.json';
 
-// INSERT OR IGNORE: safe on every launch, never overwrites existing rows.
+// Safe on every launch. Quotes follow the bundled files; reads and prompts are insert-or-ignore.
 export async function seedContent(db: SQLiteDatabase) {
   await db.withExclusiveTransactionAsync(async (tx) => {
-    for (const q of [...quoteSeed.quotes, ...modernSeed.quotes, ...attributedSeed.quotes]) {
+    for (const q of [...quoteSeed.quotes, ...modernSeed.quotes, ...attributedSeed.quotes, ...historicalSeed.quotes]) {
       // Hand-picked quotes follow the bundled files, so a corrected quote reaches phones that already have it.
       await tx.runAsync(
         `INSERT INTO quotes

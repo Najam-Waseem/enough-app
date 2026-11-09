@@ -1,5 +1,5 @@
 {
-  "_note": "Stoic and transcendentalist seeds. q001, q002, q005, q006, q007, q010 and q011 were checked on 8 Nov 2026 against the Project Gutenberg text named in verified_against; the original wording from memory was a modern paraphrase or joined two passages, so the text now follows the book. q003, q004, q008 and q009 are still unchecked.",
+  "_note": "Stoic and transcendentalist seeds. q001, q002, q005, q006, q007, q010 and q011 were checked on 8 Nov 2026 against the Project Gutenberg text named in verified_against; the original wording from memory was a modern paraphrase or joined two passages, so the text now follows the book. q008 (Seneca) is still unchecked; q003, q004 and q009 were checked on 9 Nov 2026 and now follow the book.",
   "quotes": [
     {
       "id": "q001",
@@ -33,34 +33,35 @@
     },
     {
       "id": "q003",
-      "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "text": "Life is long enough, if you know how to use it.",
       "author": "Seneca",
-      "work": "On the Shortness of Life",
-      "locator": "TODO",
-      "translator": "TODO",
-      "edition_year": null,
+      "work": "Of the Shortness of Life",
+      "locator": "Of the Shortness of Life, near the start",
+      "translator": "Aubrey Stewart",
+      "edition_year": 1889,
       "categories": [
         "stoic",
-        "time"
+        "historical"
       ],
-      "status": "unchecked",
-      "verified_against": "TODO",
-      "license": "TODO"
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Stewart's translation, Project Gutenberg #64576. From memory, not in the Gutenberg text: 1889"
     },
     {
       "id": "q004",
-      "text": "Men are disturbed not by things, but by the views which they take of them.",
+      "text": "Men are disturbed not by things, but by the views which they take of things.",
       "author": "Epictetus",
       "work": "Enchiridion",
-      "locator": "TODO",
-      "translator": "TODO",
-      "edition_year": null,
+      "locator": "Enchiridion, section V",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": 1865,
       "categories": [
-        "stoic"
+        "stoic",
+        "historical"
       ],
-      "status": "unchecked",
-      "verified_against": "TODO",
-      "license": "TODO"
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Higginson's translation, Project Gutenberg #45109. From memory, not in the Gutenberg text: 1865 and Higginson's death (1911)"
     },
     {
       "id": "q005",
@@ -128,15 +129,16 @@
       "text": "The unexamined life is not worth living.",
       "author": "Socrates",
       "work": "Apology (Plato)",
-      "locator": "38a",
-      "translator": "TODO",
-      "edition_year": null,
+      "locator": "Apology, Socrates' reply after the verdict",
+      "translator": "Benjamin Jowett",
+      "edition_year": 1871,
       "categories": [
-        "philosophy"
+        "stoic",
+        "historical"
       ],
-      "status": "unchecked",
-      "verified_against": "TODO",
-      "license": "TODO"
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+      "license": "public domain: Jowett's translation, Project Gutenberg #1656. From memory, not in the Gutenberg text: 1871 and Jowett's death (1893)"
     },
     {
       "id": "q010",

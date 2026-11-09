@@ -1,0 +1,197 @@
+{
+  "_note": "Historical tier: quotes checked on 9 Nov 2026 against the public-domain Project Gutenberg text named in verified_against. Dates that a licence note says are from memory were not in the Gutenberg text.",
+  "quotes": [
+    {
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": 1865,
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Higginson's translation, Project Gutenberg #45109. From memory, not in the Gutenberg text: 1865 and Higginson's death (1911)",
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "id": "h001",
+      "text": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+      "locator": "Enchiridion, section VIII"
+    },
+    {
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": 1865,
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Higginson's translation, Project Gutenberg #45109. From memory, not in the Gutenberg text: 1865 and Higginson's death (1911)",
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "id": "h002",
+      "text": "There are things which are within our power, and there are things which are beyond our power.",
+      "locator": "Enchiridion, section I"
+    },
+    {
+      "author": "Al-Ghazali",
+      "work": "The Confessions of Al Ghazzali",
+      "translator": "Claud Field",
+      "edition_year": 1909,
+      "verified_against": "https://www.gutenberg.org/cache/epub/58977/pg58977.txt",
+      "license": "public domain: Claud Field's translation, Project Gutenberg #58977. From memory, not in the Gutenberg text: 1909 and Field's death (1941)",
+      "categories": [
+        "historical",
+        "muslim"
+      ],
+      "status": "verified",
+      "id": "h003",
+      "text": "The thirst for knowledge was innate in me from an early age; it was like a second nature implanted by God, without any will on my part.",
+      "locator": "The Confessions, opening of the narrative"
+    },
+    {
+      "author": "Al-Ghazali",
+      "work": "The Confessions of Al Ghazzali",
+      "translator": "Claud Field",
+      "edition_year": 1909,
+      "verified_against": "https://www.gutenberg.org/cache/epub/58977/pg58977.txt",
+      "license": "public domain: Claud Field's translation, Project Gutenberg #58977. From memory, not in the Gutenberg text: 1909 and Field's death (1941)",
+      "categories": [
+        "historical",
+        "muslim"
+      ],
+      "status": "verified",
+      "id": "h004",
+      "text": "Such, however, is the tendency of weak minds: they judge the truth according to its professors instead of judging its professors by the standard of the truth.",
+      "locator": "The Confessions, \"Divisions of the Philosophic Sciences\""
+    },
+    {
+      "author": "Al-Ghazali",
+      "work": "The Confessions of Al Ghazzali",
+      "translator": "Claud Field",
+      "edition_year": 1909,
+      "verified_against": "https://www.gutenberg.org/cache/epub/58977/pg58977.txt",
+      "license": "public domain: Claud Field's translation, Project Gutenberg #58977. From memory, not in the Gutenberg text: 1909 and Field's death (1941)",
+      "categories": [
+        "historical",
+        "muslim"
+      ],
+      "status": "verified",
+      "id": "h005",
+      "text": "The contact of truth with falsehood does not change truth into falsehood, any more than it changes falsehood into truth.",
+      "locator": "The Confessions, \"Divisions of the Philosophic Sciences\""
+    },
+    {
+      "author": "Sa'di",
+      "work": "The Gulistan",
+      "translator": "James Ross",
+      "edition_year": null,
+      "verified_against": "https://www.gutenberg.org/cache/epub/13060/pg13060.txt",
+      "license": "public domain: James Ross's translation as printed in Project Gutenberg #13060. Translation and death dates not checked",
+      "categories": [
+        "historical",
+        "muslim"
+      ],
+      "status": "verified",
+      "id": "h006",
+      "text": "Whoever has no patience has no wisdom.",
+      "locator": "Gulistan, chapter III, \"On the Preciousness of Contentment\""
+    },
+    {
+      "author": "Sa'di",
+      "work": "The Gulistan",
+      "translator": "James Ross",
+      "edition_year": null,
+      "verified_against": "https://www.gutenberg.org/cache/epub/13060/pg13060.txt",
+      "license": "public domain: James Ross's translation as printed in Project Gutenberg #13060. Translation and death dates not checked",
+      "categories": [
+        "historical",
+        "muslim"
+      ],
+      "status": "verified",
+      "id": "h007",
+      "text": "Reveal not every secret you have to a friend, for how can you tell but that friend may hereafter become an enemy?",
+      "locator": "Gulistan, chapter VIII, \"Of the Duties of Society\""
+    },
+    {
+      "id": "h008",
+      "author": "Abraham Lincoln",
+      "work": "Second Inaugural Address",
+      "edition_year": 1865,
+      "translator": null,
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/8/pg8.txt",
+      "license": "public domain: Project Gutenberg #8. Date (1865) from memory, not in the Gutenberg text",
+      "categories": [
+        "historical",
+        "leadership"
+      ],
+      "text": "With malice toward none; with charity for all; with firmness in the right, as God gives us to see the right.",
+      "locator": "Second Inaugural Address, 4 March 1865, closing paragraph"
+    },
+    {
+      "id": "h009",
+      "author": "Frederick Douglass",
+      "work": "Narrative of the Life of Frederick Douglass",
+      "edition_year": 1845,
+      "translator": null,
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/23/pg23.txt",
+      "license": "public domain: Project Gutenberg #23. Year (1845) from memory, not in the Gutenberg text",
+      "categories": [
+        "historical",
+        "freedom"
+      ],
+      "text": "I understood the pathway from slavery to freedom.",
+      "locator": "Chapter VI"
+    },
+    {
+      "id": "h010",
+      "author": "Benjamin Franklin",
+      "work": "Franklin's Way to Wealth",
+      "edition_year": null,
+      "translator": null,
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Publication date not checked",
+      "categories": [
+        "historical",
+        "work"
+      ],
+      "text": "Lost time is never found again; and what we call time enough, always proves little enough.",
+      "locator": "The Way to Wealth, quoting Poor Richard"
+    },
+    {
+      "id": "h011",
+      "author": "Benjamin Franklin",
+      "work": "Franklin's Way to Wealth",
+      "edition_year": null,
+      "translator": null,
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Publication date not checked",
+      "categories": [
+        "historical",
+        "work"
+      ],
+      "text": "Diligence is the mother of good luck, and God gives all things to industry.",
+      "locator": "The Way to Wealth, quoting Poor Richard"
+    },
+    {
+      "id": "h012",
+      "author": "Benjamin Franklin",
+      "work": "Franklin's Way to Wealth",
+      "edition_year": null,
+      "translator": null,
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Publication date not checked",
+      "categories": [
+        "historical",
+        "work"
+      ],
+      "text": "God helps them that help themselves.",
+      "locator": "The Way to Wealth, quoting Poor Richard"
+    }
+  ]
+}
