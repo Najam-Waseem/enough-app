@@ -23,3 +23,35 @@ export function parseSettings(rows: Record<string, string | undefined>): Setting
     curatedShare: pick(rows[SETTING_KEYS.curatedShare], MIXES.map((m) => m.share), DEFAULT_SETTINGS.curatedShare),
   };
 }
+
+// Preferences that are not part of planning: reminder, look, first-run flag.
+export const REMINDER_OFF = -1;
+export const REMINDER_TIMES = [REMINDER_OFF, 8 * 60, 12 * 60, 18 * 60, 21 * 60] as const; // minutes after midnight
+export const THEMES = ['system', 'light', 'dark'] as const;
+export type Theme = (typeof THEMES)[number];
+// Reading text sizes in sp, inside the 15 to 26 range in ui/tokens.ts.
+export const READER_SIZES = [
+  { label: 'Small', size: 16 },
+  { label: 'Medium', size: 18 },
+  { label: 'Large', size: 22 },
+] as const;
+
+export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean };
+export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false };
+export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded' } as const;
+
+export function reminderLabel(minutes: number): string {
+  return minutes === REMINDER_OFF ? 'Off' : `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+export function parsePrefs(rows: Record<string, string | undefined>): Prefs {
+  const reminder = Number(rows[PREF_KEYS.reminder]);
+  const size = Number(rows[PREF_KEYS.readerSize]);
+  const theme = rows[PREF_KEYS.theme];
+  return {
+    reminder: rows[PREF_KEYS.reminder] !== undefined && (REMINDER_TIMES as readonly number[]).includes(reminder) ? reminder : DEFAULT_PREFS.reminder,
+    theme: (THEMES as readonly (string | undefined)[]).includes(theme) ? (theme as Theme) : DEFAULT_PREFS.theme,
+    readerSize: READER_SIZES.some((s) => s.size === size) ? size : DEFAULT_PREFS.readerSize,
+    onboarded: rows[PREF_KEYS.onboarded] === '1',
+  };
+}

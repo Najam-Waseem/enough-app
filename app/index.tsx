@@ -1,5 +1,8 @@
-import { Redirect } from 'expo-router';
+import { Redirect, type Href } from 'expo-router';
+import { usePrefs } from '@/store/prefs';
 
+// First run goes through onboarding once; after that the app opens on Today.
 export default function Index() {
-  return <Redirect href="/today" />;
+  const onboarded = usePrefs((s) => s.prefs.onboarded);
+  return <Redirect href={(onboarded ? '/today' : '/onboarding') as Href} />;
 }

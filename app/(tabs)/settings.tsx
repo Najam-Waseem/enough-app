@@ -4,20 +4,26 @@ import { useFocusEffect } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
 import { DEFAULT_SETTINGS, type Settings as AppSettings } from '@/core/sessionPlanner';
-import { DECK_SIZES, MIXES, RECALL_CAPS } from '@/core/settings';
+import { DECK_SIZES, MIXES, READER_SIZES, RECALL_CAPS, REMINDER_TIMES, THEMES, reminderLabel, type Prefs } from '@/core/settings';
 import { libraryInfo, refreshQuoteFeed } from '@/data/quoteFeed';
 import { loadSettings, saveSetting } from '@/data/repos/settings';
 import { resetHistory } from '@/data/repos/sessions';
 import { makeCardsDue } from '@/data/repos/srs';
+import { changePref } from '@/services/prefs';
+import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { Chip } from '@/ui/components/Chip';
 import { fonts, space, type } from '@/ui/tokens';
 
+const NOTIFICATIONS_OFF = "Notifications are off for Enough. You can turn them on in your phone's settings.";
+
 export default function Settings() {
   const { c } = useTheme();
+  const prefs = usePrefs((p) => p.prefs);
   const [info, setInfo] = useState<{ count: number; fetchedAt: number | null } | null>(null);
   const [note, setNote] = useState('');
+  const [reminderNote, setReminderNote] = useState('');
   const [s, setS] = useState<AppSettings>(DEFAULT_SETTINGS);
   const load = useCallback(() => {
     libraryInfo().then(setInfo).catch(console.error);
@@ -29,6 +35,10 @@ export default function Settings() {
     setS({ ...s, [name]: value });
     saveSetting(name, value).catch(console.error);
   };
+  const setPref = async <K extends keyof Prefs>(name: K, value: Prefs[K]) => {
+    const result = await changePref(name, value);
+    if (name === 'reminder') setReminderNote(result === 'denied' ? NOTIFICATIONS_OFF : '');
+  };
   const update = async () => {
     setNote('Updating.');
     const added = await refreshQuoteFeed(true);
@@ -37,24 +47,25 @@ export default function Settings() {
   };
 
   const when = info?.fetchedAt ? new Date(info.fetchedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : 'not yet';
+  const head = [styles.head, { color: c.text2 }];
   return (
     <Screen title="Settings">
       <ScrollView contentContainerStyle={styles.list}>
-        <Text style={[styles.head, { color: c.text2 }]}>Quotes a day</Text>
+        <Text style={head}>Quotes a day</Text>
         <View style={styles.chips}>
           {DECK_SIZES.map((n) => (
             <Chip key={n} label={String(n)} on={s.deckSize === n} onPress={() => choose('deckSize', n)} />
           ))}
         </View>
 
-        <Text style={[styles.head, { color: c.text2 }]}>Recall cards a day</Text>
+        <Text style={head}>Recall cards a day</Text>
         <View style={styles.chips}>
           {RECALL_CAPS.map((n) => (
             <Chip key={n} label={n === 0 ? 'None' : String(n)} on={s.recallCap === n} onPress={() => choose('recallCap', n)} />
           ))}
         </View>
 
-        <Text style={[styles.head, { color: c.text2 }]}>Quote mix</Text>
+        <Text style={head}>Quote mix</Text>
         <View style={styles.chips}>
           {MIXES.map((m) => (
             <Chip key={m.label} label={m.label} on={s.curatedShare === m.share} onPress={() => choose('curatedShare', m.share)} />
@@ -62,14 +73,36 @@ export default function Settings() {
         </View>
         <Body>Hand-picked quotes are the Stoic, modern and historical ones. The rest come from the public feed and show as Unverified.</Body>
 
-        <Text style={[styles.head, { color: c.text2 }]}>Quote library</Text>
+        <Text style={head}>Daily reminder</Text>
+        <View style={styles.chips}>
+          {REMINDER_TIMES.map((m) => (
+            <Chip key={m} label={reminderLabel(m)} on={prefs.reminder === m} onPress={() => void setPref('reminder', m)} />
+          ))}
+        </View>
+        {reminderNote !== '' && <Body>{reminderNote}</Body>}
+
+        <Text style={head}>Theme</Text>
+        <View style={styles.chips}>
+          {THEMES.map((t) => (
+            <Chip key={t} label={t.charAt(0).toUpperCase() + t.slice(1)} on={prefs.theme === t} onPress={() => void setPref('theme', t)} />
+          ))}
+        </View>
+
+        <Text style={head}>Reading text size</Text>
+        <View style={styles.chips}>
+          {READER_SIZES.map((r) => (
+            <Chip key={r.size} label={r.label} on={prefs.readerSize === r.size} onPress={() => void setPref('readerSize', r.size)} />
+          ))}
+        </View>
+
+        <Text style={head}>Quote library</Text>
         <Body>{info ? `${info.count} quotes. Last updated: ${when}.` : ' '}</Body>
         <Button label="Update quotes" variant="outline" onPress={() => update().catch(console.error)} />
         {note !== '' && <Body>{note}</Body>}
 
         {__DEV__ && (
           <>
-            <Text style={[styles.head, { color: c.text2 }]}>Development only</Text>
+            <Text style={head}>Development only</Text>
             <Button label="Reset today (development only)" variant="outline" onPress={() => resetHistory().catch(console.error)} />
             <Button label="Make recall cards due (development only)" variant="outline" onPress={() => makeCardsDue(localDate()).catch(console.error)} />
           </>

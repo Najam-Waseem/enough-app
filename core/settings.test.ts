@@ -38,3 +38,23 @@ describe('curatedShare in the planner', () => {
     expect(plan.quotes).toHaveLength(20);
   });
 });
+
+import { DEFAULT_PREFS, parsePrefs, reminderLabel } from './settings';
+
+describe('parsePrefs', () => {
+  it('starts with no reminder, system theme and not onboarded', () => {
+    expect(parsePrefs({})).toEqual(DEFAULT_PREFS);
+  });
+
+  it('reads stored values', () => {
+    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', onboarded: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, onboarded: true });
+  });
+
+  it('ignores values it does not offer', () => {
+    expect(parsePrefs({ reminder_minutes: '777', theme: 'purple', reader_size: '99', onboarded: 'yes' })).toEqual(DEFAULT_PREFS);
+  });
+
+  it('labels reminder times', () => {
+    expect([-1, 480, 720, 1260].map(reminderLabel)).toEqual(['Off', '8:00', '12:00', '21:00']);
+  });
+});

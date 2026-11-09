@@ -8,6 +8,7 @@ import { logItem } from '@/data/repos/sessions';
 import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
+import { usePrefs } from '@/store/prefs';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 // shortcut: renders "# Title" plus plain paragraphs only; swap for a markdown renderer if reads need more.
@@ -24,6 +25,7 @@ export default function ReadScreen() {
   const today = useToday();
   const [read, setRead] = useState<Read | null | undefined>(undefined);
   const [marked, setMarked] = useState<string[]>([]);
+  const size = usePrefs((s) => s.prefs.readerSize);
 
   useEffect(() => {
     readById(id).then(setRead).catch(() => setRead(null));
@@ -74,7 +76,7 @@ export default function ReadScreen() {
               onPress={() => toggle(k).catch(console.error)}
               style={[styles.para, on && { backgroundColor: c.accentContainer }]}
             >
-              <Text style={[styles.body, { color: c.text }]}>{p}</Text>
+              <Text style={[styles.body, { color: c.text, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{p}</Text>
             </Pressable>
           );
         })}
