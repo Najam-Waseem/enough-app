@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { DURATIONS_MIN, PATTERNS, phaseAt, type PatternKey } from '@/core/breathing';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, radius, space, touch, type } from '@/ui/tokens';
+import { Chip } from '@/ui/components/Chip';
+import { fonts, space, type } from '@/ui/tokens';
 
 const CUE = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out' } as const;
 const SMALL = 0.55;
@@ -48,21 +49,6 @@ function Setup(p: {
       <View style={styles.flex} />
       <Button label="Start" onPress={p.start} />
     </Screen>
-  );
-}
-
-function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
-  const { c } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ selected: on }}
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={[styles.chip, { borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accentContainer : c.surface }]}
-    >
-      <Text style={[styles.chipText, { color: on ? c.accent : c.text }]}>{label}</Text>
-    </Pressable>
   );
 }
 
@@ -133,8 +119,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   label: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.lg },
-  chip: { minHeight: touch.min, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space.lg, justifyContent: 'center' },
-  chipText: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl },
   circle: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, borderWidth: 2 },
   cue: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, textAlign: 'center' },

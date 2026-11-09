@@ -1,11 +1,10 @@
 // Builds today's finite set. Same date + settings + inputs always give the same plan.
 
-export type Settings = { deckSize: number; recallCap: number };
-export const DEFAULT_SETTINGS: Settings = { deckSize: 10, recallCap: 3 };
+// curatedShare: how much of the quote deck comes from hand-picked quotes (the rest comes from the feed).
+export type Settings = { deckSize: number; recallCap: number; curatedShare: number };
+export const DEFAULT_SETTINGS: Settings = { deckSize: 10, recallCap: 3, curatedShare: 0.5 };
 export const RECALL_CAP_MAX = 10;
 export const NO_REPEAT_DAYS = 14;
-// About half the deck comes from the hand-picked tier, so those quotes are not lost among the feed's.
-export const CURATED_SHARE = 0.5;
 
 type HasId = { id: string };
 // feed: came from the public feed (SQLite gives 0 or 1). Everything else is hand-picked.
@@ -35,7 +34,7 @@ export function planToday<Q extends QuoteLike, R extends ReadLike, C extends Car
   const size = Math.max(0, s.deckSize);
   const curated = shuffle(fresh.filter((q) => !q.feed), rng);
   const feed = shuffle(fresh.filter((q) => !!q.feed), rng);
-  const takeCurated = Math.min(curated.length, Math.max(Math.ceil(size * CURATED_SHARE), size - feed.length));
+  const takeCurated = Math.min(curated.length, Math.max(Math.ceil(size * Math.min(1, Math.max(0, s.curatedShare))), size - feed.length));
   const quotes = shuffle([...curated.slice(0, takeCurated), ...feed.slice(0, size - takeCurated)], rng);
 
   const seen = new Set(input.seenReadIds);

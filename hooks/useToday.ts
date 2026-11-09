@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { addDays, localDate } from '@/core/dates';
-import { DEFAULT_SETTINGS, NO_REPEAT_DAYS, planToday, type Plan } from '@/core/sessionPlanner';
+import { NO_REPEAT_DAYS, planToday, type Plan } from '@/core/sessionPlanner';
 import { deckQuotes, type Quote } from '@/data/repos/quotes';
 import { allReads, type Read } from '@/data/repos/reads';
 import { idsBetween, itemsOn } from '@/data/repos/sessions';
+import { loadSettings } from '@/data/repos/settings';
 import { dueCards, type CardRef } from '@/data/repos/srs';
 
 export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall'; title: string; detail: string; done: boolean; href: string };
@@ -19,7 +20,8 @@ export function useToday(): Today | null {
       let live = true;
       (async () => {
         const date = localDate();
-        const [quotes, recentQuoteIds, reads, seenReadIds, cards, items] = await Promise.all([
+        const [settings, quotes, recentQuoteIds, reads, seenReadIds, cards, items] = await Promise.all([
+          loadSettings(),
           deckQuotes(),
           idsBetween('quote_shown', addDays(date, -NO_REPEAT_DAYS), date),
           allReads(),
@@ -27,8 +29,7 @@ export function useToday(): Today | null {
           dueCards(date),
           itemsOn(date),
         ]);
-        // shortcut: default settings until the Settings screen has a settings table to read.
-        const plan = planToday<Quote, Read, CardRef>(date, DEFAULT_SETTINGS, { quotes, recentQuoteIds, reads, seenReadIds, cards });
+        const plan = planToday<Quote, Read, CardRef>(date, settings, { quotes, recentQuoteIds, reads, seenReadIds, cards });
         const has = (kind: string, id: string) => items.some((i) => i.kind === kind && i.ref_id === id);
 
         const steps: Step[] = [];
