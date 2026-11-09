@@ -9,7 +9,10 @@ import { libraryInfo, refreshQuoteFeed } from '@/data/quoteFeed';
 import { loadSettings, saveSetting } from '@/data/repos/settings';
 import { resetHistory } from '@/data/repos/sessions';
 import { makeCardsDue } from '@/data/repos/srs';
-import { changePref } from '@/services/prefs';
+import { backupFileName, parseBackup } from '@/core/backup';
+import { exportBackup, restoreBackup } from '@/data/exportImport';
+import { readBackupFile, saveBackupFile } from '@/services/backupFile';
+import { changePref, loadPrefsIntoStore } from '@/services/prefs';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -24,6 +27,7 @@ export default function Settings() {
   const [info, setInfo] = useState<{ count: number; fetchedAt: number | null } | null>(null);
   const [note, setNote] = useState('');
   const [reminderNote, setReminderNote] = useState('');
+  const [backupNote, setBackupNote] = useState('');
   const [s, setS] = useState<AppSettings>(DEFAULT_SETTINGS);
   const load = useCallback(() => {
     libraryInfo().then(setInfo).catch(console.error);
@@ -38,6 +42,32 @@ export default function Settings() {
   const setPref = async <K extends keyof Prefs>(name: K, value: Prefs[K]) => {
     const result = await changePref(name, value);
     if (name === 'reminder') setReminderNote(result === 'denied' ? NOTIFICATIONS_OFF : '');
+  };
+  const exportIt = async () => {
+    try {
+      const now = new Date();
+      const saved = await saveBackupFile(JSON.stringify(await exportBackup()), backupFileName(now));
+      setBackupNote(saved === null ? '' : `Saved ${backupFileName(now)}.`);
+    } catch (e) {
+      console.error(e);
+      setBackupNote("The backup couldn't be saved. Nothing was changed.");
+    }
+  };
+  const importIt = async () => {
+    try {
+      const text = await readBackupFile();
+      if (text === null) return;
+      const parsed = parseBackup(text);
+      if (!parsed.ok) return setBackupNote(parsed.reason);
+      const result = await restoreBackup(parsed.backup);
+      if (!result.ok) return setBackupNote(result.reason);
+      await loadPrefsIntoStore();
+      load();
+      setBackupNote(`Restored ${result.added} items.`);
+    } catch (e) {
+      console.error(e);
+      setBackupNote("The backup couldn't be read. Nothing was changed.");
+    }
   };
   const update = async () => {
     setNote('Updating.');
@@ -94,6 +124,12 @@ export default function Settings() {
             <Chip key={r.size} label={r.label} on={prefs.readerSize === r.size} onPress={() => void setPref('readerSize', r.size)} />
           ))}
         </View>
+
+        <Text style={head}>Backup</Text>
+        <Body>Your saves, highlights, journal, recall history and settings, in one file you keep.</Body>
+        <Button label="Export a backup" variant="outline" onPress={() => void exportIt()} />
+        <Button label="Restore from a backup" variant="outline" onPress={() => void importIt()} />
+        {backupNote !== '' && <Body>{backupNote}</Body>}
 
         <Text style={head}>Quote library</Text>
         <Body>{info ? `${info.count} quotes. Last updated: ${when}.` : ' '}</Body>
