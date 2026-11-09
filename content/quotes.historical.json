@@ -192,6 +192,40 @@
       ],
       "text": "God helps them that help themselves.",
       "locator": "The Way to Wealth, quoting Poor Richard"
+    },
+    {
+      "id": "h013",
+      "author": "Hafiz",
+      "work": "Poems from the Divan of Hafiz",
+      "translator": "Gertrude Lowthian Bell",
+      "edition_year": 1897,
+      "categories": [
+        "historical",
+        "muslim",
+        "poetry"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/74883/pg74883.txt",
+      "license": "public domain: Gertrude Bell's translation, Project Gutenberg #74883. From memory, not in the Gutenberg text: 1897 and Bell's death (1926)",
+      "locator": "Poem II",
+      "text": "Not on the lips of men Love's secret lies, Remote and unrevealed his dwelling-place."
+    },
+    {
+      "id": "h014",
+      "author": "Hafiz",
+      "work": "Poems from the Divan of Hafiz",
+      "translator": "Gertrude Lowthian Bell",
+      "edition_year": 1897,
+      "categories": [
+        "historical",
+        "muslim",
+        "poetry"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/74883/pg74883.txt",
+      "license": "public domain: Gertrude Bell's translation, Project Gutenberg #74883. From memory, not in the Gutenberg text: 1897 and Bell's death (1926)",
+      "locator": "Poem II",
+      "text": "Patience and wisdom, Hafiz, in a sea Of thine own tears are drowned."
     }
   ]
 }
