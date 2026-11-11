@@ -15,6 +15,9 @@ const BOOKS = [
   { id: 'b009', pg: 43855, title: "Franklin's Way to Wealth", author: 'Benjamin Franklin', translator: null, categories: ['historical'] },
   { id: 'b010', pg: 23, title: 'Narrative of the Life of Frederick Douglass', author: 'Frederick Douglass', translator: null, categories: ['historical'] },
   { id: 'b011', pg: 8, title: "Abraham Lincoln's Second Inaugural Address", author: 'Abraham Lincoln', translator: null, categories: ['historical'] },
+  { id: 'b013', pg: 10661, title: 'A Selection from the Discourses of Epictetus', author: 'Epictetus', translator: 'George Long', categories: ['stoic'] },
+  { id: 'b014', pg: 3794, title: 'On Benefits', author: 'Seneca', translator: 'Aubrey Stewart', categories: ['stoic'] },
+  { id: 'b015', pg: 3330, title: 'The Analects of Confucius', author: 'Confucius', translator: 'James Legge', categories: ['historical'] },
   { id: 'b012', pg: 74883, title: 'Poems from the Divan of Hafiz', author: 'Hafiz', translator: 'Gertrude Lowthian Bell', categories: ['historical', 'muslim'] },
 ];
 

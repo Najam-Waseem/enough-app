@@ -26,6 +26,13 @@ const RULES = {
   b006: { author: 'Socrates (Plato)', work: 'Apology', flat: true, from: 'How you, O Athenians', top: () => false },
   b009: { author: 'Benjamin Franklin', work: 'The Way to Wealth', flat: true, from: 'COURTEOUS READER', top: () => false },
   b010: { author: 'Frederick Douglass', work: 'Narrative of the Life of Frederick Douglass', from: 'I was born in Tuckahoe', top: (l) => /^CHAPTER [IVXL]+\.?$/.test(l) && `chapter ${l.split(' ')[1]}` },
+  // Each discourse opens with its title in capitals, running into the text after a dash. The Encheiridion at the end is left out (b004 has it).
+  b013: {
+    author: 'Epictetus', work: 'Discourses', from: 'Of all the faculties (except', to: 'THE ENCHEIRIDION, OR MANUAL',
+    top: (l, next) => /^[A-Z]{2,} [A-Z]{2,}/.test(l) && (/^([A-Z][A-Z ,;'’]+?)\.?—/.exec(`${l} ${next ?? ''}`)?.[1] ?? null) && `"${title(/^([A-Z][A-Z ,;'’]+?)\.?—/.exec(`${l} ${next ?? ''}`)[1])}"`,
+  },
+  b014: { author: 'Seneca', work: 'On Benefits', from: 'Among the numerous faults of those', top: (l) => /^BOOK ([IVX]+)\.$/.test(l) && `Book ${l.slice(5, -1)}`, subScan: /^([IVXLC]+)\.(?:\s|$)/, subName: 'section' },
+  b015: { author: 'Confucius', work: 'The Analects', from: "The Master said, 'Is it not pleasant to learn", top: (l) => /^BOOK ([IVXL]+)\./.exec(l) && `Book ${/^BOOK ([IVXL]+)\./.exec(l)[1]}`, subScan: /^CHAP(?:TER|\.)\s*([IVXL]+)\./, subName: 'chapter' },
 };
 
 function load(bookId) {
@@ -41,7 +48,9 @@ function load(bookId) {
 function locate(src, rule, text) {
   const at = src.joined.indexOf(normalize(clean(text)).replace(/[.!?]+$/, ''));
   if (at < 0) return null;
-  if (rule.from && at < src.joined.indexOf(normalize(rule.from))) return null;
+  const fromAt = rule.from ? src.joined.indexOf(normalize(rule.from)) : 0;
+  if (at < fromAt) return null;
+  if (rule.to && at > src.joined.indexOf(normalize(rule.to), fromAt)) return null;
   let line = 0;
   while (line + 1 < src.starts.length && src.starts[line + 1] <= at) line++;
   let head = null;
@@ -52,7 +61,12 @@ function locate(src, rule, text) {
   }
   let p = line;
   while (p > 0 && src.lines[p - 1].trim()) p--;
-  const sub = rule.sub?.(src.lines[p].trim()) || null;
+  let sub = rule.sub?.(src.lines[p].trim()) || null;
+  // Some books number their sections on any line, not only at a paragraph start: take the nearest one above.
+  for (let j = line; rule.subScan && !sub && j >= 0 && !rule.top(src.lines[j].trim(), '', ''); j--) {
+    const m = rule.subScan.exec(src.lines[j].trim());
+    if (m) sub = `${rule.subName} ${m[1]}`;
+  }
   // A book with headings must have one before the line, or the line is from the editor's preface.
   if ((!head && !rule.flat) || (rule.needSub && !sub)) return null;
   return [rule.work, head, sub].filter(Boolean).join(', ');

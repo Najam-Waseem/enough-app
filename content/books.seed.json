@@ -169,6 +169,51 @@
       ]
     },
     {
+      "id": "b013",
+      "title": "A Selection from the Discourses of Epictetus",
+      "author": "Epictetus",
+      "translator": "George Long",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "sha256": "7915eac7442daed1fbc461b8a281ecc315c5e619126d50d914c29c39fa3b2209",
+      "categories": [
+        "stoic"
+      ]
+    },
+    {
+      "id": "b014",
+      "title": "On Benefits",
+      "author": "Seneca",
+      "translator": "Aubrey Stewart",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "sha256": "7e49d8ef8742d5ef9d6a100a0249b5bcaf609bcecfb263b83fa1c89201b09257",
+      "categories": [
+        "stoic"
+      ]
+    },
+    {
+      "id": "b015",
+      "title": "The Analects of Confucius",
+      "author": "Confucius",
+      "translator": "James Legge",
+      "original_pub_year": null,
+      "translation_year": null,
+      "pd_basis": "Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked",
+      "source_site": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "sha256": "a42433a069290280b52f13cd5832a74aa6ecd6cd4e881fa572ccb34e92e5807a",
+      "categories": [
+        "historical"
+      ]
+    },
+    {
       "id": "b012",
       "title": "Poems from the Divan of Hafiz",
       "author": "Hafiz",

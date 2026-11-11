@@ -1727,6 +1727,961 @@
       "status": "verified",
       "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
       "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h197",
+      "text": "Learning without thought is labour lost; thought without learning is perilous.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book II, chapter XV",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h198",
+      "text": "When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;-- this is knowledge.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book II, chapter XVII",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h199",
+      "text": "Fine words and an insinuating appearance are seldom associated with true virtue.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book I, chapter III",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h200",
+      "text": "The superior man is catholic and no partisan.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book II, chapter XIV",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h201",
+      "text": "The superior man thinks of virtue; the small man thinks of comfort.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter XI",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h202",
+      "text": "The mind of the superior man is conversant with righteousness; the mind of the mean man is conversant with gain.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter XVI",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h203",
+      "text": "The superior man wishes to be slow in his speech and earnest in his conduct.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter XXIV",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h204",
+      "text": "Virtue is not left to stand alone.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter XXV",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h205",
+      "text": "I will not be afflicted at men's not knowing me; I will be afflicted that I do not know men.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book I, chapter XVI",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h206",
+      "text": "I do not open up the truth to one who is not eager to get knowledge, nor help out any one who is not anxious to explain himself.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book VII, chapter VIII",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h207",
+      "text": "He who exercises government by means of his virtue may be compared to the north polar star, which keeps its place and all the stars turn towards it.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book II, chapter I",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h208",
+      "text": "I have not yet seen one who could perceive his faults, and inwardly accuse himself.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book V, chapter XXVI",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h209",
+      "text": "At fifteen, I had my mind bent on learning.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book II, chapter IV",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h210",
+      "text": "By observing a man's faults, it may be known that he is virtuous.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter VII",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h211",
+      "text": "The superior man, in the world, does not set his mind either for anything, or against anything; what is right he will follow.",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book IV, chapter X",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h212",
+      "text": "Is it not pleasant to learn with a constant perseverance and application?",
+      "author": "Confucius",
+      "work": "The Analects",
+      "locator": "The Analects, Book I, chapter I",
+      "translator": "James Legge",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "license": "public domain: Project Gutenberg #3330. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h213",
+      "text": "You may fetter my leg, but my will not even Zeus himself can overpower.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h214",
+      "text": "Only consider at what price you sell your own will: if for no other reason, at least for this, that you sell it not for a small sum.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h215",
+      "text": "For he is free to whom everything happens according to his will, and whom no man can hinder.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Contentment\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h216",
+      "text": "Do you not know that freedom is a noble and valuable thing?",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Contentment\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h217",
+      "text": "God had need of irrational animals to make use of appearances, but of us to understand the use of appearances.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Providence\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h218",
+      "text": "You do not so; but you sit still, trembling for fear that some things will happen, and weeping, and lamenting, and groaning for what does happen; and then you blame the gods.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Providence\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h219",
+      "text": "But if with trembling and lamentation you seek not to fall into that which you avoid, tell me how you are improving.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Progress Or Improvement\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h220",
+      "text": "Shall I not use the power for the purposes for which I received it, and shall I grieve and lament over what happens?",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Providence\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h221",
+      "text": "Yet I will show to you that you have powers and means for greatness of soul and manliness; but what powers you have for finding fault making accusations, do you show me.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Providence\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h222",
+      "text": "These are the things which philosophers should meditate on, which they should write daily, in which they should exercise themselves.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h223",
+      "text": "In short, if we observe, we shall find that the animal man is pained by nothing so much as by that which is irrational; and, on the contrary, attracted to nothing so much as to that which is rational.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h224",
+      "text": "But in the matter where a man knows nothing and has not been practised, there he is anxious.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of Disputation Or Discussion\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h225",
+      "text": "Will you not, as Plato says, study not to die only, but also to endure torture, and exile, and scourging, and, in a word, to give up all which is not your own?",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"About Freedom\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h226",
+      "text": "He says that death is no evil, for neither is it base; he says that fame (reputation) is the noise of madmen.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"How We Should Struggle With Circumstances\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h227",
+      "text": "What is mine, and what is not mine; and what is permitted to me, and what is not permitted to me.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h228",
+      "text": "I must die. Must I then die lamenting?",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "Discourses, \"Of the Things Which Are In Our Power and Not In Our Power\"",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "license": "public domain: Project Gutenberg #10661. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h229",
+      "text": "A benefit is received in the same temper in which it is given, and ought not, therefore, to be given carelessly, for a man thanks himself for that which he receives without the knowledge of the giver.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h230",
+      "text": "Let us take them for our guides as far as the weakness of our mortal nature permits; let us bestow benefits, not put them out at interest.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h231",
+      "text": "The man who while he gives thinks of what he will get in return, deserves to be deceived.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h232",
+      "text": "Neither ought we to give after long delay, because in all good offices the will of the giver counts for much, and he who gives tardily must long have been unwilling to give at all.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h233",
+      "text": "Who can be grateful for what has been disdainfully flung to him, or angrily cast at him, or been given him out of weariness, to avoid further trouble?",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h234",
+      "text": "Nor need we wonder that while the greatest vices are common, none is more common than ingratitude: for this I see is brought about by various causes.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h235",
+      "text": "Is a man ungrateful for one benefit? perhaps he will not be so after receiving a second.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h236",
+      "text": "Even wild beasts feel kindness, nor is there any animal so savage that good treatment will not tame it and win love from it.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h237",
+      "text": "Has he forgotten two kindnesses? perhaps by a third he may be brought to remember the former ones also.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h238",
+      "text": "These, however, are but the outward signs of kindnesses, not the kindnesses themselves.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section V",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h239",
+      "text": "Receive a benefit, embrace it, rejoice, not that you have received it, but that you have to owe it and return it; then you will never be in peril of the great sin of being rendered ungrateful by mischance.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book II, section XXXV",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h240",
+      "text": "You should spare your friends, and those whom you wish to make your friends, from having to do this; however quick he may be, a man gives too late who gives what he has been asked for.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book II, section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h241",
+      "text": "The wise man considers both sides: he knows how great is the power of errors, how uncertain human affairs are, how many obstacles there are to the success of plans.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book IV, section XXXIV",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h242",
+      "text": "Even the ungrateful remember us by our gifts, when they are always in their sight and do not allow themselves to be forgotten, but constantly obtrude and stamp upon the mind the memory of the giver.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section XII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h243",
+      "text": "To misuse a benefit like a spendthrift is most shameful, because we do not need our wealth but only our intention to set us free from the obligation of it; for a benefit is repaid by being acknowledged.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h244",
+      "text": "It follows from this that benefits are badly invested, and become bad debts: in these cases it is too late to complain of their not being returned, for they were thrown away when we bestowed them.",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "On Benefits, Book I, section I",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/3794/pg3794.txt",
+      "license": "public domain: Project Gutenberg #3794. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h245",
+      "text": "Throw away thy books; no longer distract thyself.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book II, section 2",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h246",
+      "text": "Repentance is a kind of self-reproof for having neglected something useful; but that which is good must be something useful, and the perfect good man should look after it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VIII, section 10",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h247",
+      "text": "For if this does its own work, what else dost thou wish?",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IV, section 13",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h248",
+      "text": "Nature has had regard in everything no less to the end than to the beginning and the continuance, just like the man who throws up a ball.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VIII, section 20",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h249",
+      "text": "But death certainly, and life, honor and dishonor, pain and pleasure,--all these things equally happen to good men and bad, being things which make us neither better nor worse.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book II, section 11",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h250",
+      "text": "How then is he not a fool who is puffed up with such things or plagued about them and makes himself miserable? for they vex him only for a time, and a short time.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book V, section 23",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h251",
+      "text": "But it is not at all desirable for him, and very undesirable for you, that it should be in his power to cause you any disturbance.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "Enchiridion, section XII",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h252",
+      "text": "I sometimes despair of getting anything quite simple and honest done in this world by the help of men.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Economy\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h253",
+      "text": "Hardly a man takes a half hour’s nap after dinner, but when he wakes he holds up his head and asks, “What’s the news?” as if the rest of mankind had stood his sentinels.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Where I Lived, and What I Lived For\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h254",
+      "text": "To a philosopher all news, as it is called, is gossip, and they who edit and read it are old women over their tea.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Where I Lived, and What I Lived For\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h255",
+      "text": "If a man ever allows his mind some breathing space and has leisure for communing with himself, what truths he will confess to himself, after having been put to the torture by his own self!",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of a Happy Life\" (seventh book), section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h256",
+      "text": "What is more at leisure than clemency, what fuller of business than cruelty?",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Anger\" (fourth book), section XIII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h257",
+      "text": "Whenever you are engaged in other pursuits your mind will be relieved from its burden: at present you keep watch over yourself to prevent this.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Consolation\" (sixth book), section VIII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h258",
+      "text": "We are taxed twice as much by our idleness, three times as much by our pride, and four times as much by our folly; and from these taxes the commissioners cannot ease or deliver us by allowing an abatement.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h259",
+      "text": "Leisure is time for doing something useful; this leisure the diligent man will obtain, but the lazy man never.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
     }
   ]
 }
