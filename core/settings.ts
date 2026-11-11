@@ -42,9 +42,9 @@ export const SWAP_OFF = -1;
 export const SWAP_TIMES = [SWAP_OFF, 21 * 60, 22 * 60, 23 * 60] as const; // minutes after midnight
 export const SWAP_UNTIL = 5 * 60;
 
-export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean };
-export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false };
-export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock' } as const;
+export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean; newsOn: boolean };
+export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false, newsOn: false };
+export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock', newsOn: 'news_on' } as const;
 
 // App lock: after the app has been away this long, it asks for your fingerprint or phone PIN again.
 export const LOCK_AFTER_MS = 30_000;
@@ -72,5 +72,6 @@ export function parsePrefs(rows: Record<string, string | undefined>): Prefs {
     swapFrom: rows[PREF_KEYS.swapFrom] !== undefined && (SWAP_TIMES as readonly number[]).includes(swap) ? swap : DEFAULT_PREFS.swapFrom,
     wpm: rows[PREF_KEYS.wpm] !== undefined && validWpm(wpm) ? wpm : DEFAULT_PREFS.wpm,
     lock: rows[PREF_KEYS.lock] === '1',
+    newsOn: rows[PREF_KEYS.newsOn] === '1',
   };
 }

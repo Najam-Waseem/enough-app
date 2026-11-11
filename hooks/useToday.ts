@@ -8,22 +8,24 @@ import { idsBetween, itemsOn } from '@/data/repos/sessions';
 import { loadSettings } from '@/data/repos/settings';
 import { dueCards, type CardRef } from '@/data/repos/srs';
 import { minutesFor } from '@/core/readingSpeed';
+import { editionFor } from '@/data/repos/news';
 import { usePrefs } from '@/store/prefs';
 
-export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall'; title: string; detail: string; done: boolean; href: string };
+export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall' | 'news'; title: string; detail: string; done: boolean; href: string };
 export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean };
 
 // Recomputes the plan on every focus. The planner is deterministic, so this is stable all day.
 export function useToday(): Today | null {
   const [today, setToday] = useState<Today | null>(null);
   const wpm = usePrefs((s) => s.prefs.wpm);
+  const newsOn = usePrefs((s) => s.prefs.newsOn);
 
   useFocusEffect(
     useCallback(() => {
       let live = true;
       (async () => {
         const date = localDate();
-        const [settings, quotes, recentQuoteIds, reads, seenReadIds, cards, items] = await Promise.all([
+        const [settings, quotes, recentQuoteIds, reads, seenReadIds, cards, items, news] = await Promise.all([
           loadSettings(),
           deckQuotes(),
           idsBetween('quote_shown', addDays(date, -NO_REPEAT_DAYS), date),
@@ -31,6 +33,7 @@ export function useToday(): Today | null {
           idsBetween('read_done', '0000-00-00', date),
           dueCards(date),
           itemsOn(date),
+          newsOn ? editionFor(date) : Promise.resolve([]),
         ]);
         const plan = planToday<Quote, ReadSummary, CardRef>(date, settings, { quotes, recentQuoteIds, reads, seenReadIds, cards });
         const has = (kind: string, id: string) => items.some((i) => i.kind === kind && i.ref_id === id);
@@ -47,13 +50,16 @@ export function useToday(): Today | null {
         if (plan.recall.length > 0 || recallDone)
           steps.push({ key: 'recall', title: 'Recall', detail: `${plan.recall.length} due`, done: recallDone, href: '/recall' });
 
+        if (news.length > 0)
+          steps.push({ key: 'news', title: 'News', detail: `${news.length} items`, done: has('news_done', 'news'), href: '/news' });
+
         const doneCount = steps.filter((s) => s.done).length;
         if (live) setToday({ plan, steps, doneCount, allDone: steps.length > 0 && doneCount === steps.length });
       })().catch((e) => console.error('Could not build today', e));
       return () => {
         live = false;
       };
-    }, [wpm]),
+    }, [wpm, newsOn]),
   );
 
   return today;

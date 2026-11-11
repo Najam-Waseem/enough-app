@@ -1,6 +1,6 @@
 import { getDb } from '../db';
 
-export type ItemKind = 'quote_shown' | 'read_done' | 'deck_done' | 'recall_done';
+export type ItemKind = 'quote_shown' | 'read_done' | 'deck_done' | 'recall_done' | 'news_done';
 
 // ref_ids of `kind` logged on dates in [from, to).
 export async function idsBetween(kind: ItemKind, from: string, to: string): Promise<string[]> {
@@ -25,7 +25,8 @@ export async function logItem(date: string, kind: ItemKind, refId: string, minut
       'INSERT OR IGNORE INTO session_items (date, kind, ref_id, ts) VALUES (?,?,?,?)',
       date, kind, refId, Date.now(),
     );
-    if (kind === 'quote_shown' || res.changes === 0) return;
+    // Reading the news is not what makes a day count.
+    if (kind === 'quote_shown' || kind === 'news_done' || res.changes === 0) return;
     await tx.runAsync(
       `INSERT INTO sessions (date, minutes_read, items_done, completed) VALUES (?, ?, 1, 1)
        ON CONFLICT(date) DO UPDATE SET minutes_read = minutes_read + excluded.minutes_read,

@@ -16,6 +16,7 @@ import { changePref, loadPrefsIntoStore } from '@/services/prefs';
 import { sendTestReminder } from '@/services/reminder';
 import { DEFAULT_WPM } from '@/core/readingSpeed';
 import { canLock, unlock } from '@/services/appLock';
+import { refreshNews } from '@/data/newsFeed';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -53,6 +54,10 @@ export default function Settings() {
     if (want && !(await unlock())) return setLockNote('');
     await changePref('lock', want);
     setLockNote(want ? 'Enough now asks for your fingerprint or PIN when you open it.' : '');
+  };
+  const setNews = async (on: boolean) => {
+    await changePref('newsOn', on);
+    if (on) refreshNews().catch(() => {}); // the first edition can be ready by the time you look at Today
   };
   const testReminder = async () => {
     try {
@@ -156,6 +161,13 @@ export default function Settings() {
         <Text style={head}>Reading speed</Text>
         <Body>{`About ${prefs.wpm} words a minute${prefs.wpm === DEFAULT_WPM ? ', the usual starting point' : ''}. Read times use this.`}</Body>
         <Button label="Time my reading" variant="outline" onPress={() => router.push('/calibrate' as Href)} />
+
+        <Text style={head}>News</Text>
+        <View style={styles.chips}>
+          <Chip label="Off" on={!prefs.newsOn} onPress={() => void setNews(false).catch(console.error)} />
+          <Chip label="On" on={prefs.newsOn} onPress={() => void setNews(true).catch(console.error)} />
+        </View>
+        <Body>Up to five items a day, three on AI and tech and two on the economy, from eight outlets. It is fetched when you open the app, twice a day at most, and there is no refresh.</Body>
 
         <Text style={head}>App lock</Text>
         <View style={styles.chips}>
