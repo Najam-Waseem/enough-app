@@ -36,9 +36,19 @@ export const READER_SIZES = [
   { label: 'Large', size: 22 },
 ] as const;
 
-export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean };
-export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false };
-export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded' } as const;
+// Late-night swap: from this time until SWAP_UNTIL the app opens on one short read instead of Today.
+export const SWAP_OFF = -1;
+export const SWAP_TIMES = [SWAP_OFF, 21 * 60, 22 * 60, 23 * 60] as const; // minutes after midnight
+export const SWAP_UNTIL = 5 * 60;
+
+export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean; swapFrom: number };
+export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false, swapFrom: SWAP_OFF };
+export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded', swapFrom: 'swap_from' } as const;
+
+// nowMinutes: minutes after local midnight. The window runs past midnight to SWAP_UNTIL.
+export function inSwapHours(nowMinutes: number, swapFrom: number): boolean {
+  return swapFrom !== SWAP_OFF && (nowMinutes >= swapFrom || nowMinutes < SWAP_UNTIL);
+}
 
 export function reminderLabel(minutes: number): string {
   return minutes === REMINDER_OFF ? 'Off' : `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
@@ -48,10 +58,12 @@ export function parsePrefs(rows: Record<string, string | undefined>): Prefs {
   const reminder = Number(rows[PREF_KEYS.reminder]);
   const size = Number(rows[PREF_KEYS.readerSize]);
   const theme = rows[PREF_KEYS.theme];
+  const swap = Number(rows[PREF_KEYS.swapFrom]);
   return {
     reminder: rows[PREF_KEYS.reminder] !== undefined && (REMINDER_TIMES as readonly number[]).includes(reminder) ? reminder : DEFAULT_PREFS.reminder,
     theme: (THEMES as readonly (string | undefined)[]).includes(theme) ? (theme as Theme) : DEFAULT_PREFS.theme,
     readerSize: READER_SIZES.some((s) => s.size === size) ? size : DEFAULT_PREFS.readerSize,
     onboarded: rows[PREF_KEYS.onboarded] === '1',
+    swapFrom: rows[PREF_KEYS.swapFrom] !== undefined && (SWAP_TIMES as readonly number[]).includes(swap) ? swap : DEFAULT_PREFS.swapFrom,
   };
 }

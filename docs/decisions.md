@@ -30,6 +30,9 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - With fewer fresh quotes than the deck size, the deck is smaller rather than repeating a quote.
 - Unchecked feed quotes are in the deck in every build, labelled "Unverified". Disputed and misattributed quotes never are.
 
+- Late-night swap (11 Nov 2026): off unless you choose 21:00, 22:00 or 23:00. From then until 5:00, launching the app opens the one-minute read if it is not done yet. It fires once per launch, not on return from the background.
+- Search (11 Nov 2026): on the Saved tab, across every showable quote (wording or author), your highlights and your journal. Ten results per group, no load more.
+
 ## Open
 
 - [x] Reader (M7). Checked on the Pixel 7, 11 Nov 2026: Walden reopened on the same lines after going back and after the app was closed. Decision, 11 Nov 2026: keep the custom reflowable reader for bundled books; the WebView EPUB fallback is not needed. Your place is saved as the chapter plus how far down it you scrolled, so changing the reading text size moves you a little; good enough for now, character anchors would fix it. Earlier notes: a reflowable reader for Meditations, Walden, Narrative of Frederick Douglass, the Enchiridion and Lincoln's Second Inaugural, with chapters, text size from Settings and your place saved. Still to do: highlights in books (character anchors), and The WebView EPUB fallback is not needed unless resume proves unreliable.

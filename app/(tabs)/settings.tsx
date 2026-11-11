@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
 import { DEFAULT_SETTINGS, type Settings as AppSettings } from '@/core/sessionPlanner';
-import { DECK_SIZES, MIXES, READER_SIZES, RECALL_CAPS, REMINDER_TIMES, THEMES, reminderLabel, type Prefs } from '@/core/settings';
+import { DECK_SIZES, MIXES, READER_SIZES, RECALL_CAPS, REMINDER_TIMES, SWAP_TIMES, THEMES, reminderLabel, type Prefs } from '@/core/settings';
 import { libraryInfo, refreshQuoteFeed } from '@/data/quoteFeed';
 import { loadSettings, saveSetting } from '@/data/repos/settings';
 import { resetHistory } from '@/data/repos/sessions';
@@ -120,6 +120,14 @@ export default function Settings() {
         </View>
         <Button label="Send a test reminder" variant="outline" onPress={() => void testReminder()} />
         {reminderNote !== '' && <Body>{reminderNote}</Body>}
+
+        <Text style={head}>Late-night swap</Text>
+        <View style={styles.chips}>
+          {SWAP_TIMES.map((m) => (
+            <Chip key={m} label={reminderLabel(m)} on={prefs.swapFrom === m} onPress={() => void setPref('swapFrom', m)} />
+          ))}
+        </View>
+        <Body>From this time until 5:00, Enough opens on your one-minute read instead of the whole day.</Body>
 
         <Text style={head}>Theme</Text>
         <View style={styles.chips}>

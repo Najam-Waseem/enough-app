@@ -1,16 +1,32 @@
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useToday } from '@/hooks/useToday';
+import { inSwapHours } from '@/core/settings';
+import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { ProgressRing } from '@/ui/components/ProgressRing';
 import { Row } from '@/ui/components/Row';
 import { fonts, space, type } from '@/ui/tokens';
 
+// shortcut: the swap happens once per app launch, not when the app comes back from the background; add an AppState check if that misses the moment.
+let swapped = false;
+
 export default function Today() {
   const { c } = useTheme();
   const today = useToday();
+  const swapFrom = usePrefs((s) => s.prefs.swapFrom);
+
+  // Late at night, open on the one-minute read instead of the whole day. Back returns here.
+  useEffect(() => {
+    const oneMin = today?.steps.find((s) => s.key === 'oneMin');
+    const now = new Date();
+    if (swapped || !oneMin || oneMin.done || !inSwapHours(now.getHours() * 60 + now.getMinutes(), swapFrom)) return;
+    swapped = true;
+    router.push(oneMin.href as Href);
+  }, [today, swapFrom]);
   if (!today) return <Screen />;
 
   const { plan, steps, doneCount, allDone } = today;
