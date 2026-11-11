@@ -8,6 +8,8 @@ const STATUSES = ['unchecked', 'verified', 'paraphrase', 'disputed', 'misattribu
 const online = process.argv.includes('--online');
 const errors = [];
 const warnings = [];
+// Najam's decision of 8 Nov 2026: the attributed tier ships as Unverified, so it is counted, not warned about.
+const ATTRIBUTED = 'content/quotes.attributed.json';
 const quotes = FILES.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).quotes.map((q) => ({ ...q, file: f })));
 
 const ids = new Set();
@@ -23,8 +25,9 @@ for (const q of quotes) {
   if (texts.has(q.text)) errors.push(`${at}: duplicate text`);
   ids.add(q.id);
   texts.add(q.text);
-  if (q.status === 'unchecked') warnings.push(`${at}: unchecked (blocks a release build, once the feed is separated)`);
-  else if (/todo/i.test(`${q.locator} ${q.verified_against} ${q.license}`)) errors.push(`${at}: checked quote still has a TODO`);
+  if (q.status === 'unchecked' && q.file !== ATTRIBUTED) warnings.push(`${at}: unchecked (blocks a release build)`);
+  if (q.status !== 'unchecked' && q.file === ATTRIBUTED) errors.push(`${at}: the attributed tier holds unchecked quotes only`);
+  if (q.status !== 'unchecked' && /todo/i.test(`${q.locator} ${q.verified_against} ${q.license}`)) errors.push(`${at}: checked quote still has a TODO`);
 }
 
 // Reads: structure, length, a real source book, and (when the book is in tools/.cache) wording that is verbatim.
@@ -60,6 +63,16 @@ for (const r of reads) {
   });
 }
 
+// Offline: a checked quote whose source is a cached Gutenberg text must appear in it word for word.
+let bookChecked = 0;
+for (const q of quotes.filter((x) => x.status !== 'unchecked')) {
+  const pg = /gutenberg\.org\/cache\/epub\/(\d+)\//.exec(q.verified_against)?.[1];
+  if (!pg || !existsSync(`tools/.cache/pg${pg}.txt`)) continue;
+  if (!sourceText.has(pg)) sourceText.set(pg, clean(readFileSync(`tools/.cache/pg${pg}.txt`, 'utf8')));
+  if (!sourceText.get(pg).includes(clean(q.text).replace(/[.!?]+$/, ''))) errors.push(`${q.file} ${q.id}: wording not found in Gutenberg #${pg}`);
+  bookChecked++;
+}
+
 if (online) {
   const cache = new Map();
   for (const q of quotes.filter((x) => x.status !== 'unchecked')) {
@@ -73,7 +86,9 @@ if (online) {
 }
 
 for (const w of warnings.slice(0, 3)) console.log('warn', w);
-if (warnings.length > 3) console.log(`warn ... and ${warnings.length - 3} more unchecked`);
+if (warnings.length > 3) console.log(`warn ... and ${warnings.length - 3} more`);
+console.log(`${quotes.filter((q) => q.file === ATTRIBUTED).length} attributed quotes, shown as Unverified`);
+console.log(`${bookChecked} quotes matched word for word against the cached books`);
 for (const e of errors) console.log('ERROR', e);
 console.log(`${reads.length} reads, ${quotes.length} quotes, ${quotes.filter((q) => q.status !== 'unchecked').length} checked, ${errors.length} errors${online ? ' (online check on)' : ''}`);
 process.exit(errors.length ? 1 : 0);

@@ -1,24 +1,245 @@
 {
   "_note": "Input for tools/make-reads.mjs. Each read starts at the exact words in 'start' and runs to about the target length for its kind.",
   "reads": [
-    { "id": "r101", "kind": "1min", "title": "Begin the morning", "book": "b001", "start": "Begin the morning by saying", "locator": "Book II, section 1" },
-    { "id": "r102", "kind": "1min", "title": "When you rise unwillingly", "book": "b001", "start": "In the morning when thou risest unwillingly", "locator": "Book V, section 1" },
-    { "id": "r103", "kind": "1min", "title": "The retreat within", "book": "b001", "start": "Men seek retreats for themselves", "locator": "Book IV, section 3" },
-    { "id": "r104", "kind": "1min", "title": "What is in your power", "book": "b004", "start": "There are things which are within our power", "locator": "Enchiridion, sections I and II" },
-    { "id": "r105", "kind": "1min", "title": "Present time", "book": "b005", "start": "Busy men, therefore, possess present time", "locator": "Of the Shortness of Life, section X" },
-    { "id": "r106", "kind": "1min", "title": "Quiet desperation", "book": "b002", "start": "The mass of men lead lives of quiet desperation", "locator": "Walden, Economy" },
-    { "id": "r107", "kind": "1min", "title": "Believe your own thought", "book": "b003", "start": "To believe your own thought", "locator": "Self-Reliance" },
-    { "id": "r108", "kind": "1min", "title": "Lost time", "book": "b009", "start": "How much more than is necessary do we spend in sleep", "locator": "The Way to Wealth" },
-    { "id": "r109", "kind": "1min", "title": "The treasure of patience", "book": "b007", "start": "The treasure of patience", "locator": "Gulistan, chapter III" },
-    { "id": "r110", "kind": "1min", "title": "Judge the truth, not the speaker", "book": "b008", "start": "Such, however, is the tendency of weak minds", "locator": "The Confessions" },
-    { "id": "r111", "kind": "1min", "title": "Why I went to the woods", "book": "b002", "start": "I went to the woods because I wished to live deliberately", "locator": "Walden, Where I Lived, and What I Lived For" },
-    { "id": "r201", "kind": "5min", "title": "Second Inaugural Address", "book": "b011", "start": "Fellow countrymen", "locator": "4 March 1865, the whole address" },
-    { "id": "r202", "kind": "5min", "title": "Self-Reliance", "book": "b003", "start": "There is a time in every man's education", "locator": "Self-Reliance, opening" },
-    { "id": "r203", "kind": "5min", "title": "Simplify", "book": "b002", "start": "Our life is frittered away by detail", "locator": "Walden, Where I Lived, and What I Lived For" },
-    { "id": "r204", "kind": "5min", "title": "Of the Shortness of Life", "book": "b005", "start": "The greater part of mankind, my Paulinus", "locator": "Of the Shortness of Life, opening" },
-    { "id": "r205", "kind": "5min", "title": "What disturbs us", "book": "b004", "start": "Men are disturbed not by things", "locator": "Enchiridion, from section V" },
-    { "id": "r206", "kind": "5min", "title": "Father Abraham on the times", "book": "b009", "start": "I HAVE heard that nothing gives an author so great pleasure", "locator": "The Way to Wealth, opening" },
-    { "id": "r207", "kind": "5min", "title": "Learning to read", "book": "b010", "start": "I was now about twelve", "locator": "Narrative, chapter VII" },
-    { "id": "r208", "kind": "5min", "title": "The thirst for knowledge", "book": "b008", "start": "The thirst for knowledge was innate in me", "locator": "The Confessions, opening of the narrative" }
+    {
+      "id": "r101",
+      "kind": "1min",
+      "title": "Begin the morning",
+      "book": "b001",
+      "start": "Begin the morning by saying",
+      "locator": "Book II, section 1"
+    },
+    {
+      "id": "r102",
+      "kind": "1min",
+      "title": "When you rise unwillingly",
+      "book": "b001",
+      "start": "In the morning when thou risest unwillingly",
+      "locator": "Book V, section 1"
+    },
+    {
+      "id": "r103",
+      "kind": "1min",
+      "title": "The retreat within",
+      "book": "b001",
+      "start": "Men seek retreats for themselves",
+      "locator": "Book IV, section 3"
+    },
+    {
+      "id": "r104",
+      "kind": "1min",
+      "title": "What is in your power",
+      "book": "b004",
+      "start": "There are things which are within our power",
+      "locator": "Enchiridion, sections I and II"
+    },
+    {
+      "id": "r105",
+      "kind": "1min",
+      "title": "Present time",
+      "book": "b005",
+      "start": "Busy men, therefore, possess present time",
+      "locator": "Of the Shortness of Life, section X"
+    },
+    {
+      "id": "r106",
+      "kind": "1min",
+      "title": "Quiet desperation",
+      "book": "b002",
+      "start": "The mass of men lead lives of quiet desperation",
+      "locator": "Walden, Economy"
+    },
+    {
+      "id": "r107",
+      "kind": "1min",
+      "title": "Believe your own thought",
+      "book": "b003",
+      "start": "To believe your own thought",
+      "locator": "Self-Reliance"
+    },
+    {
+      "id": "r108",
+      "kind": "1min",
+      "title": "Lost time",
+      "book": "b009",
+      "start": "How much more than is necessary do we spend in sleep",
+      "locator": "The Way to Wealth"
+    },
+    {
+      "id": "r109",
+      "kind": "1min",
+      "title": "The treasure of patience",
+      "book": "b007",
+      "start": "The treasure of patience",
+      "locator": "Gulistan, chapter III"
+    },
+    {
+      "id": "r110",
+      "kind": "1min",
+      "title": "Judge the truth, not the speaker",
+      "book": "b008",
+      "start": "Such, however, is the tendency of weak minds",
+      "locator": "The Confessions"
+    },
+    {
+      "id": "r111",
+      "kind": "1min",
+      "title": "Why I went to the woods",
+      "book": "b002",
+      "start": "I went to the woods because I wished to live deliberately",
+      "locator": "Walden, Where I Lived, and What I Lived For"
+    },
+    {
+      "id": "r201",
+      "kind": "5min",
+      "title": "Second Inaugural Address",
+      "book": "b011",
+      "start": "Fellow countrymen",
+      "locator": "4 March 1865, the whole address"
+    },
+    {
+      "id": "r202",
+      "kind": "5min",
+      "title": "Self-Reliance",
+      "book": "b003",
+      "start": "There is a time in every man's education",
+      "locator": "Self-Reliance, opening"
+    },
+    {
+      "id": "r203",
+      "kind": "5min",
+      "title": "Simplify",
+      "book": "b002",
+      "start": "Our life is frittered away by detail",
+      "locator": "Walden, Where I Lived, and What I Lived For"
+    },
+    {
+      "id": "r204",
+      "kind": "5min",
+      "title": "Of the Shortness of Life",
+      "book": "b005",
+      "start": "The greater part of mankind, my Paulinus",
+      "locator": "Of the Shortness of Life, opening"
+    },
+    {
+      "id": "r205",
+      "kind": "5min",
+      "title": "What disturbs us",
+      "book": "b004",
+      "start": "Men are disturbed not by things",
+      "locator": "Enchiridion, from section V"
+    },
+    {
+      "id": "r206",
+      "kind": "5min",
+      "title": "Father Abraham on the times",
+      "book": "b009",
+      "start": "I HAVE heard that nothing gives an author so great pleasure",
+      "locator": "The Way to Wealth, opening"
+    },
+    {
+      "id": "r207",
+      "kind": "5min",
+      "title": "Learning to read",
+      "book": "b010",
+      "start": "I was now about twelve",
+      "locator": "Narrative, chapter VII"
+    },
+    {
+      "id": "r208",
+      "kind": "5min",
+      "title": "The thirst for knowledge",
+      "book": "b008",
+      "start": "The thirst for knowledge was innate in me",
+      "locator": "The Confessions, opening of the narrative"
+    },
+    {
+      "id": "r112",
+      "kind": "1min",
+      "title": "Three thousand years",
+      "book": "b001",
+      "start": "Though thou shouldest be going to live three thousand years",
+      "locator": "Book II, section 14"
+    },
+    {
+      "id": "r113",
+      "kind": "1min",
+      "title": "The soul is dyed by the thoughts",
+      "book": "b001",
+      "start": "Such as are thy habitual thoughts",
+      "locator": "Book V, section 16"
+    },
+    {
+      "id": "r114",
+      "kind": "1min",
+      "title": "How many are gone",
+      "book": "b001",
+      "start": "Think continually how many physicians are dead",
+      "locator": "Book IV, section 48"
+    },
+    {
+      "id": "r115",
+      "kind": "1min",
+      "title": "Read deliberately",
+      "book": "b002",
+      "start": "Books must be read as deliberately",
+      "locator": "Walden, Reading"
+    },
+    {
+      "id": "r116",
+      "kind": "1min",
+      "title": "Life is hurrying on",
+      "book": "b005",
+      "start": "Why! you are busy, but life is hurrying on",
+      "locator": "Of the Shortness of Life, section VIII"
+    },
+    {
+      "id": "r117",
+      "kind": "1min",
+      "title": "Content to seem foolish",
+      "book": "b004",
+      "start": "Do not desire to be thought to know anything",
+      "locator": "Enchiridion, section XIII"
+    },
+    {
+      "id": "r118",
+      "kind": "1min",
+      "title": "A friend",
+      "book": "b003",
+      "start": "A friend is a person with whom I may be sincere",
+      "locator": "Friendship"
+    },
+    {
+      "id": "r119",
+      "kind": "1min",
+      "title": "Meet your life",
+      "book": "b002",
+      "start": "However mean your life is, meet it and live it",
+      "locator": "Walden, Conclusion"
+    },
+    {
+      "id": "r209",
+      "kind": "5min",
+      "title": "Why I left the woods",
+      "book": "b002",
+      "start": "I left the woods for as good a reason as I went there",
+      "locator": "Walden, Conclusion"
+    },
+    {
+      "id": "r210",
+      "kind": "5min",
+      "title": "Not death, but wrong",
+      "book": "b006",
+      "start": "The difficulty, my friends, is not to avoid death",
+      "locator": "Apology, near the end"
+    },
+    {
+      "id": "r211",
+      "kind": "5min",
+      "title": "A slave made a man",
+      "book": "b010",
+      "start": "You have seen how a man was made a slave",
+      "locator": "Narrative, chapter X"
+    }
   ]
 }
