@@ -78,6 +78,13 @@ export default function Today() {
               />
             ))}
           </View>
+          {today.checkin && (
+            <Button
+              label={today.checkin === 'morning' ? 'Morning check-in' : 'Evening check-in'}
+              variant="text"
+              onPress={() => router.push(`/checkin?kind=${today.checkin}` as Href)}
+            />
+          )}
         </>
       )}
       </ScrollView>

@@ -9,11 +9,13 @@ import { loadSettings } from '@/data/repos/settings';
 import { dueCards, type CardRef } from '@/data/repos/srs';
 import { minutesFor } from '@/core/readingSpeed';
 import { editionFor } from '@/data/repos/news';
+import { checkinDate, checkinFor, type CheckinKind } from '@/core/checkin';
+import { checkinsOn } from '@/data/repos/checkins';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
 
 export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall' | 'news'; title: string; detail: string; done: boolean; href: string };
-export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean };
+export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean; checkin: CheckinKind | null };
 
 // Recomputes the plan on every focus. The planner is deterministic, so this is stable all day.
 export function useToday(): Today | null {
@@ -56,7 +58,11 @@ export function useToday(): Today | null {
           steps.push({ key: 'news', title: 'News', detail: `${news.length} items`, done: has('news_done', 'news'), href: '/news' });
 
         const doneCount = steps.filter((s) => s.done).length;
-        if (live) setToday({ plan, steps, doneCount, allDone: steps.length > 0 && doneCount === steps.length });
+        // The check-in that fits the hour, if it is not written yet. Optional, so it is not a step.
+        const now = new Date();
+        const slot = checkinFor(now.getHours());
+        const written = slot ? (await checkinsOn(checkinDate(now))).some((k) => k.kind === slot) : true;
+        if (live) setToday({ plan, steps, doneCount, allDone: steps.length > 0 && doneCount === steps.length, checkin: written ? null : slot });
       })().catch((e) => console.error('Could not build today', e));
       return () => {
         live = false;
