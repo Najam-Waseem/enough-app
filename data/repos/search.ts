@@ -1,0 +1,27 @@
+import { getDb } from '../db';
+import { likePattern, SEARCH_LIMIT } from '@/core/search';
+import type { Entry } from './journal';
+import type { SavedHighlight, SavedQuote } from './saved';
+
+export type Group<T> = { items: T[]; total: number };
+export type SearchResult = { quotes: Group<SavedQuote>; highlights: Group<SavedHighlight>; entries: Group<Entry> };
+
+// Every quote that can be shown (disputed and misattributed ones never are), your highlights and your journal.
+export async function searchAll(q: string): Promise<SearchResult> {
+  const db = await getDb();
+  const p = likePattern(q);
+  const group = async <T>(from: string, select: string, order: string, args: string[]): Promise<Group<T>> => {
+    const total = (await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n ${from}`, ...args))?.n ?? 0;
+    const items = await db.getAllAsync<T>(`SELECT ${select} ${from} ORDER BY ${order} LIMIT ${SEARCH_LIMIT}`, ...args);
+    return { items, total };
+  };
+  const [quotes, highlights, entries] = await Promise.all([
+    group<SavedQuote>(
+      `FROM quotes q WHERE q.status NOT IN ('disputed', 'misattributed') AND (q.text LIKE ? ESCAPE '\\' OR q.author LIKE ? ESCAPE '\\')`,
+      'q.id, q.text, q.author, q.work_id', 'q.author, q.id', [p, p],
+    ),
+    group<SavedHighlight>(`FROM highlights h JOIN reads r ON r.id = h.ref_id WHERE h.text LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md', 'h.created_at DESC', [p]),
+    group<Entry>(`FROM journal_entries e WHERE e.body LIKE ? ESCAPE '\\'`, 'e.id, e.body, e.created_at', 'e.created_at DESC', [p]),
+  ]);
+  return { quotes, highlights, entries };
+}
