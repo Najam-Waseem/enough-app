@@ -15,6 +15,7 @@ import { readBackupFile, saveBackupFile } from '@/services/backupFile';
 import { changePref, loadPrefsIntoStore } from '@/services/prefs';
 import { sendTestReminder } from '@/services/reminder';
 import { DEFAULT_WPM } from '@/core/readingSpeed';
+import { canLock, unlock } from '@/services/appLock';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -30,6 +31,7 @@ export default function Settings() {
   const [note, setNote] = useState('');
   const [reminderNote, setReminderNote] = useState('');
   const [backupNote, setBackupNote] = useState('');
+  const [lockNote, setLockNote] = useState('');
   const [s, setS] = useState<AppSettings>(DEFAULT_SETTINGS);
   const load = useCallback(() => {
     libraryInfo().then(setInfo).catch(console.error);
@@ -44,6 +46,13 @@ export default function Settings() {
   const setPref = async <K extends keyof Prefs>(name: K, value: Prefs[K]) => {
     const result = await changePref(name, value);
     if (name === 'reminder') setReminderNote(result === 'denied' ? NOTIFICATIONS_OFF : '');
+  };
+  // Turning the lock on asks for your fingerprint first, so you know it works before it is needed.
+  const setLock = async (want: boolean) => {
+    if (want && !(await canLock())) return setLockNote('Set a screen lock on your phone first, then turn this on.');
+    if (want && !(await unlock())) return setLockNote('');
+    await changePref('lock', want);
+    setLockNote(want ? 'Enough now asks for your fingerprint or PIN when you open it.' : '');
   };
   const testReminder = async () => {
     try {
@@ -147,6 +156,13 @@ export default function Settings() {
         <Text style={head}>Reading speed</Text>
         <Body>{`About ${prefs.wpm} words a minute${prefs.wpm === DEFAULT_WPM ? ', the usual starting point' : ''}. Read times use this.`}</Body>
         <Button label="Time my reading" variant="outline" onPress={() => router.push('/calibrate' as Href)} />
+
+        <Text style={head}>App lock</Text>
+        <View style={styles.chips}>
+          <Chip label="Off" on={!prefs.lock} onPress={() => void setLock(false).catch(console.error)} />
+          <Chip label="On" on={prefs.lock} onPress={() => void setLock(true).catch(console.error)} />
+        </View>
+        <Body>{lockNote || 'Asks for your fingerprint or phone PIN when you open Enough, and again after it has been away for 30 seconds.'}</Body>
 
         <Text style={head}>Backup</Text>
         <Body>Your saves, highlights, journal, recall history and settings, in one file you keep.</Body>

@@ -47,7 +47,7 @@ describe('parsePrefs', () => {
   });
 
   it('reads stored values', () => {
-    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', onboarded: '1', swap_from: '1320', reading_wpm: '240' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, onboarded: true, swapFrom: 1320, wpm: 240 });
+    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', onboarded: '1', swap_from: '1320', reading_wpm: '240', app_lock: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, onboarded: true, swapFrom: 1320, wpm: 240, lock: true });
   });
 
   it('ignores values it does not offer', () => {

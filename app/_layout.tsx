@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +10,9 @@ import { getDb } from '@/data/db';
 import { refreshQuoteFeed } from '@/data/quoteFeed';
 import { loadPrefsIntoStore } from '@/services/prefs';
 import { useTheme } from '@/hooks/useTheme';
+import { useAppLock } from '@/hooks/useAppLock';
+import { Body, Screen } from '@/ui/components/Screen';
+import { Button } from '@/ui/components/Button';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,6 +25,12 @@ export default function RootLayout() {
     'Inter-SemiBold': Inter_600SemiBold,
   });
   const [dbReady, setDbReady] = useState(false);
+  const { locked, tryUnlock } = useAppLock();
+
+  // Ask once each time the app locks; after a cancel, the button asks again.
+  useEffect(() => {
+    if (locked) tryUnlock().catch(console.error);
+  }, [locked]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     getDb()
@@ -46,6 +56,15 @@ export default function RootLayout() {
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }} />
+      {/* Covers the app instead of replacing it, so you come back to the same place. */}
+      {locked && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: c.bg }]}>
+          <Screen title="Enough is locked">
+            <Body>Use your fingerprint or your phone's PIN to open it.</Body>
+            <Button label="Unlock" onPress={() => void tryUnlock().catch(console.error)} />
+          </Screen>
+        </View>
+      )}
     </>
   );
 }

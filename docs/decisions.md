@@ -33,6 +33,9 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - Late-night swap (11 Nov 2026): off unless you choose 21:00, 22:00 or 23:00. From then until 5:00, launching the app opens the one-minute read if it is not done yet. It fires once per launch, not on return from the background.
 - Search (11 Nov 2026): on the Saved tab, across every showable quote (wording or author), your highlights and your journal. Ten results per group, no load more.
 
+- App lock (11 Nov 2026): off by default. Uses the phone’s fingerprint with its own PIN, pattern or password as the fallback; Enough stores no PIN. Locks at launch and after 30 seconds away. Not in backups, so a restore never locks you out.
+- Reading speed (11 Nov 2026): 200 words a minute until you time the one-minute Meditations passage in Settings; the result (100 to 450) sets read and chapter times.
+
 ## Open
 
 - [x] Reader (M7). Checked on the Pixel 7, 11 Nov 2026: Walden reopened on the same lines after going back and after the app was closed. Decision, 11 Nov 2026: keep the custom reflowable reader for bundled books; the WebView EPUB fallback is not needed. Your place is saved as the chapter plus how far down it you scrolled, so changing the reading text size moves you a little; good enough for now, character anchors would fix it. Earlier notes: a reflowable reader for Meditations, Walden, Narrative of Frederick Douglass, the Enchiridion and Lincoln's Second Inaugural, with chapters, text size from Settings and your place saved. Still to do: highlights in books (character anchors), and The WebView EPUB fallback is not needed unless resume proves unreliable.
@@ -46,6 +49,6 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - [ ] Error colour for the palette, with 4.5:1 contrast on both backgrounds.
 - [ ] Whether to build a pause overlay on other apps (needs Accessibility or Usage Access permission; not researched).
 - [x] Jest: `jest-expo@57.0.6` with Jest 29 runs the `core/` tests on SDK 57 (M2).
-- [ ] MMKV, NativeWind/Reanimated/Moti, expo-speech, expo-local-authentication: not researched. Verify on a dev build before relying on them.
+- [ ] MMKV, NativeWind/Reanimated/Moti, expo-speech: not researched. (expo-local-authentication 57.0.3 is in use for the app lock, an Expo module so it runs on the New Architecture; it built on 11 Nov 2026, the prompt itself is checked on the phone.) Verify on a dev build before relying on them.
 - [ ] Whether `expo-sqlite` and Zustand behave on SDK 57 with the New Architecture.
 - [ ] Reminder reliability on Najam's phone brand (Xiaomi, Oppo and Vivo kill background apps).
