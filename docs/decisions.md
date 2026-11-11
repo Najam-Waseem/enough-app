@@ -30,13 +30,15 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - With fewer fresh quotes than the deck size, the deck is smaller rather than repeating a quote.
 - Unchecked feed quotes are in the deck in every build, labelled "Unverified". Disputed and misattributed quotes never are.
 
-- Late-night swap (11 Nov 2026): off unless you choose 21:00, 22:00 or 23:00. From then until 5:00, launching the app opens the one-minute read if it is not done yet. It fires once per launch, not on return from the background.
+- Late-night swap (11 Nov 2026): off unless you choose 21:00, 22:00 or 23:00. From then until 5:00, launching the app opens the one-minute read if it is not done yet. It fires once per launch and again each time the app starts fresh after a break.
 - Search (11 Nov 2026): on the Saved tab, across every showable quote (wording or author), your highlights and your journal. Ten results per group, no load more.
 
 - App lock (11 Nov 2026): off by default. Uses the phone’s fingerprint with its own PIN, pattern or password as the fallback; Enough stores no PIN. Locks at launch and after 30 seconds away. Not in backups, so a restore never locks you out.
 - Reading speed (11 Nov 2026): 200 words a minute until you time the one-minute Meditations passage in Settings; the result (100 to 450) sets read and chapter times.
 
 - News edition (Najam, 11 Nov 2026): off until you turn it on. Eight feeds (MIT Technology Review, Ars Technica, Hacker News 100+, Import AI; Dawn, Business Recorder, BBC Business, Guardian Economics). Up to 3 AI and 2 economy items a day, sources taken in turn, items from the last 48 hours, never repeated. Each shows headline, source, date and the feed's own description cut to about 200 characters (Najam chose snippets before the outlets' terms were read), and links out. Fetched on app open at most every 12 hours with ETag and If-Modified-Since. Parsed by a small RSS reader in core/news.ts instead of fast-xml-parser (its current release was days old and adds six packages).
+
+- Coming back (Najam, 11 Nov 2026): after 10 minutes away, or on a new day, the app closes what was open and starts on a fresh Today for the current date. Shorter trips (the fingerprint prompt, a quick switch) keep your place. Books and reads keep their saved position either way.
 
 ## Open
 

@@ -5,14 +5,12 @@ import { useTheme } from '@/hooks/useTheme';
 import { useToday } from '@/hooks/useToday';
 import { inSwapHours } from '@/core/settings';
 import { usePrefs } from '@/store/prefs';
+import { useSession } from '@/store/session';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { ProgressRing } from '@/ui/components/ProgressRing';
 import { Row } from '@/ui/components/Row';
 import { fonts, space, type } from '@/ui/tokens';
-
-// shortcut: the swap happens once per app launch, not when the app comes back from the background; add an AppState check if that misses the moment.
-let swapped = false;
 
 export default function Today() {
   const { c } = useTheme();
@@ -23,8 +21,9 @@ export default function Today() {
   useEffect(() => {
     const oneMin = today?.steps.find((s) => s.key === 'oneMin');
     const now = new Date();
-    if (swapped || !oneMin || oneMin.done || !inSwapHours(now.getHours() * 60 + now.getMinutes(), swapFrom)) return;
-    swapped = true;
+    // Once per launch, and once more each time the app comes back after a break.
+    if (useSession.getState().swapped || !oneMin || oneMin.done || !inSwapHours(now.getHours() * 60 + now.getMinutes(), swapFrom)) return;
+    useSession.setState({ swapped: true });
     router.push(oneMin.href as Href);
   }, [today, swapFrom]);
   if (!today) return <Screen />;

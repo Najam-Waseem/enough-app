@@ -10,6 +10,7 @@ import { dueCards, type CardRef } from '@/data/repos/srs';
 import { minutesFor } from '@/core/readingSpeed';
 import { editionFor } from '@/data/repos/news';
 import { usePrefs } from '@/store/prefs';
+import { useSession } from '@/store/session';
 
 export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall' | 'news'; title: string; detail: string; done: boolean; href: string };
 export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean };
@@ -19,6 +20,7 @@ export function useToday(): Today | null {
   const [today, setToday] = useState<Today | null>(null);
   const wpm = usePrefs((s) => s.prefs.wpm);
   const newsOn = usePrefs((s) => s.prefs.newsOn);
+  const resumes = useSession((s) => s.resumes); // a fresh start after a break rebuilds for today's date
 
   useFocusEffect(
     useCallback(() => {
@@ -59,7 +61,7 @@ export function useToday(): Today | null {
       return () => {
         live = false;
       };
-    }, [wpm, newsOn]),
+    }, [wpm, newsOn, resumes]),
   );
 
   return today;

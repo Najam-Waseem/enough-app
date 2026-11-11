@@ -13,6 +13,7 @@ import { usePrefs } from '@/store/prefs';
 import { loadPrefsIntoStore } from '@/services/prefs';
 import { useTheme } from '@/hooks/useTheme';
 import { useAppLock } from '@/hooks/useAppLock';
+import { useResume } from '@/hooks/useResume';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 
@@ -28,6 +29,7 @@ export default function RootLayout() {
   });
   const [dbReady, setDbReady] = useState(false);
   const { locked, tryUnlock } = useAppLock();
+  useResume();
 
   // Ask once each time the app locks; after a cancel, the button asks again.
   useEffect(() => {
