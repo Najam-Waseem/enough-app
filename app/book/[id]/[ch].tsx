@@ -16,6 +16,7 @@ export default function Chapter() {
   const { id, ch } = useLocalSearchParams<{ id: string; ch: string }>();
   const index = Number(ch);
   const size = usePrefs((s) => s.prefs.readerSize);
+  const font = fonts[usePrefs((s) => s.prefs.readerFont)];
   const meta = library.books.find((b) => b.id === id);
   const [text, setText] = useState<BookText | null>(null);
   const scroll = useRef<ScrollView>(null);
@@ -76,7 +77,7 @@ export default function Chapter() {
           {chapter.title}
         </Text>
         {chapter.paragraphs.map((p, k) => (
-          <Text key={k} style={[styles.body, { color: c.text, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>
+          <Text key={k} style={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>
             {p}
           </Text>
         ))}

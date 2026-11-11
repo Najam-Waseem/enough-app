@@ -17,6 +17,7 @@ const PASSAGE_ID = 'r101';
 export default function Calibrate() {
   const { c } = useTheme();
   const size = usePrefs((s) => s.prefs.readerSize);
+  const font = fonts[usePrefs((s) => s.prefs.readerFont)];
   const [read, setRead] = useState<Read | null | undefined>(undefined);
   const [phase, setPhase] = useState<'ready' | 'reading' | 'done'>('ready');
   const [result, setResult] = useState<number | null>(null);
@@ -49,7 +50,7 @@ export default function Calibrate() {
       {phase === 'reading' && (
         <ScrollView contentContainerStyle={styles.text}>
           {paragraphs.map((p, i) => (
-            <Text key={i} style={[styles.para, { color: c.text, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>
+            <Text key={i} style={[styles.para, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>
               {p}
             </Text>
           ))}

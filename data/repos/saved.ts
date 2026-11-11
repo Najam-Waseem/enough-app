@@ -1,8 +1,17 @@
 import { getDb } from '../db';
 import { createCard } from './srs';
 
-export type SavedQuote = { id: string; text: string; author: string; work_id: string | null; status: string };
-export type SavedHighlight = { id: number; text: string; body_md: string };
+export type SavedQuote = { id: string; text: string; author: string; work_id: string | null; status: string; note?: string | null };
+export type SavedHighlight = { id: number; text: string; body_md: string; note?: string | null };
+
+// A short note on something you kept (R7). An empty note clears it.
+export const NOTE_MAX = 280;
+export async function setNote(kind: 'quote' | 'highlight', id: string | number, note: string) {
+  const db = await getDb();
+  const value = note.trim().slice(0, NOTE_MAX) || null;
+  if (kind === 'quote') await db.runAsync("UPDATE saved SET note = ? WHERE ref_type = 'quote' AND ref_id = ?", value, String(id));
+  else await db.runAsync('UPDATE highlights SET note = ? WHERE id = ?', value, Number(id));
+}
 
 export async function savedQuoteIds(): Promise<string[]> {
   const db = await getDb();
@@ -24,7 +33,7 @@ export async function saveQuote(quoteId: string, date: string) {
 export async function listSavedQuotes(): Promise<SavedQuote[]> {
   const db = await getDb();
   return db.getAllAsync<SavedQuote>(
-    `SELECT q.id, q.text, q.author, q.work_id, q.status FROM saved s
+    `SELECT q.id, q.text, q.author, q.work_id, q.status, s.note FROM saved s
      JOIN quotes q ON s.ref_type = 'quote' AND q.id = s.ref_id ORDER BY s.created_at DESC`,
   );
 }
@@ -62,6 +71,6 @@ export async function toggleHighlight(readId: string, anchor: string, text: stri
 export async function listHighlights(): Promise<SavedHighlight[]> {
   const db = await getDb();
   return db.getAllAsync<SavedHighlight>(
-    `SELECT h.id, h.text, r.body_md FROM highlights h JOIN reads r ON r.id = h.ref_id ORDER BY h.created_at DESC`,
+    `SELECT h.id, h.text, r.body_md, h.note FROM highlights h JOIN reads r ON r.id = h.ref_id ORDER BY h.created_at DESC`,
   );
 }

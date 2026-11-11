@@ -3,7 +3,7 @@ import { backupFileName, buildBackup, countRows, parseBackup, TABLE_ORDER, type 
 const empty = () => Object.fromEntries(TABLE_ORDER.map((t) => [t, [] as Row[]])) as Record<BackupTable, Row[]>;
 const sample = () => {
   const t = empty();
-  t.saved = [{ id: 1, ref_type: 'quote', ref_id: 'q002', created_at: 1000 }];
+  t.saved = [{ id: 1, ref_type: 'quote', ref_id: 'q002', created_at: 1000, note: 'Read this when angry.' }];
   t.reviews = [{ id: 1, srs_card_id: 1, ts: 2000, rating: 'got', recall_text: null }];
   return buildBackup(t, { deck_size: '5', theme: 'dark' }, new Date('2026-11-09T10:00:00Z'));
 };
@@ -13,7 +13,7 @@ describe('backup file', () => {
     const r = parseBackup(JSON.stringify(sample()));
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.backup.tables.saved).toEqual([{ id: 1, ref_type: 'quote', ref_id: 'q002', created_at: 1000 }]);
+      expect(r.backup.tables.saved).toEqual([{ id: 1, ref_type: 'quote', ref_id: 'q002', created_at: 1000, note: 'Read this when angry.' }]);
       expect(r.backup.tables.reviews[0].rating).toBe('got');
       expect(r.backup.settings).toEqual({ deck_size: '5', theme: 'dark' });
       expect(countRows(r.backup)).toBe(2);
@@ -50,7 +50,7 @@ describe('backup file', () => {
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(Object.keys(r.backup.tables)).not.toContain('quotes');
-      expect(r.backup.tables.saved[0]).toEqual({ id: 1, ref_type: 'quote', ref_id: 'q1', created_at: 5 });
+      expect(r.backup.tables.saved[0]).toEqual({ id: 1, ref_type: 'quote', ref_id: 'q1', created_at: 5, note: null });
       expect(r.backup.settings).toEqual({ deck_size: '5' });
     }
   });

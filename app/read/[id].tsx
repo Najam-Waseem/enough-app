@@ -28,6 +28,7 @@ export default function ReadScreen() {
   const [read, setRead] = useState<Read | null | undefined>(undefined);
   const [marked, setMarked] = useState<string[]>([]);
   const size = usePrefs((s) => s.prefs.readerSize);
+  const font = fonts[usePrefs((s) => s.prefs.readerFont)];
 
   useEffect(() => {
     readById(id).then(setRead).catch(() => setRead(null));
@@ -85,7 +86,7 @@ export default function ReadScreen() {
               onPress={() => toggle(k).catch(console.error)}
               style={[styles.para, on && { backgroundColor: c.accentContainer }]}
             >
-              <Text style={[styles.body, { color: c.text, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{p}</Text>
+              <Text style={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{p}</Text>
             </Pressable>
           );
         })}

@@ -4,7 +4,7 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
 import { DEFAULT_SETTINGS, type Settings as AppSettings } from '@/core/sessionPlanner';
-import { DECK_SIZES, MIXES, READER_SIZES, RECALL_CAPS, REMINDER_TIMES, SWAP_TIMES, THEMES, reminderLabel, type Prefs } from '@/core/settings';
+import { DECK_SIZES, MIXES, READER_FONTS, READER_SIZES, RECALL_CAPS, REMINDER_TIMES, SWAP_TIMES, THEMES, reminderLabel, type Prefs } from '@/core/settings';
 import { libraryInfo, refreshQuoteFeed } from '@/data/quoteFeed';
 import { loadSettings, saveSetting } from '@/data/repos/settings';
 import { resetHistory } from '@/data/repos/sessions';
@@ -155,6 +155,13 @@ export default function Settings() {
         <View style={styles.chips}>
           {READER_SIZES.map((r) => (
             <Chip key={r.size} label={r.label} on={prefs.readerSize === r.size} onPress={() => void setPref('readerSize', r.size)} />
+          ))}
+        </View>
+
+        <Text style={head}>Reading font</Text>
+        <View style={styles.chips}>
+          {READER_FONTS.map((f) => (
+            <Chip key={f.font} label={f.label} on={prefs.readerFont === f.font} onPress={() => void setPref('readerFont', f.font)} />
           ))}
         </View>
 

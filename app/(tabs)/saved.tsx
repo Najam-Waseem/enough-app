@@ -4,7 +4,7 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { cleanQuery, countLabel } from '@/core/search';
 import { listEntries, type Entry } from '@/data/repos/journal';
-import { listHighlights, listSavedQuotes, type SavedHighlight, type SavedQuote } from '@/data/repos/saved';
+import { listHighlights, listSavedQuotes, NOTE_MAX, setNote, type SavedHighlight, type SavedQuote } from '@/data/repos/saved';
 import { searchAll, type SearchResult } from '@/data/repos/search';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -19,18 +19,25 @@ export default function Saved() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [query, setQuery] = useState('');
   const [found, setFound] = useState<SearchResult | null>(null);
+  const [editing, setEditing] = useState<{ key: string; text: string } | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      Promise.all([listSavedQuotes(), listHighlights(), listEntries()])
-        .then(([q, h, e]) => {
-          setQuotes(q);
-          setHighlights(h);
-          setEntries(e);
-        })
-        .catch(console.error);
-    }, []),
-  );
+  const load = useCallback(() => {
+    Promise.all([listSavedQuotes(), listHighlights(), listEntries()])
+      .then(([q, h, e]) => {
+        setQuotes(q);
+        setHighlights(h);
+        setEntries(e);
+      })
+      .catch(console.error);
+  }, []);
+  useFocusEffect(load);
+
+  const saveNote = async (kind: 'quote' | 'highlight', id: string | number) => {
+    if (!editing) return;
+    await setNote(kind, id, editing.text);
+    setEditing(null);
+    load();
+  };
 
   // Search as you type; a later query wins over an earlier one that finishes late.
   useEffect(() => {
@@ -45,12 +52,38 @@ export default function Saved() {
 
   const card = { backgroundColor: c.surface, borderColor: c.border };
   const head = [styles.head, { color: c.text2 }];
-  const Card = ({ text, meta }: { text: string; meta: string }) => (
-    <View style={[styles.card, card]}>
-      <Text style={[styles.text, { color: c.text }]}>{text}</Text>
-      <Text style={[styles.meta, { color: c.text2 }]}>{meta}</Text>
-    </View>
-  );
+  // A plain function, not a component, so the note box keeps its focus while you type.
+  const renderCard = (key: string | number, text: string, meta: string, note?: { kind: 'quote' | 'highlight'; id: string | number; value?: string | null }) => {
+    const noteKey = note && `${note.kind}:${note.id}`;
+    const open = !!note && editing?.key === noteKey;
+    return (
+      <View key={key} style={[styles.card, card]}>
+        <Text style={[styles.text, { color: c.text }]}>{text}</Text>
+        <Text style={[styles.meta, { color: c.text2 }]}>{meta}</Text>
+        {note?.value && !open && <Text style={[styles.note, { color: c.text }]}>{note.value}</Text>}
+        {note && open && (
+          <>
+            <TextInput
+              accessibilityLabel="Your note"
+              placeholder="A short note"
+              placeholderTextColor={c.text2}
+              multiline
+              autoFocus
+              maxLength={NOTE_MAX}
+              value={editing?.text ?? ''}
+              onChangeText={(t) => setEditing({ key: noteKey!, text: t })}
+              style={[styles.noteInput, { color: c.text, backgroundColor: c.bg, borderColor: c.border }]}
+            />
+            <Button label="Save note" onPress={() => void saveNote(note.kind, note.id).catch(console.error)} />
+            <Button label="Cancel" variant="text" onPress={() => setEditing(null)} />
+          </>
+        )}
+        {note && !open && (
+          <Button label={note.value ? 'Edit note' : 'Add a note'} variant="text" onPress={() => setEditing({ key: noteKey!, text: note.value ?? '' })} />
+        )}
+      </View>
+    );
+  };
   // Unchecked quotes say so wherever they appear, as on the deck.
   const quoteMeta = (q: SavedQuote) => `${q.author}${q.work_id ? `, ${q.work_id}` : ''}${q.status === 'unchecked' ? '. Unverified' : ''}`;
   const readTitle = (h: SavedHighlight) => h.body_md.match(/^# (.+)$/m)?.[1] ?? 'Read';
@@ -76,13 +109,13 @@ export default function Saved() {
         {none && <Body>{found ? 'Nothing matches that.' : 'Nothing saved yet.'}</Body>}
 
         {shown.quotes.total > 0 && <Text style={head}>{label('Quotes', shown.quotes)}</Text>}
-        {shown.quotes.items.map((q) => <Card key={q.id} text={q.text} meta={quoteMeta(q)} />)}
+        {shown.quotes.items.map((q) => renderCard(q.id, q.text, quoteMeta(q), found ? undefined : { kind: 'quote', id: q.id, value: q.note }))}
 
         {shown.highlights.total > 0 && <Text style={head}>{label('Highlights', shown.highlights)}</Text>}
-        {shown.highlights.items.map((h) => <Card key={h.id} text={h.text} meta={readTitle(h)} />)}
+        {shown.highlights.items.map((h) => renderCard(h.id, h.text, readTitle(h), found ? undefined : { kind: 'highlight', id: h.id, value: h.note }))}
 
         {shown.entries.total > 0 && <Text style={head}>{label('Journal', shown.entries)}</Text>}
-        {shown.entries.items.map((e) => <Card key={e.id} text={e.body} meta={dateOf(e.created_at)} />)}
+        {shown.entries.items.map((e) => renderCard(e.id, e.body, dateOf(e.created_at)))}
 
         {found && (found.quotes.total > found.quotes.items.length || found.entries.total > found.entries.items.length || found.highlights.total > found.highlights.items.length) && (
           <Body>Add a word to narrow it down.</Body>
@@ -98,6 +131,17 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.sm },
   text: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
+  note: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
+  noteInput: {
+    minHeight: touch.mainButton * 2,
+    borderWidth: 1,
+    borderRadius: radius.row,
+    padding: space.md,
+    textAlignVertical: 'top',
+    fontFamily: fonts.sans,
+    fontSize: type.ui.size,
+    lineHeight: type.ui.line,
+  },
   input: {
     minHeight: touch.min,
     borderWidth: 1,

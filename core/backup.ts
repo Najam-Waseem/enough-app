@@ -7,7 +7,7 @@ export type Row = Record<string, Cell>;
 
 // The columns each table may carry. Anything else in a file is ignored, so a bad file cannot write elsewhere.
 export const BACKUP_TABLES = {
-  saved: ['id', 'ref_type', 'ref_id', 'created_at'],
+  saved: ['id', 'ref_type', 'ref_id', 'created_at', 'note'],
   highlights: ['id', 'ref_type', 'ref_id', 'anchor', 'text', 'note', 'created_at'],
   journal_entries: ['id', 'prompt_id', 'body', 'created_at'],
   checkins: ['id', 'date', 'kind', 'text'],
@@ -22,7 +22,7 @@ export type BackupTable = keyof typeof BACKUP_TABLES;
 export const TABLE_ORDER = Object.keys(BACKUP_TABLES) as BackupTable[]; // srs_cards before reviews
 
 // Only these preference keys travel with a backup; internal markers stay out.
-export const BACKUP_SETTING_KEYS = ['deck_size', 'recall_cap', 'curated_share', 'reminder_minutes', 'theme', 'reader_size', 'onboarded', 'swap_from', 'reading_wpm', 'news_on'] as const;
+export const BACKUP_SETTING_KEYS = ['deck_size', 'recall_cap', 'curated_share', 'reminder_minutes', 'theme', 'reader_size', 'onboarded', 'swap_from', 'reading_wpm', 'news_on', 'reader_font'] as const;
 
 export type Backup = {
   app: 'enough';

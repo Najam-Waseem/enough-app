@@ -42,9 +42,16 @@ export const SWAP_OFF = -1;
 export const SWAP_TIMES = [SWAP_OFF, 21 * 60, 22 * 60, 23 * 60] as const; // minutes after midnight
 export const SWAP_UNTIL = 5 * 60;
 
-export type Prefs = { reminder: number; theme: Theme; readerSize: number; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean; newsOn: boolean };
-export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false, newsOn: false };
-export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock', newsOn: 'news_on' } as const;
+// Reading text in the serif (Newsreader) or the sans (Inter); the names are the keys of `fonts` in ui/tokens.ts.
+export const READER_FONTS = [
+  { label: 'Serif', font: 'serif' },
+  { label: 'Sans', font: 'sans' },
+] as const;
+export type ReaderFont = (typeof READER_FONTS)[number]['font'];
+
+export type Prefs = { reminder: number; theme: Theme; readerSize: number; readerFont: ReaderFont; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean; newsOn: boolean };
+export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, readerFont: 'serif', onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false, newsOn: false };
+export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', readerFont: 'reader_font', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock', newsOn: 'news_on' } as const;
 
 // App lock: after the app has been away this long, it asks for your fingerprint or phone PIN again.
 export const LOCK_AFTER_MS = 30_000;
@@ -68,6 +75,7 @@ export function parsePrefs(rows: Record<string, string | undefined>): Prefs {
     reminder: rows[PREF_KEYS.reminder] !== undefined && (REMINDER_TIMES as readonly number[]).includes(reminder) ? reminder : DEFAULT_PREFS.reminder,
     theme: (THEMES as readonly (string | undefined)[]).includes(theme) ? (theme as Theme) : DEFAULT_PREFS.theme,
     readerSize: READER_SIZES.some((s) => s.size === size) ? size : DEFAULT_PREFS.readerSize,
+    readerFont: READER_FONTS.find((f) => f.font === rows[PREF_KEYS.readerFont])?.font ?? DEFAULT_PREFS.readerFont,
     onboarded: rows[PREF_KEYS.onboarded] === '1',
     swapFrom: rows[PREF_KEYS.swapFrom] !== undefined && (SWAP_TIMES as readonly number[]).includes(swap) ? swap : DEFAULT_PREFS.swapFrom,
     wpm: rows[PREF_KEYS.wpm] !== undefined && validWpm(wpm) ? wpm : DEFAULT_PREFS.wpm,

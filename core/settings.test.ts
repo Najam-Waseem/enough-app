@@ -47,11 +47,11 @@ describe('parsePrefs', () => {
   });
 
   it('reads stored values', () => {
-    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', onboarded: '1', swap_from: '1320', reading_wpm: '240', app_lock: '1', news_on: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, onboarded: true, swapFrom: 1320, wpm: 240, lock: true, newsOn: true });
+    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', reader_font: 'sans', onboarded: '1', swap_from: '1320', reading_wpm: '240', app_lock: '1', news_on: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, readerFont: 'sans', onboarded: true, swapFrom: 1320, wpm: 240, lock: true, newsOn: true });
   });
 
   it('ignores values it does not offer', () => {
-    expect(parsePrefs({ reminder_minutes: '777', theme: 'purple', reader_size: '99', onboarded: 'yes', swap_from: '600', reading_wpm: '9000' })).toEqual(DEFAULT_PREFS);
+    expect(parsePrefs({ reminder_minutes: '777', theme: 'purple', reader_size: '99', reader_font: 'comic', onboarded: 'yes', swap_from: '600', reading_wpm: '9000' })).toEqual(DEFAULT_PREFS);
   });
 
   it('labels reminder times', () => {
