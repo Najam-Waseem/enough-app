@@ -4,6 +4,8 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import library from '@/content/books/library.json';
 import { allPositions, type Position } from '@/data/repos/library';
+import { minutesFor } from '@/core/readingSpeed';
+import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
@@ -11,6 +13,7 @@ import { fonts, radius, space, touch, type } from '@/ui/tokens';
 export default function Library() {
   const { c } = useTheme();
   const [positions, setPositions] = useState<Record<string, Position>>({});
+  const wpm = usePrefs((s) => s.prefs.wpm);
   useFocusEffect(
     useCallback(() => {
       allPositions().then(setPositions).catch(console.error);
@@ -39,7 +42,7 @@ export default function Library() {
                 {b.translator ? `, translated by ${b.translator}` : ''}
               </Text>
               <Text style={[styles.meta, { color: c.text2 }]}>
-                {b.chapters.length > 1 ? `${b.chapters.length} chapters, ` : ''}about {Math.round(words / 200)} minutes
+                {b.chapters.length > 1 ? `${b.chapters.length} chapters, ` : ''}about {minutesFor(words, wpm)} minutes
                 {where ? `. Continue at ${where}.` : ''}
               </Text>
             </Pressable>

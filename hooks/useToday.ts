@@ -7,6 +7,8 @@ import { allReads, type ReadSummary } from '@/data/repos/reads';
 import { idsBetween, itemsOn } from '@/data/repos/sessions';
 import { loadSettings } from '@/data/repos/settings';
 import { dueCards, type CardRef } from '@/data/repos/srs';
+import { minutesFor } from '@/core/readingSpeed';
+import { usePrefs } from '@/store/prefs';
 
 export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall'; title: string; detail: string; done: boolean; href: string };
 export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean };
@@ -14,6 +16,7 @@ export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; do
 // Recomputes the plan on every focus. The planner is deterministic, so this is stable all day.
 export function useToday(): Today | null {
   const [today, setToday] = useState<Today | null>(null);
+  const wpm = usePrefs((s) => s.prefs.wpm);
 
   useFocusEffect(
     useCallback(() => {
@@ -36,9 +39,9 @@ export function useToday(): Today | null {
         if (plan.quotes.length > 0)
           steps.push({ key: 'deck', title: 'Quote deck', detail: `${plan.quotes.length} cards`, done: has('deck_done', 'deck'), href: '/deck' });
         if (plan.oneMin)
-          steps.push({ key: 'oneMin', title: 'One-minute read', detail: '1 min', done: has('read_done', plan.oneMin.id), href: `/read/${plan.oneMin.id}` });
+          steps.push({ key: 'oneMin', title: 'One-minute read', detail: `${minutesFor(plan.oneMin.word_count, wpm)} min`, done: has('read_done', plan.oneMin.id), href: `/read/${plan.oneMin.id}` });
         if (plan.fiveMin)
-          steps.push({ key: 'fiveMin', title: 'Five-minute read', detail: '5 min', done: has('read_done', plan.fiveMin.id), href: `/read/${plan.fiveMin.id}` });
+          steps.push({ key: 'fiveMin', title: 'Five-minute read', detail: `${minutesFor(plan.fiveMin.word_count, wpm)} min`, done: has('read_done', plan.fiveMin.id), href: `/read/${plan.fiveMin.id}` });
         // Rating moves a card's due date, so "done" is a logged marker, not "nothing is due".
         const recallDone = has('recall_done', 'recall');
         if (plan.recall.length > 0 || recallDone)
@@ -50,7 +53,7 @@ export function useToday(): Today | null {
       return () => {
         live = false;
       };
-    }, []),
+    }, [wpm]),
   );
 
   return today;

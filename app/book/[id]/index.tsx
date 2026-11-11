@@ -4,6 +4,8 @@ import { Redirect, router, useFocusEffect, useLocalSearchParams, type Href } fro
 import { useTheme } from '@/hooks/useTheme';
 import library from '@/content/books/library.json';
 import { loadPosition, type Position } from '@/data/repos/library';
+import { minutesFor } from '@/core/readingSpeed';
+import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { Row } from '@/ui/components/Row';
@@ -11,6 +13,7 @@ import { fonts, space, type } from '@/ui/tokens';
 
 export default function Book() {
   const { c } = useTheme();
+  const wpm = usePrefs((s) => s.prefs.wpm);
   const { id } = useLocalSearchParams<{ id: string }>();
   const book = library.books.find((b) => b.id === id);
   const [pos, setPos] = useState<Position | null>(null);
@@ -43,7 +46,7 @@ export default function Book() {
       {pos && book.chapters[pos.chapter] && <Button label={`Continue at ${book.chapters[pos.chapter].title}`} onPress={() => open(pos.chapter)} />}
       <ScrollView contentContainerStyle={styles.list}>
         {book.chapters.map((ch, i) => (
-          <Row key={i} title={ch.title} detail={`${Math.max(1, Math.round(ch.words / 200))} min`} onPress={() => open(i)} />
+          <Row key={i} title={ch.title} detail={`${minutesFor(ch.words, wpm)} min`} onPress={() => open(i)} />
         ))}
         <View style={{ height: space.lg }} />
       </ScrollView>

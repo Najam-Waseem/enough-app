@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
 import { DEFAULT_SETTINGS, type Settings as AppSettings } from '@/core/sessionPlanner';
@@ -14,6 +14,7 @@ import { exportBackup, restoreBackup } from '@/data/exportImport';
 import { readBackupFile, saveBackupFile } from '@/services/backupFile';
 import { changePref, loadPrefsIntoStore } from '@/services/prefs';
 import { sendTestReminder } from '@/services/reminder';
+import { DEFAULT_WPM } from '@/core/readingSpeed';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -142,6 +143,10 @@ export default function Settings() {
             <Chip key={r.size} label={r.label} on={prefs.readerSize === r.size} onPress={() => void setPref('readerSize', r.size)} />
           ))}
         </View>
+
+        <Text style={head}>Reading speed</Text>
+        <Body>{`About ${prefs.wpm} words a minute${prefs.wpm === DEFAULT_WPM ? ', the usual starting point' : ''}. Read times use this.`}</Body>
+        <Button label="Time my reading" variant="outline" onPress={() => router.push('/calibrate' as Href)} />
 
         <Text style={head}>Backup</Text>
         <Body>Your saves, highlights, journal, recall history and settings, in one file you keep.</Body>

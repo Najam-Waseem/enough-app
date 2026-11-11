@@ -9,6 +9,7 @@ import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { usePrefs } from '@/store/prefs';
+import { minutesFor } from '@/core/readingSpeed';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 // shortcut: renders "# Title" plus plain paragraphs only; swap for a markdown renderer if reads need more.
@@ -21,6 +22,7 @@ function parse(md: string) {
 
 export default function ReadScreen() {
   const { c } = useTheme();
+  const wpm = usePrefs((s) => s.prefs.wpm);
   const { id } = useLocalSearchParams<{ id: string }>();
   const today = useToday();
   const [read, setRead] = useState<Read | null | undefined>(undefined);
@@ -42,7 +44,7 @@ export default function ReadScreen() {
 
   const { title, paragraphs } = parse(read.body_md);
   const finish = async () => {
-    await logItem(today.plan.date, 'read_done', read.id, read.duration_min);
+    await logItem(today.plan.date, 'read_done', read.id, minutesFor(read.word_count, wpm));
     afterStep(today, read.duration_min === 1 ? 'oneMin' : 'fiveMin');
   };
   const toggle = async (k: number) => {
