@@ -1,5 +1,5 @@
 {
-  "_note": "Stoic and transcendentalist seeds. q001, q002, q005, q006, q007, q010 and q011 were checked on 8 Nov 2026 against the Project Gutenberg text named in verified_against; the original wording from memory was a modern paraphrase or joined two passages, so the text now follows the book. q008 (Seneca) is still unchecked; q003, q004 and q009 were checked on 9 Nov 2026 and now follow the book.",
+  "_note": "Stoic and transcendentalist seeds. q001, q002, q005, q006, q007, q010 and q011 were checked on 8 Nov 2026 against the Project Gutenberg text named in verified_against; the original wording from memory was a modern paraphrase or joined two passages, so the text now follows the book. q008 (Seneca) was removed on 11 Nov 2026 because its source could not be checked; q003, q004 and q009 were checked on 9 Nov 2026 and now follow the book.",
   "quotes": [
     {
       "id": "q001",
@@ -107,22 +107,6 @@
       "status": "verified",
       "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
       "license": "public domain: George Long's translation, Project Gutenberg #15877. Year (1862) and Long's death (1879) are from memory, not in the Gutenberg text"
-    },
-    {
-      "id": "q008",
-      "text": "We suffer more often in imagination than in reality.",
-      "author": "Seneca",
-      "work": "Letters to Lucilius",
-      "locator": "TODO",
-      "translator": "TODO",
-      "edition_year": null,
-      "categories": [
-        "stoic",
-        "mind"
-      ],
-      "status": "unchecked",
-      "verified_against": "TODO",
-      "license": "TODO"
     },
     {
       "id": "q009",
