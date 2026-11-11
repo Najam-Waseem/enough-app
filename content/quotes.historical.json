@@ -1022,6 +1022,711 @@
       "status": "verified",
       "verified_against": "https://www.gutenberg.org/cache/epub/23/pg23.txt",
       "license": "public domain: Project Gutenberg #23. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h152",
+      "text": "Try how the life of the good man suits thee, the life of him who is satisfied with his portion out of the whole, and satisfied with his own just acts and benevolent disposition.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IV, section 25",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h153",
+      "text": "Remember that the ruling faculty is invincible, when self-collected it is satisfied with itself, if it does nothing which it does not choose to do, even if it resist from mere obstinacy.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VIII, section 48",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h154",
+      "text": "Enter into every man's ruling faculty; and also let every other man enter into thine.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VIII, section 61",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h155",
+      "text": "Wipe out imagination; check desire: extinguish appetite: keep the ruling faculty in its own power.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IX, section 7",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h156",
+      "text": "In the third place, the soul does violence to itself when it is overpowered by pleasure or by pain.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book II, section 16",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h157",
+      "text": "Show those qualities then which are altogether in thy power, sincerity, gravity, endurance of labor, aversion to pleasure, contentment with thy portion and with few things, benevolence, frankness, no love of superfluity, freedom from trifling, magnanimity.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book V, section 5",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h158",
+      "text": "Suppose then that thou hast given up this worthless thing called fame, what remains that is worth valuing?",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VI, section 16",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h159",
+      "text": "He who loves fame considers another man's activity to be his own good; and he who loves pleasure, his own sensations; but he who has understanding considers his own acts to be his own good.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VI, section 51",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h160",
+      "text": "How many after being celebrated by fame have been given up to oblivion; and how many who have celebrated the fame of others have long been dead.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VII, section 6",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h161",
+      "text": "For substance is like a river in a continual flow, and the activities of things are in constant change, and the causes work in infinite varieties; and there is hardly anything which stands still.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book V, section 23",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h162",
+      "text": "Thou wilt soon die, and thou art not yet simple, nor free from perturbations, nor without suspicion of being hurt by external things, nor kindly disposed towards all; nor dost thou yet place wisdom only in acting justly.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IV, section 37",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h163",
+      "text": "Be not dissatisfied then that thou must live only so many years and not more; for as thou art satisfied with the amount of substance which has been assigned to thee, so be content with the time.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VI, section 49",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h164",
+      "text": "But to reverence and honor thy own mind will make thee content with thyself, and in harmony with society, and in agreement with the gods, that is, praising all that they give and have ordered.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VI, section 16",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h165",
+      "text": "For the whole earth is a point, and how small a nook in it is this thy dwelling, and how few are there in it, and what kind of people are they who will praise thee.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IV, section 3",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h166",
+      "text": "This one thing, thoughts just, and acts social, and words which never lie, and a disposition which gladly accepts all that happens, as necessary, as usual, as flowing from a principle and source of the same kind.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book IV, section 33",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h167",
+      "text": "About pain: the pain which is intolerable carries us off; but that which lasts a long time is tolerable; and the mind maintains its own tranquillity by retiring into itself, and the ruling faculty is not made worse.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VII, section 33",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h168",
+      "text": "See that thou secure this present time to thyself: for those who rather pursue posthumous fame do not consider that the men of after time will be exactly such as these whom they cannot bear now; and both are mortal.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "Meditations, Book VIII, section 44",
+      "translator": "George Long",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "license": "public domain: Project Gutenberg #15877. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h169",
+      "text": "Whoever then would be free, let him wish nothing, let him decline nothing, which depends on others; else he must necessarily be a slave.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "Enchiridion, section XIV",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h170",
+      "text": "Be content, then, in everything, with being a philosopher; and if you wish to seem so likewise to anyone, appear so to yourself, and it will suffice you.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "Enchiridion, section XXIII",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h171",
+      "text": "If you wish your children and your wife and your friends to live forever, you are foolish, for you wish things to be in your power which are not so, and what belongs to others to be your own.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "Enchiridion, section XIV",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h172",
+      "text": "Thus you too will be at one time a wrestler, and another a gladiator; now a philosopher, now an orator; but nothing in earnest.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "Enchiridion, section XXVIII",
+      "translator": "Thomas Wentworth Higginson",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "license": "public domain: Project Gutenberg #45109. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h173",
+      "text": "See the foundations of the most celebrated cities hardly now to be discerned; they were ruined by anger.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Anger\" (third book), section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h174",
+      "text": "Other vices can be concealed and cherished in secret; anger shows itself openly and appears in the countenance, and the greater it is, the more plainly it boils forth.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Anger\" (third book)",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h175",
+      "text": "Hence men undertake aimless wanderings, travel along distant shores, and at one time at sea, at another by land, try to soothe that fickleness of disposition which always is dissatisfied with the present.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Peace of Mind\" (ninth book), section II",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h176",
+      "text": "Many men spend their lives in exactly the same fashion, which one may call a state of restless indolence.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Peace of Mind\" (ninth book), section XII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h177",
+      "text": "Such men’s very pleasures are restless and disturbed by various alarms, and at the most joyous moment of all there rises the anxious thought: “How long will this last?”",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of the Shortness of Life\" (tenth book), section XVII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h178",
+      "text": "Shall not we then call in the aid of patience, we whom such a prize awaits, the unbroken calm of a happy life?",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Anger\" (fourth book), section XII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h179",
+      "text": "Yet there is a great difference between allowing and forcing yourself to grieve.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Consolation\" (sixth book), section VIII",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h180",
+      "text": "Like him, then, do not give way, but rather plant yourself firmly, and endure whatever burden may fall upon you from above, scared though you may have been at the first roar of the tempest.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Consolation\" (sixth book), section V",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h181",
+      "text": "You have gained nothing by so many misfortunes, if you have not learned how to suffer.",
+      "author": "Seneca",
+      "work": "Minor Dialogues",
+      "locator": "Minor Dialogues, \"Of Consolation\" (eleventh book), section III",
+      "translator": "Aubrey Stewart",
+      "edition_year": null,
+      "categories": [
+        "stoic",
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt",
+      "license": "public domain: Project Gutenberg #64576. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h182",
+      "text": "I never found the companion that was so companionable as solitude.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Solitude\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h183",
+      "text": "Solitude is not measured by the miles of space that intervene between a man and his fellows.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Solitude\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h184",
+      "text": "I had three chairs in my house; one for solitude, two for friendship, three for society.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Visitors\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h185",
+      "text": "Books are the treasured wealth of the world and the fit inheritance of generations and nations.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Reading\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h186",
+      "text": "How many mornings, summer and winter, before yet any neighbor was stirring about his business, have I been about mine!",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "Walden, \"Economy\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+      "license": "public domain: Project Gutenberg #205. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h187",
+      "text": "Whoso would be a man, must be a nonconformist.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays: First Series",
+      "locator": "Essays: First Series, \"Self-Reliance\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "license": "public domain: Project Gutenberg #2944. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h188",
+      "text": "The voyage of the best ship is a zigzag line of a hundred tacks.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays: First Series",
+      "locator": "Essays: First Series, \"Self-Reliance\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "license": "public domain: Project Gutenberg #2944. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h189",
+      "text": "Insist on yourself; never imitate.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays: First Series",
+      "locator": "Essays: First Series, \"Self-Reliance\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "license": "public domain: Project Gutenberg #2944. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h190",
+      "text": "To be great is to be misunderstood.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays: First Series",
+      "locator": "Essays: First Series, \"Self-Reliance\"",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+      "license": "public domain: Project Gutenberg #2944. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h191",
+      "text": "I know that I have no wisdom, small or great.",
+      "author": "Socrates (Plato)",
+      "work": "Apology",
+      "locator": "Apology",
+      "translator": "Benjamin Jowett",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+      "license": "public domain: Project Gutenberg #1656. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h192",
+      "text": "No evil can happen to a good man, either in life or after death.",
+      "author": "Socrates (Plato)",
+      "work": "Apology",
+      "locator": "Apology",
+      "translator": "Benjamin Jowett",
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+      "license": "public domain: Project Gutenberg #1656. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h193",
+      "text": "It is easier to suppress the first desire, than to satisfy all that follow it.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h194",
+      "text": "Industry need not wish, and he that lives upon hope will die fasting.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h195",
+      "text": "Pride is as loud a beggar as Want, and a great deal more saucy.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
+    },
+    {
+      "id": "h196",
+      "text": "Sloth makes all things difficult, but industry all easy.",
+      "author": "Benjamin Franklin",
+      "work": "The Way to Wealth",
+      "locator": "The Way to Wealth",
+      "translator": null,
+      "edition_year": null,
+      "categories": [
+        "historical"
+      ],
+      "status": "verified",
+      "verified_against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "license": "public domain: Project Gutenberg #43855. Written and translated well before 1931 by authors and translators who died before 1976; the exact dates are not stated in the Gutenberg text and have not been checked"
     }
   ]
 }

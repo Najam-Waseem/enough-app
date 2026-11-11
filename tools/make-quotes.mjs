@@ -19,7 +19,7 @@ const title = (s) => s.toLowerCase().replace(/\.$/, '').replace(/\b\w/g, (c) => 
 const ordinal = (prev) => /THE (\w+) BOOK OF THE DIALOGUES? /.exec(prev)?.[1]?.toLowerCase();
 const RULES = {
   b001: { author: 'Marcus Aurelius', work: 'Meditations', needSub: true, from: 'From my grandfather Verus', top: (l) => /^([IVX]+)\.$/.exec(l)?.[1] && `Book ${/^([IVX]+)\./.exec(l)[1]}`, sub: (p) => /^(\d+)\.\s/.exec(p)?.[1] && `section ${/^(\d+)\./.exec(p)[1]}` },
-  b002: { author: 'Henry David Thoreau', work: 'Walden', top: (l) => WALDEN.includes(l.trim()) && `"${l.trim()}"` },
+  b002: { author: 'Henry David Thoreau', work: 'Walden', from: 'When I wrote the following pages', top: (l) => WALDEN.includes(l.trim()) && `"${l.trim()}"` },
   b003: { author: 'Ralph Waldo Emerson', work: 'Essays: First Series', top: (l, next) => /^[IVX]+\.$/.test(l) && next && `"${title(next)}"` },
   b004: { author: 'Epictetus', work: 'Enchiridion', top: (l) => /^([IVXLC]+)\.?$/.test(l) && `section ${l.replace('.', '')}` },
   b005: { author: 'Seneca', work: 'Minor Dialogues', top: (l, next, prev) => /^OF [A-Z ,]+\.$/.test(l) && `"${title(l)}"${ordinal(prev) ? ` (${ordinal(prev)} book)` : ''}`, sub: (p) => /^([IVXLC]+)\.\s/.exec(p)?.[1] && `section ${/^([IVXLC]+)\./.exec(p)[1]}` },

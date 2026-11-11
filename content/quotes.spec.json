@@ -1,62 +1,389 @@
 {
   "_note": "Lines chosen by Claude from the cached Project Gutenberg texts. tools/make-quotes.mjs checks each one is verbatim and works out its locator, then writes them to quotes.historical.json as h101 and up.",
   "quotes": [
-    { "book": "b001", "text": "For the present is the only thing of which a man can be deprived, if it is true that this is the only thing which he has, and that a man cannot lose a thing if he has it not." },
-    { "book": "b001", "text": "Thou must turn to profit the present by the aid of reason and justice." },
-    { "book": "b001", "text": "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things." },
-    { "book": "b001", "text": "In the next place remember that neither the future nor the past pains thee, but only the present." },
-    { "book": "b001", "text": "A cucumber is bitter--Throw it away.--There are briers in the road--Turn aside from them.--This is enough." },
-    { "book": "b001", "text": "Give thyself time to learn something new and good, and cease to be whirled around." },
-    { "book": "b001", "text": "Nothing for me is too early nor too late, which is in due time for thee." },
-    { "book": "b001", "text": "Always run to the short way; and the short way is the natural: accordingly say and do everything in conformity with the soundest reason." },
-    { "book": "b001", "text": "Through not observing what is in the mind of another a man has seldom been seen to be unhappy; but those who do not observe the movements of their own minds must of necessity be unhappy." },
-    { "book": "b001", "text": "Accustom thyself to attend carefully to what is said by another, and as much as it is possible, be in the speaker's mind." },
-    { "book": "b001", "text": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\"" },
-    { "book": "b001", "text": "Do not have such an opinion of things as he has who does thee wrong, or such as he wishes thee to have, but look at them as they are in truth." },
-    { "book": "b001", "text": "But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself." },
-    { "book": "b001", "text": "When thou hast been compelled by circumstances to be disturbed in a manner, quickly return to thyself, and do not continue out of tune longer than the compulsion lasts; for thou wilt have more mastery over the harmony by continually recurring to it." },
-    { "book": "b001", "text": "How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them." },
-    { "book": "b001", "text": "Pass then through this little space of time conformably to nature, and end thy journey in content, as an olive falls off when it is ripe, blessing nature who produced it, and thanking the tree on which it grew." },
-    { "book": "b001", "text": "The things which are external to my mind have no relation at all to my mind.--Let this be the state of thy affects, and thou standest erect." },
-    { "book": "b001", "text": "Let these principles be enough for thee; let them always be fixed opinions." },
-    { "book": "b001", "text": "These it is thy duty to observe, and without being disturbed or showing anger towards those who are angry with thee, to go on thy way and finish that which is set before thee." },
-
-    { "book": "b004", "text": "Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own." },
-    { "book": "b004", "text": "Now the things within our power are by nature free, unrestricted, unhindered; but those beyond our power are weak, dependent, restricted, alien." },
-    { "book": "b004", "text": "Do not desire to be thought to know anything; and though you should appear to others to be somebody, distrust yourself." },
-    { "book": "b004", "text": "But if you wish not to be disappointed in your desires, that is in your own power." },
-    { "book": "b004", "text": "Do not yearn in desire toward it, but wait till it reaches you." },
-    { "book": "b004", "text": "When, therefore, we are hindered or disturbed, or grieved, let us never impute it to others, but to ourselves—that is, to our own views." },
-    { "book": "b004", "text": "But, for your part, do not desire to be a general, or a senator, or a consul, but to be free; and the only way to this is a disregard of things which lie not within our own power." },
-
-    { "book": "b002", "text": "To be a philosopher is not merely to have subtle thoughts, nor even to found a school, but so to love wisdom as to live according to its dictates, a life of simplicity, independence, magnanimity, and trust." },
-    { "book": "b002", "text": "Let us spend one day as deliberately as Nature, and not be thrown off the track by every nutshell and mosquito’s wing that falls on the rails." },
-    { "book": "b002", "text": "Books must be read as deliberately and reservedly as they were written." },
-    { "book": "b002", "text": "He has no time to be anything but a machine." },
-    { "book": "b002", "text": "As if you could kill time without injuring eternity." },
-    { "book": "b002", "text": "After a night’s sleep the news is as indispensable as the breakfast." },
-    { "book": "b002", "text": "And I am sure that I never read any memorable news in a newspaper." },
-    { "book": "b002", "text": "Every morning was a cheerful invitation to make my life of equal simplicity, and I may say innocence, with Nature herself." },
-    { "book": "b002", "text": "The ancient philosophers, Chinese, Hindoo, Persian, and Greek, were a class than which none has been poorer in outward riches, none so rich in inward." },
-    { "book": "b002", "text": "And when the farmer has got his house, he may not be the richer but the poorer for it, and it be the house that has got him." },
-
-    { "book": "b005", "text": "Life is a matter which does not admit of waste, and we have no spare time to throw away." },
-    { "book": "b005", "text": "Why! you are busy, but life is hurrying on: death will be here some time or other, and you must attend to him, whether you will or no." },
-    { "book": "b005", "text": "It is the privilege of a tranquil and peaceful mind to review all the parts of its life: but the minds of busy men are like animals under the yoke, and cannot bend aside or look back." },
-    { "book": "b005", "text": "Busy men, therefore, possess present time, alone, that being so short that they cannot grasp it, and when they are occupied with many things they lose even this." },
-    { "book": "b005", "text": "Virtue alone is lofty and sublime, nor is anything great which is not at the same time tranquil." },
-
-    { "book": "b003", "text": "Trust thyself: every heart vibrates to that iron string." },
-    { "book": "b003", "text": "Nothing can bring you peace but the triumph of principles." },
-    { "book": "b003", "text": "For nonconformity the world whips you with its displeasure." },
-    { "book": "b003", "text": "Our impatience betrays us into rash and foolish alliances which no god attends." },
-
-    { "book": "b009", "text": "Drive thy business, let not that drive thee; and early to bed, and early to rise, makes a man healthy, wealthy, and wise." },
-    { "book": "b009", "text": "Employ thy time well, if thou meanest to gain leisure; and, since thou art not sure of a minute, throw not away an hour." },
-    { "book": "b009", "text": "One to-day is worth two to-morrows." },
-    { "book": "b009", "text": "Never leave that till to-morrow, which you can do to-day." },
-    { "book": "b009", "text": "We may make these times better, if we bestir ourselves." },
-
-    { "book": "b010", "text": "Though conscious of the difficulty of learning without a teacher, I set out with high hope, and a fixed purpose, at whatever cost of trouble, to learn how to read." }
+    {
+      "book": "b001",
+      "text": "For the present is the only thing of which a man can be deprived, if it is true that this is the only thing which he has, and that a man cannot lose a thing if he has it not."
+    },
+    {
+      "book": "b001",
+      "text": "Thou must turn to profit the present by the aid of reason and justice."
+    },
+    {
+      "book": "b001",
+      "text": "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things."
+    },
+    {
+      "book": "b001",
+      "text": "In the next place remember that neither the future nor the past pains thee, but only the present."
+    },
+    {
+      "book": "b001",
+      "text": "A cucumber is bitter--Throw it away.--There are briers in the road--Turn aside from them.--This is enough."
+    },
+    {
+      "book": "b001",
+      "text": "Give thyself time to learn something new and good, and cease to be whirled around."
+    },
+    {
+      "book": "b001",
+      "text": "Nothing for me is too early nor too late, which is in due time for thee."
+    },
+    {
+      "book": "b001",
+      "text": "Always run to the short way; and the short way is the natural: accordingly say and do everything in conformity with the soundest reason."
+    },
+    {
+      "book": "b001",
+      "text": "Through not observing what is in the mind of another a man has seldom been seen to be unhappy; but those who do not observe the movements of their own minds must of necessity be unhappy."
+    },
+    {
+      "book": "b001",
+      "text": "Accustom thyself to attend carefully to what is said by another, and as much as it is possible, be in the speaker's mind."
+    },
+    {
+      "book": "b001",
+      "text": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\""
+    },
+    {
+      "book": "b001",
+      "text": "Do not have such an opinion of things as he has who does thee wrong, or such as he wishes thee to have, but look at them as they are in truth."
+    },
+    {
+      "book": "b001",
+      "text": "But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself."
+    },
+    {
+      "book": "b001",
+      "text": "When thou hast been compelled by circumstances to be disturbed in a manner, quickly return to thyself, and do not continue out of tune longer than the compulsion lasts; for thou wilt have more mastery over the harmony by continually recurring to it."
+    },
+    {
+      "book": "b001",
+      "text": "How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them."
+    },
+    {
+      "book": "b001",
+      "text": "Pass then through this little space of time conformably to nature, and end thy journey in content, as an olive falls off when it is ripe, blessing nature who produced it, and thanking the tree on which it grew."
+    },
+    {
+      "book": "b001",
+      "text": "The things which are external to my mind have no relation at all to my mind.--Let this be the state of thy affects, and thou standest erect."
+    },
+    {
+      "book": "b001",
+      "text": "Let these principles be enough for thee; let them always be fixed opinions."
+    },
+    {
+      "book": "b001",
+      "text": "These it is thy duty to observe, and without being disturbed or showing anger towards those who are angry with thee, to go on thy way and finish that which is set before thee."
+    },
+    {
+      "book": "b004",
+      "text": "Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own."
+    },
+    {
+      "book": "b004",
+      "text": "Now the things within our power are by nature free, unrestricted, unhindered; but those beyond our power are weak, dependent, restricted, alien."
+    },
+    {
+      "book": "b004",
+      "text": "Do not desire to be thought to know anything; and though you should appear to others to be somebody, distrust yourself."
+    },
+    {
+      "book": "b004",
+      "text": "But if you wish not to be disappointed in your desires, that is in your own power."
+    },
+    {
+      "book": "b004",
+      "text": "Do not yearn in desire toward it, but wait till it reaches you."
+    },
+    {
+      "book": "b004",
+      "text": "When, therefore, we are hindered or disturbed, or grieved, let us never impute it to others, but to ourselves—that is, to our own views."
+    },
+    {
+      "book": "b004",
+      "text": "But, for your part, do not desire to be a general, or a senator, or a consul, but to be free; and the only way to this is a disregard of things which lie not within our own power."
+    },
+    {
+      "book": "b002",
+      "text": "To be a philosopher is not merely to have subtle thoughts, nor even to found a school, but so to love wisdom as to live according to its dictates, a life of simplicity, independence, magnanimity, and trust."
+    },
+    {
+      "book": "b002",
+      "text": "Let us spend one day as deliberately as Nature, and not be thrown off the track by every nutshell and mosquito’s wing that falls on the rails."
+    },
+    {
+      "book": "b002",
+      "text": "Books must be read as deliberately and reservedly as they were written."
+    },
+    {
+      "book": "b002",
+      "text": "He has no time to be anything but a machine."
+    },
+    {
+      "book": "b002",
+      "text": "As if you could kill time without injuring eternity."
+    },
+    {
+      "book": "b002",
+      "text": "After a night’s sleep the news is as indispensable as the breakfast."
+    },
+    {
+      "book": "b002",
+      "text": "And I am sure that I never read any memorable news in a newspaper."
+    },
+    {
+      "book": "b002",
+      "text": "Every morning was a cheerful invitation to make my life of equal simplicity, and I may say innocence, with Nature herself."
+    },
+    {
+      "book": "b002",
+      "text": "The ancient philosophers, Chinese, Hindoo, Persian, and Greek, were a class than which none has been poorer in outward riches, none so rich in inward."
+    },
+    {
+      "book": "b002",
+      "text": "And when the farmer has got his house, he may not be the richer but the poorer for it, and it be the house that has got him."
+    },
+    {
+      "book": "b005",
+      "text": "Life is a matter which does not admit of waste, and we have no spare time to throw away."
+    },
+    {
+      "book": "b005",
+      "text": "Why! you are busy, but life is hurrying on: death will be here some time or other, and you must attend to him, whether you will or no."
+    },
+    {
+      "book": "b005",
+      "text": "It is the privilege of a tranquil and peaceful mind to review all the parts of its life: but the minds of busy men are like animals under the yoke, and cannot bend aside or look back."
+    },
+    {
+      "book": "b005",
+      "text": "Busy men, therefore, possess present time, alone, that being so short that they cannot grasp it, and when they are occupied with many things they lose even this."
+    },
+    {
+      "book": "b005",
+      "text": "Virtue alone is lofty and sublime, nor is anything great which is not at the same time tranquil."
+    },
+    {
+      "book": "b003",
+      "text": "Trust thyself: every heart vibrates to that iron string."
+    },
+    {
+      "book": "b003",
+      "text": "Nothing can bring you peace but the triumph of principles."
+    },
+    {
+      "book": "b003",
+      "text": "For nonconformity the world whips you with its displeasure."
+    },
+    {
+      "book": "b003",
+      "text": "Our impatience betrays us into rash and foolish alliances which no god attends."
+    },
+    {
+      "book": "b009",
+      "text": "Drive thy business, let not that drive thee; and early to bed, and early to rise, makes a man healthy, wealthy, and wise."
+    },
+    {
+      "book": "b009",
+      "text": "Employ thy time well, if thou meanest to gain leisure; and, since thou art not sure of a minute, throw not away an hour."
+    },
+    {
+      "book": "b009",
+      "text": "One to-day is worth two to-morrows."
+    },
+    {
+      "book": "b009",
+      "text": "Never leave that till to-morrow, which you can do to-day."
+    },
+    {
+      "book": "b009",
+      "text": "We may make these times better, if we bestir ourselves."
+    },
+    {
+      "book": "b010",
+      "text": "Though conscious of the difficulty of learning without a teacher, I set out with high hope, and a fixed purpose, at whatever cost of trouble, to learn how to read."
+    },
+    {
+      "book": "b001",
+      "text": "Try how the life of the good man suits thee, the life of him who is satisfied with his portion out of the whole, and satisfied with his own just acts and benevolent disposition."
+    },
+    {
+      "book": "b001",
+      "text": "Remember that the ruling faculty is invincible, when self-collected it is satisfied with itself, if it does nothing which it does not choose to do, even if it resist from mere obstinacy."
+    },
+    {
+      "book": "b001",
+      "text": "Enter into every man's ruling faculty; and also let every other man enter into thine."
+    },
+    {
+      "book": "b001",
+      "text": "Wipe out imagination; check desire: extinguish appetite: keep the ruling faculty in its own power."
+    },
+    {
+      "book": "b001",
+      "text": "In the third place, the soul does violence to itself when it is overpowered by pleasure or by pain."
+    },
+    {
+      "book": "b001",
+      "text": "Show those qualities then which are altogether in thy power, sincerity, gravity, endurance of labor, aversion to pleasure, contentment with thy portion and with few things, benevolence, frankness, no love of superfluity, freedom from trifling, magnanimity."
+    },
+    {
+      "book": "b001",
+      "text": "Suppose then that thou hast given up this worthless thing called fame, what remains that is worth valuing?"
+    },
+    {
+      "book": "b001",
+      "text": "He who loves fame considers another man's activity to be his own good; and he who loves pleasure, his own sensations; but he who has understanding considers his own acts to be his own good."
+    },
+    {
+      "book": "b001",
+      "text": "How many after being celebrated by fame have been given up to oblivion; and how many who have celebrated the fame of others have long been dead."
+    },
+    {
+      "book": "b001",
+      "text": "For substance is like a river in a continual flow, and the activities of things are in constant change, and the causes work in infinite varieties; and there is hardly anything which stands still."
+    },
+    {
+      "book": "b001",
+      "text": "Thou wilt soon die, and thou art not yet simple, nor free from perturbations, nor without suspicion of being hurt by external things, nor kindly disposed towards all; nor dost thou yet place wisdom only in acting justly."
+    },
+    {
+      "book": "b001",
+      "text": "Be not dissatisfied then that thou must live only so many years and not more; for as thou art satisfied with the amount of substance which has been assigned to thee, so be content with the time."
+    },
+    {
+      "book": "b001",
+      "text": "But to reverence and honor thy own mind will make thee content with thyself, and in harmony with society, and in agreement with the gods, that is, praising all that they give and have ordered."
+    },
+    {
+      "book": "b001",
+      "text": "For the whole earth is a point, and how small a nook in it is this thy dwelling, and how few are there in it, and what kind of people are they who will praise thee."
+    },
+    {
+      "book": "b001",
+      "text": "This one thing, thoughts just, and acts social, and words which never lie, and a disposition which gladly accepts all that happens, as necessary, as usual, as flowing from a principle and source of the same kind."
+    },
+    {
+      "book": "b001",
+      "text": "About pain: the pain which is intolerable carries us off; but that which lasts a long time is tolerable; and the mind maintains its own tranquillity by retiring into itself, and the ruling faculty is not made worse."
+    },
+    {
+      "book": "b001",
+      "text": "See that thou secure this present time to thyself: for those who rather pursue posthumous fame do not consider that the men of after time will be exactly such as these whom they cannot bear now; and both are mortal."
+    },
+    {
+      "book": "b004",
+      "text": "Whoever then would be free, let him wish nothing, let him decline nothing, which depends on others; else he must necessarily be a slave."
+    },
+    {
+      "book": "b004",
+      "text": "Be content, then, in everything, with being a philosopher; and if you wish to seem so likewise to anyone, appear so to yourself, and it will suffice you."
+    },
+    {
+      "book": "b004",
+      "text": "If you wish your children and your wife and your friends to live forever, you are foolish, for you wish things to be in your power which are not so, and what belongs to others to be your own."
+    },
+    {
+      "book": "b004",
+      "text": "Thus you too will be at one time a wrestler, and another a gladiator; now a philosopher, now an orator; but nothing in earnest."
+    },
+    {
+      "book": "b005",
+      "text": "See the foundations of the most celebrated cities hardly now to be discerned; they were ruined by anger."
+    },
+    {
+      "book": "b005",
+      "text": "Other vices can be concealed and cherished in secret; anger shows itself openly and appears in the countenance, and the greater it is, the more plainly it boils forth."
+    },
+    {
+      "book": "b005",
+      "text": "Hence men undertake aimless wanderings, travel along distant shores, and at one time at sea, at another by land, try to soothe that fickleness of disposition which always is dissatisfied with the present."
+    },
+    {
+      "book": "b005",
+      "text": "Many men spend their lives in exactly the same fashion, which one may call a state of restless indolence."
+    },
+    {
+      "book": "b005",
+      "text": "Such men’s very pleasures are restless and disturbed by various alarms, and at the most joyous moment of all there rises the anxious thought: “How long will this last?”"
+    },
+    {
+      "book": "b005",
+      "text": "Shall not we then call in the aid of patience, we whom such a prize awaits, the unbroken calm of a happy life?"
+    },
+    {
+      "book": "b005",
+      "text": "Yet there is a great difference between allowing and forcing yourself to grieve."
+    },
+    {
+      "book": "b005",
+      "text": "Like him, then, do not give way, but rather plant yourself firmly, and endure whatever burden may fall upon you from above, scared though you may have been at the first roar of the tempest."
+    },
+    {
+      "book": "b005",
+      "text": "You have gained nothing by so many misfortunes, if you have not learned how to suffer."
+    },
+    {
+      "book": "b002",
+      "text": "I never found the companion that was so companionable as solitude."
+    },
+    {
+      "book": "b002",
+      "text": "Solitude is not measured by the miles of space that intervene between a man and his fellows."
+    },
+    {
+      "book": "b002",
+      "text": "I had three chairs in my house; one for solitude, two for friendship, three for society."
+    },
+    {
+      "book": "b002",
+      "text": "Books are the treasured wealth of the world and the fit inheritance of generations and nations."
+    },
+    {
+      "book": "b002",
+      "text": "How many mornings, summer and winter, before yet any neighbor was stirring about his business, have I been about mine!"
+    },
+    {
+      "book": "b003",
+      "text": "Whoso would be a man, must be a nonconformist."
+    },
+    {
+      "book": "b003",
+      "text": "The voyage of the best ship is a zigzag line of a hundred tacks."
+    },
+    {
+      "book": "b003",
+      "text": "Insist on yourself; never imitate."
+    },
+    {
+      "book": "b003",
+      "text": "To be great is to be misunderstood."
+    },
+    {
+      "book": "b006",
+      "text": "I know that I have no wisdom, small or great."
+    },
+    {
+      "book": "b006",
+      "text": "No evil can happen to a good man, either in life or after death."
+    },
+    {
+      "book": "b009",
+      "text": "It is easier to suppress the first desire, than to satisfy all that follow it."
+    },
+    {
+      "book": "b009",
+      "text": "Industry need not wish, and he that lives upon hope will die fasting."
+    },
+    {
+      "book": "b009",
+      "text": "Pride is as loud a beggar as Want, and a great deal more saucy."
+    },
+    {
+      "book": "b009",
+      "text": "Sloth makes all things difficult, but industry all easy."
+    }
   ]
 }
