@@ -18,7 +18,7 @@ export async function searchAll(q: string): Promise<SearchResult> {
   const [quotes, highlights, entries] = await Promise.all([
     group<SavedQuote>(
       `FROM quotes q WHERE q.status NOT IN ('disputed', 'misattributed') AND (q.text LIKE ? ESCAPE '\\' OR q.author LIKE ? ESCAPE '\\')`,
-      'q.id, q.text, q.author, q.work_id', 'q.author, q.id', [p, p],
+      'q.id, q.text, q.author, q.work_id, q.status', 'q.author, q.id', [p, p],
     ),
     group<SavedHighlight>(`FROM highlights h JOIN reads r ON r.id = h.ref_id WHERE h.text LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md', 'h.created_at DESC', [p]),
     group<Entry>(`FROM journal_entries e WHERE e.body LIKE ? ESCAPE '\\'`, 'e.id, e.body, e.created_at', 'e.created_at DESC', [p]),

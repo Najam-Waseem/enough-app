@@ -29,7 +29,7 @@ export default function Calibrate() {
   if (read === undefined) return <Screen />;
   if (read === null)
     return (
-      <Screen title="Reading speed">
+      <Screen title="Reading speed" bottom>
         <Body>The passage isn't available.</Body>
         <Button label="Back" variant="outline" onPress={() => router.back()} />
       </Screen>
@@ -44,7 +44,7 @@ export default function Calibrate() {
   };
 
   return (
-    <Screen title="Reading speed">
+    <Screen title="Reading speed" bottom>
       {phase === 'ready' && <Body>Read the passage at your usual pace, as you would any evening. Tap Start, read, then tap I've finished.</Body>}
       {phase === 'reading' && (
         <ScrollView contentContainerStyle={styles.text}>

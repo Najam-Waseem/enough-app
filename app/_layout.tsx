@@ -59,7 +59,7 @@ export default function RootLayout() {
       {/* Covers the app instead of replacing it, so you come back to the same place. */}
       {locked && (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: c.bg }]}>
-          <Screen title="Enough is locked">
+          <Screen title="Enough is locked" bottom>
             <Body>Use your fingerprint or your phone's PIN to open it.</Body>
             <Button label="Unlock" onPress={() => void tryUnlock().catch(console.error)} />
           </Screen>

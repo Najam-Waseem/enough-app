@@ -51,7 +51,8 @@ export default function Saved() {
       <Text style={[styles.meta, { color: c.text2 }]}>{meta}</Text>
     </View>
   );
-  const quoteMeta = (q: SavedQuote) => `${q.author}${q.work_id ? `, ${q.work_id}` : ''}`;
+  // Unchecked quotes say so wherever they appear, as on the deck.
+  const quoteMeta = (q: SavedQuote) => `${q.author}${q.work_id ? `, ${q.work_id}` : ''}${q.status === 'unchecked' ? '. Unverified' : ''}`;
   const readTitle = (h: SavedHighlight) => h.body_md.match(/^# (.+)$/m)?.[1] ?? 'Read';
 
   const shown = found ?? { quotes: { items: quotes, total: quotes.length }, highlights: { items: highlights, total: highlights.length }, entries: { items: entries, total: entries.length } };

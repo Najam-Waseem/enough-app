@@ -1,7 +1,7 @@
 import { getDb } from '../db';
 import { createCard } from './srs';
 
-export type SavedQuote = { id: string; text: string; author: string; work_id: string | null };
+export type SavedQuote = { id: string; text: string; author: string; work_id: string | null; status: string };
 export type SavedHighlight = { id: number; text: string; body_md: string };
 
 export async function savedQuoteIds(): Promise<string[]> {
@@ -24,7 +24,7 @@ export async function saveQuote(quoteId: string, date: string) {
 export async function listSavedQuotes(): Promise<SavedQuote[]> {
   const db = await getDb();
   return db.getAllAsync<SavedQuote>(
-    `SELECT q.id, q.text, q.author, q.work_id FROM saved s
+    `SELECT q.id, q.text, q.author, q.work_id, q.status FROM saved s
      JOIN quotes q ON s.ref_type = 'quote' AND q.id = s.ref_id ORDER BY s.created_at DESC`,
   );
 }
