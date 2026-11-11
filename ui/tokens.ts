@@ -1,6 +1,7 @@
 // Source of truth for colour, type, spacing, radius and motion.
 // Palette name: Paper and Moss. Never hard-code these values in screens.
-// TODO: no error colour chosen yet. Pick a muted clay and check it reaches 4.5:1 on both backgrounds.
+// error: a muted clay for things that went wrong (never for streaks or progress). Checked 12 Nov 2026:
+// light #9A4A2F is 5.5:1 on bg, 5.8:1 on surface, 5.1:1 on surfaceVariant; dark #D9957D is 7.6, 7.1 and 6.4:1.
 
 export const colors = {
   light: {
@@ -16,6 +17,7 @@ export const colors = {
     border: '#E4DCCB',
     track: '#DDD3C0',
     accentContainer: '#DCE6DA',
+    error: '#9A4A2F',
   },
   dark: {
     bg: '#15130F',
@@ -29,6 +31,7 @@ export const colors = {
     border: '#2E2A23',
     track: '#3A352C',
     accentContainer: '#2B3A2D',
+    error: '#D9957D',
   },
 } as const;
 

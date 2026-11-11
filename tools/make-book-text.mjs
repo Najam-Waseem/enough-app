@@ -6,7 +6,7 @@ import { bodyText, paragraphsOf, wordCount } from './gutenberg.mjs';
 
 const books = JSON.parse(readFileSync('content/books.seed.json', 'utf8')).books;
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-const WALDEN = ['Economy', 'Where I Lived, and What I Lived For', 'Reading', 'Sounds', 'Solitude', 'Visitors', 'The Bean-Field', 'The Village', 'The Ponds', 'Baker Farm', 'Higher Laws', 'Brute Neighbors', 'House-Warming', 'Winter Animals', 'The Pond in Winter', 'Spring', 'Conclusion'];
+const WALDEN = ['Economy', 'Where I Lived, and What I Lived For', 'Reading', 'Sounds', 'Solitude', 'Visitors', 'The Bean-Field', 'The Village', 'The Ponds', 'Baker Farm', 'Higher Laws', 'Brute Neighbors', 'House-Warming', 'Former Inhabitants and Winter Visitors', 'Winter Animals', 'The Pond in Winter', 'Spring', 'Conclusion'];
 
 // Each rule returns [{ title, from, to }] as character offsets into the body text.
 const RULES = {

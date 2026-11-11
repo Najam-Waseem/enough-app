@@ -25,9 +25,10 @@ export function Screen({ title, bottom, children }: { title?: string; bottom?: b
   );
 }
 
-export function Body({ children }: { children: ReactNode }) {
+// tone 'error' is for a message that says something failed or is blocked.
+export function Body({ children, tone }: { children: ReactNode; tone?: 'error' }) {
   const { c } = useTheme();
-  return <Text style={[styles.body, { color: c.text2 }]}>{children}</Text>;
+  return <Text style={[styles.body, { color: tone === 'error' ? c.error : c.text2 }]}>{children}</Text>;
 }
 
 const styles = StyleSheet.create({

@@ -95,8 +95,8 @@ export default function Saved() {
   return (
     <Screen title="Saved">
       <TextInput
-        accessibilityLabel="Search quotes, highlights and your journal"
-        placeholder="Search quotes, highlights and your journal"
+        accessibilityLabel="Search quotes, highlights, notes and your journal"
+        placeholder="Search quotes, highlights, notes, journal"
         placeholderTextColor={c.text2}
         value={query}
         onChangeText={setQuery}

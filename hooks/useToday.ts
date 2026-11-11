@@ -46,9 +46,9 @@ export function useToday(): Today | null {
         if (plan.quotes.length > 0)
           steps.push({ key: 'deck', title: 'Quote deck', detail: `${plan.quotes.length} cards`, done: has('deck_done', 'deck'), href: '/deck' });
         if (plan.oneMin)
-          steps.push({ key: 'oneMin', title: 'One-minute read', detail: `${minutesFor(plan.oneMin.word_count, wpm)} min`, done: has('read_done', plan.oneMin.id), href: `/read/${plan.oneMin.id}` });
+          steps.push({ key: 'oneMin', title: 'Short read', detail: `${minutesFor(plan.oneMin.word_count, wpm)} min`, done: has('read_done', plan.oneMin.id), href: `/read/${plan.oneMin.id}` });
         if (plan.fiveMin)
-          steps.push({ key: 'fiveMin', title: 'Five-minute read', detail: `${minutesFor(plan.fiveMin.word_count, wpm)} min`, done: has('read_done', plan.fiveMin.id), href: `/read/${plan.fiveMin.id}` });
+          steps.push({ key: 'fiveMin', title: 'Long read', detail: `${minutesFor(plan.fiveMin.word_count, wpm)} min`, done: has('read_done', plan.fiveMin.id), href: `/read/${plan.fiveMin.id}` });
         // Rating moves a card's due date, so "done" is a logged marker, not "nothing is due".
         const recallDone = has('recall_done', 'recall');
         if (plan.recall.length > 0 || recallDone)

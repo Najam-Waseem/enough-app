@@ -30,8 +30,10 @@ export default function Settings() {
   const prefs = usePrefs((p) => p.prefs);
   const [info, setInfo] = useState<{ count: number; fetchedAt: number | null } | null>(null);
   const [note, setNote] = useState('');
-  const [reminderNote, setReminderNote] = useState('');
-  const [backupNote, setBackupNote] = useState('');
+  // A note under a section; `error` shows it in the error colour.
+  type Note = { text: string; error?: boolean };
+  const [reminderNote, setReminderNote] = useState<Note>({ text: '' });
+  const [backupNote, setBackupNote] = useState<Note>({ text: '' });
   const [lockNote, setLockNote] = useState('');
   const [s, setS] = useState<AppSettings>(DEFAULT_SETTINGS);
   const load = useCallback(() => {
@@ -46,7 +48,7 @@ export default function Settings() {
   };
   const setPref = async <K extends keyof Prefs>(name: K, value: Prefs[K]) => {
     const result = await changePref(name, value);
-    if (name === 'reminder') setReminderNote(result === 'denied' ? NOTIFICATIONS_OFF : '');
+    if (name === 'reminder') setReminderNote(result === 'denied' ? { text: NOTIFICATIONS_OFF, error: true } : { text: '' });
   };
   // Turning the lock on asks for your fingerprint first, so you know it works before it is needed.
   const setLock = async (want: boolean) => {
@@ -61,20 +63,20 @@ export default function Settings() {
   };
   const testReminder = async () => {
     try {
-      setReminderNote((await sendTestReminder()) === 'sent' ? 'A test reminder will arrive in a few seconds.' : NOTIFICATIONS_OFF);
+      setReminderNote((await sendTestReminder()) === 'sent' ? { text: 'A test reminder will arrive in a few seconds.' } : { text: NOTIFICATIONS_OFF, error: true });
     } catch (e) {
       console.error(e);
-      setReminderNote("The test reminder couldn't be sent.");
+      setReminderNote({ text: "The test reminder couldn't be sent.", error: true });
     }
   };
   const exportIt = async () => {
     try {
       const now = new Date();
       const saved = await saveBackupFile(JSON.stringify(await exportBackup()), backupFileName(now));
-      setBackupNote(saved === null ? '' : `Saved ${backupFileName(now)}.`);
+      setBackupNote({ text: saved === null ? '' : `Saved ${backupFileName(now)}.` });
     } catch (e) {
       console.error(e);
-      setBackupNote("The backup couldn't be saved. Nothing was changed.");
+      setBackupNote({ text: "The backup couldn't be saved. Nothing was changed.", error: true });
     }
   };
   const importIt = async () => {
@@ -82,15 +84,15 @@ export default function Settings() {
       const text = await readBackupFile();
       if (text === null) return;
       const parsed = parseBackup(text);
-      if (!parsed.ok) return setBackupNote(parsed.reason);
+      if (!parsed.ok) return setBackupNote({ text: parsed.reason, error: true });
       const result = await restoreBackup(parsed.backup);
-      if (!result.ok) return setBackupNote(result.reason);
+      if (!result.ok) return setBackupNote({ text: result.reason, error: true });
       await loadPrefsIntoStore();
       load();
-      setBackupNote(`Restored ${result.added} items.`);
+      setBackupNote({ text: `Restored ${result.added} items.` });
     } catch (e) {
       console.error(e);
-      setBackupNote("The backup couldn't be read. Nothing was changed.");
+      setBackupNote({ text: "The backup couldn't be read. Nothing was changed.", error: true });
     }
   };
   const update = async () => {
@@ -134,7 +136,7 @@ export default function Settings() {
           ))}
         </View>
         <Button label="Send a test reminder" variant="outline" onPress={() => void testReminder()} />
-        {reminderNote !== '' && <Body>{reminderNote}</Body>}
+        {reminderNote.text !== '' && <Body tone={reminderNote.error ? 'error' : undefined}>{reminderNote.text}</Body>}
 
         <Text style={head}>Late-night swap</Text>
         <View style={styles.chips}>
@@ -142,7 +144,7 @@ export default function Settings() {
             <Chip key={m} label={reminderLabel(m)} on={prefs.swapFrom === m} onPress={() => void setPref('swapFrom', m)} />
           ))}
         </View>
-        <Body>From this time until 5:00, Enough opens on your one-minute read instead of the whole day.</Body>
+        <Body>From this time until 5:00, Enough opens on your short read instead of the whole day.</Body>
 
         <Text style={head}>Theme</Text>
         <View style={styles.chips}>
@@ -187,7 +189,7 @@ export default function Settings() {
         <Body>Your saves, highlights, journal, recall history and settings, in one file you keep.</Body>
         <Button label="Export a backup" variant="outline" onPress={() => void exportIt()} />
         <Button label="Restore from a backup" variant="outline" onPress={() => void importIt()} />
-        {backupNote !== '' && <Body>{backupNote}</Body>}
+        {backupNote.text !== '' && <Body tone={backupNote.error ? 'error' : undefined}>{backupNote.text}</Body>}
 
         <Text style={head}>Quote library</Text>
         <Body>{info ? `${info.count} quotes. Last updated: ${when}.` : ' '}</Body>

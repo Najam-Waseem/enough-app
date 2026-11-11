@@ -5,7 +5,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
 import type { Streak } from '@/core/streak';
 import type { Week } from '@/core/weeklyReview';
-import { loadWeek } from '@/data/repos/review';
+import { loadWeek, type WeekCheckin } from '@/data/repos/review';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { fonts, radius, space, type } from '@/ui/tokens';
@@ -16,12 +16,16 @@ const CHOICE_LABEL: Record<string, string> = { read: 'read', breathe: 'breathed'
 // Seven days of your own numbers. Plain facts, no grades.
 export default function Review() {
   const { c } = useTheme();
-  const [data, setData] = useState<{ week: Week; streak: Streak } | null>(null);
+  const [data, setData] = useState<{ week: Week; streak: Streak; checkins: WeekCheckin[] } | null>(null);
   useEffect(() => {
     loadWeek(localDate()).then(setData).catch(console.error);
   }, []);
   if (!data) return <Screen />;
-  const { week: w, streak: s } = data;
+  const { week: w, streak: s, checkins } = data;
+  const dayOf = (date: string) => {
+    const [y, m, d] = date.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  };
   const card = { backgroundColor: c.surface, borderColor: c.border };
   const choices = Object.entries(w.urgeChoices).map(([k, n]) => `${CHOICE_LABEL[k] ?? k} ${n}`).join(', ');
 
@@ -63,6 +67,16 @@ export default function Review() {
             <Text style={[styles.meta, { color: c.text2 }]}>None this week.</Text>
           )}
         </View>
+        {checkins.length > 0 && (
+          <View style={[styles.card, card]}>
+            <Text style={[styles.big, { color: c.text }]}>Your check-ins</Text>
+            {checkins.map((k) => (
+              <Text key={`${k.date}-${k.kind}`} style={[styles.meta, { color: c.text2 }]}>
+                {dayOf(k.date)}, {k.kind}: {k.text}
+              </Text>
+            ))}
+          </View>
+        )}
         <Body>Seven days, ending today.</Body>
       </ScrollView>
       <Button label="Back" variant="text" onPress={() => router.back()} />

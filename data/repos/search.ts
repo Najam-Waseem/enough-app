@@ -17,10 +17,12 @@ export async function searchAll(q: string): Promise<SearchResult> {
   };
   const [quotes, highlights, entries] = await Promise.all([
     group<SavedQuote>(
-      `FROM quotes q WHERE q.status NOT IN ('disputed', 'misattributed') AND (q.text LIKE ? ESCAPE '\\' OR q.author LIKE ? ESCAPE '\\')`,
-      'q.id, q.text, q.author, q.work_id, q.status', 'q.author, q.id', [p, p],
+      // A quote also matches on the note you wrote on it.
+      `FROM quotes q WHERE q.status NOT IN ('disputed', 'misattributed') AND (q.text LIKE ? ESCAPE '\\' OR q.author LIKE ? ESCAPE '\\'
+        OR q.id IN (SELECT ref_id FROM saved WHERE ref_type = 'quote' AND note LIKE ? ESCAPE '\\'))`,
+      'q.id, q.text, q.author, q.work_id, q.status', 'q.author, q.id', [p, p, p],
     ),
-    group<SavedHighlight>(`FROM highlights h ${HIGHLIGHT_SOURCES} WHERE h.text LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md, b.title AS book_title','h.created_at DESC', [p]),
+    group<SavedHighlight>(`FROM highlights h ${HIGHLIGHT_SOURCES} WHERE h.text LIKE ? ESCAPE '\\' OR h.note LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md, b.title AS book_title', 'h.created_at DESC', [p, p]),
     group<Entry>(`FROM journal_entries e WHERE e.body LIKE ? ESCAPE '\\'`, 'e.id, e.body, e.created_at', 'e.created_at DESC', [p]),
   ]);
   return { quotes, highlights, entries };

@@ -58,7 +58,7 @@ export default function ReadScreen() {
     <Screen bottom>
       <View style={styles.top}>
         <Button label="Back" variant="text" onPress={() => router.back()} />
-        <Text style={[styles.kind, { color: c.text2 }]}>{read.duration_min === 1 ? 'One-minute read' : 'Five-minute read'}</Text>
+        <Text style={[styles.kind, { color: c.text2 }]}>{read.duration_min === 1 ? 'Short read' : 'Long read'}</Text>
         <View style={styles.spacer} />
       </View>
       <ScrollView contentContainerStyle={styles.content}>
