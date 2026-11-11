@@ -20,18 +20,19 @@ export async function dueCards(date: string): Promise<CardRef[]> {
   return db.getAllAsync<CardRef>('SELECT id, due FROM srs_cards WHERE retired = 0 AND due <= ?', date);
 }
 
-type Row = { id: number; step: number; ref_type: string; author: string | null; work_id: string | null; qtext: string | null; htext: string | null; body_md: string | null };
+type Row = { id: number; step: number; ref_type: string; author: string | null; work_id: string | null; qtext: string | null; htext: string | null; body_md: string | null; book_title: string | null };
 
 // Cue and answer for each card, in the order of `ids`. Cards whose source is gone are skipped.
 export async function cardViews(ids: number[]): Promise<CardView[]> {
   if (ids.length === 0) return [];
   const db = await getDb();
   const rows = await db.getAllAsync<Row>(
-    `SELECT c.id, c.step, c.ref_type, q.author, q.work_id, q.text AS qtext, h.text AS htext, r.body_md
+    `SELECT c.id, c.step, c.ref_type, q.author, q.work_id, q.text AS qtext, h.text AS htext, r.body_md, b.title AS book_title
      FROM srs_cards c
      LEFT JOIN quotes q ON c.ref_type = 'quote' AND q.id = c.ref_id
      LEFT JOIN highlights h ON c.ref_type = 'highlight' AND h.id = CAST(c.ref_id AS INTEGER)
-     LEFT JOIN reads r ON r.id = h.ref_id
+     LEFT JOIN reads r ON h.ref_type = 'read' AND r.id = h.ref_id
+     LEFT JOIN books b ON h.ref_type = 'book' AND b.id = h.ref_id
      WHERE c.id IN (${ids.map(() => '?').join(',')})`,
     ...ids,
   );
@@ -40,7 +41,7 @@ export async function cardViews(ids: number[]): Promise<CardView[]> {
     if (r.ref_type === 'quote' && r.qtext)
       views.set(r.id, { id: r.id, step: r.step, cue: `${r.author}${r.work_id ? `, ${r.work_id}` : ''}`, answer: r.qtext });
     else if (r.ref_type === 'highlight' && r.htext) {
-      const title = r.body_md?.match(/^# (.+)$/m)?.[1] ?? 'a read';
+      const title = r.book_title ?? r.body_md?.match(/^# (.+)$/m)?.[1] ?? 'a read';
       views.set(r.id, { id: r.id, step: r.step, cue: `A passage you highlighted in "${title}"`, answer: r.htext });
     }
   }

@@ -2,7 +2,9 @@ import { getDb } from '../db';
 import { createCard } from './srs';
 
 export type SavedQuote = { id: string; text: string; author: string; work_id: string | null; status: string; note?: string | null };
-export type SavedHighlight = { id: number; text: string; body_md: string; note?: string | null };
+// A highlight in a read (body_md gives its title) or in a library book (book_title).
+export type SavedHighlight = { id: number; text: string; body_md: string | null; book_title?: string | null; note?: string | null };
+export type HighlightSource = 'read' | 'book';
 
 // A short note on something you kept (R7). An empty note clears it.
 export const NOTE_MAX = 280;
@@ -38,28 +40,28 @@ export async function listSavedQuotes(): Promise<SavedQuote[]> {
   );
 }
 
-// shortcut: a highlight is a whole paragraph ('p<index>'); character offsets come with the reader spike (M7).
-export async function highlightAnchors(readId: string): Promise<string[]> {
+// shortcut: a highlight is a whole paragraph ('p<index>' in a read, 'c<chapter>p<index>' in a book); character offsets would let it be part of one.
+export async function highlightAnchors(refId: string, source: HighlightSource = 'read'): Promise<string[]> {
   const db = await getDb();
-  const rows = await db.getAllAsync<{ anchor: string }>("SELECT anchor FROM highlights WHERE ref_type = 'read' AND ref_id = ?", readId);
+  const rows = await db.getAllAsync<{ anchor: string }>('SELECT anchor FROM highlights WHERE ref_type = ? AND ref_id = ?', source, refId);
   return rows.map((r) => r.anchor);
 }
 
 // Tap on, tap off. A highlight is also a recall card; removing it retires the card but keeps its reviews.
-export async function toggleHighlight(readId: string, anchor: string, text: string, date: string): Promise<boolean> {
+export async function toggleHighlight(refId: string, anchor: string, text: string, date: string, source: HighlightSource = 'read'): Promise<boolean> {
   const db = await getDb();
   let on = false;
   await db.withExclusiveTransactionAsync(async (tx) => {
     const row = await tx.getFirstAsync<{ id: number }>(
-      "SELECT id FROM highlights WHERE ref_type = 'read' AND ref_id = ? AND anchor = ?", readId, anchor,
+      'SELECT id FROM highlights WHERE ref_type = ? AND ref_id = ? AND anchor = ?', source, refId, anchor,
     );
     if (row) {
       await tx.runAsync('DELETE FROM highlights WHERE id = ?', row.id);
       await tx.runAsync("UPDATE srs_cards SET retired = 1 WHERE ref_type = 'highlight' AND ref_id = ?", String(row.id));
     } else {
       const res = await tx.runAsync(
-        "INSERT INTO highlights (ref_type, ref_id, anchor, text, created_at) VALUES ('read', ?, ?, ?, ?)",
-        readId, anchor, text, Date.now(),
+        'INSERT INTO highlights (ref_type, ref_id, anchor, text, created_at) VALUES (?, ?, ?, ?, ?)',
+        source, refId, anchor, text, Date.now(),
       );
       await createCard(tx, 'highlight', String(res.lastInsertRowId), date);
       on = true;
@@ -68,9 +70,12 @@ export async function toggleHighlight(readId: string, anchor: string, text: stri
   return on;
 }
 
+// Where a highlight came from. Old rows are all reads.
+export const HIGHLIGHT_SOURCES = "LEFT JOIN reads r ON h.ref_type = 'read' AND r.id = h.ref_id LEFT JOIN books b ON h.ref_type = 'book' AND b.id = h.ref_id";
+
 export async function listHighlights(): Promise<SavedHighlight[]> {
   const db = await getDb();
   return db.getAllAsync<SavedHighlight>(
-    `SELECT h.id, h.text, r.body_md, h.note FROM highlights h JOIN reads r ON r.id = h.ref_id ORDER BY h.created_at DESC`,
+    `SELECT h.id, h.text, r.body_md, b.title AS book_title, h.note FROM highlights h ${HIGHLIGHT_SOURCES} ORDER BY h.created_at DESC`,
   );
 }

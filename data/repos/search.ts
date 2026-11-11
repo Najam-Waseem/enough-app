@@ -1,7 +1,7 @@
 import { getDb } from '../db';
 import { likePattern, SEARCH_LIMIT } from '@/core/search';
 import type { Entry } from './journal';
-import type { SavedHighlight, SavedQuote } from './saved';
+import { HIGHLIGHT_SOURCES, type SavedHighlight, type SavedQuote } from './saved';
 
 export type Group<T> = { items: T[]; total: number };
 export type SearchResult = { quotes: Group<SavedQuote>; highlights: Group<SavedHighlight>; entries: Group<Entry> };
@@ -20,7 +20,7 @@ export async function searchAll(q: string): Promise<SearchResult> {
       `FROM quotes q WHERE q.status NOT IN ('disputed', 'misattributed') AND (q.text LIKE ? ESCAPE '\\' OR q.author LIKE ? ESCAPE '\\')`,
       'q.id, q.text, q.author, q.work_id, q.status', 'q.author, q.id', [p, p],
     ),
-    group<SavedHighlight>(`FROM highlights h JOIN reads r ON r.id = h.ref_id WHERE h.text LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md', 'h.created_at DESC', [p]),
+    group<SavedHighlight>(`FROM highlights h ${HIGHLIGHT_SOURCES} WHERE h.text LIKE ? ESCAPE '\\'`, 'h.id, h.text, r.body_md, b.title AS book_title','h.created_at DESC', [p]),
     group<Entry>(`FROM journal_entries e WHERE e.body LIKE ? ESCAPE '\\'`, 'e.id, e.body, e.created_at', 'e.created_at DESC', [p]),
   ]);
   return { quotes, highlights, entries };
