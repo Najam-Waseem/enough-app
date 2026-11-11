@@ -127,6 +127,6 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.serif },
   hint: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  para: { borderRadius: radius.row, padding: space.sm, marginHorizontal: -space.sm, minHeight: touch.min, justifyContent: 'center' },
+  para: { borderRadius: radius.row, padding: space.sm, minHeight: touch.min, justifyContent: 'center' },
   end: { marginTop: space.lg },
 });
