@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, BackHandler, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { StatusBar } from 'expo-status-bar';
 import { useToday } from '@/hooks/useToday';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { keptOn } from '@/data/repos/saved';
@@ -32,13 +33,16 @@ export default function Done() {
 
   // Nothing saved today: the day's own line stands in.
   const hero = today?.plan.quotes.find((q) => q.text.length <= 160) ?? today?.plan.quotes[0];
-  const line = kept ?? (hero ? { text: hero.text, source: `${hero.author}${hero.work_id ? `, ${hero.work_id}` : ''}` } : null);
+  const line =
+    kept ?? (hero ? { text: hero.text, source: `${hero.author}${hero.work_id ? `, ${hero.work_id}` : ''}${hero.status === 'unchecked' ? '. Unverified' : ''}` } : null);
   const summary = today
     ? `${today.doneCount} of ${today.steps.length} done${minutes > 0 ? `, ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} read` : ''}`
     : ' ';
 
   return (
     <Screen bottom bg={night.bg} ink={night.ink}>
+      {/* Mounted after the app's own status bar, so it wins while Done is open: light icons on the night sky. */}
+      <StatusBar style="light" />
       <Animated.View style={[styles.center, { opacity: fade }]}>
         <Svg width={72} height={72} viewBox="0 0 64 64" style={styles.mark} accessibilityElementsHidden importantForAccessibility="no">
           <Path d="M8 29a24 24 0 0 1 48 0z" fill={brand.sun} />

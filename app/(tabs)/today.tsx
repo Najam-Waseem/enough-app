@@ -58,7 +58,18 @@ export default function Today() {
     <Screen>
       <ScrollView style={styles.flex} contentContainerStyle={styles.scroll}>
         <View style={[styles.sky, { backgroundColor: sky.bg }]}>
-        <Text style={[styles.date, { color: sky.ink2 }]}>{dateLabel}</Text>
+        {/* Date and progress share the top line, so the whole day fits on one screen. */}
+        <View style={styles.top}>
+          <View style={styles.flex}>
+            <Text style={[styles.date, { color: sky.ink2 }]}>{dateLabel}</Text>
+            {steps.length > 0 && (
+              <Text style={[styles.stat, { color: sky.ink }]}>
+                {allDone ? 'All done' : `${doneCount} of ${steps.length} done`}
+              </Text>
+            )}
+          </View>
+          {steps.length > 0 && <ProgressRing done={doneCount} total={steps.length} stroke={sky.ring} track={sky.track} size={48} />}
+        </View>
         {hero && (
           <View accessible accessibilityLabel={`Quote by ${hero.author}: ${hero.text}${unverified ? '. Unverified' : ''}`} style={styles.hero}>
             <Text style={[long ? styles.quoteLong : styles.quote, { color: sky.ink }]}>{hero.text}</Text>
@@ -70,19 +81,6 @@ export default function Today() {
           </View>
         )}
 
-        {steps.length > 0 && (
-            <View style={styles.progress}>
-              <ProgressRing done={doneCount} total={steps.length} stroke={sky.ring} track={sky.track} />
-              <View style={styles.flex}>
-                <Text style={[styles.stat, { color: sky.ink }]}>
-                  {doneCount} of {steps.length} done
-                </Text>
-                <Text style={[styles.meta, { color: sky.ink2 }]}>
-                  {allDone ? 'You have finished today.' : `${steps.length - doneCount} left today`}
-                </Text>
-              </View>
-            </View>
-        )}
         </View>
 
         {steps.length === 0 ? (
@@ -132,7 +130,7 @@ const styles = StyleSheet.create({
   quote: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   quoteLong: { fontFamily: fonts.display, fontSize: type.quoteLong.size, lineHeight: type.quoteLong.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  progress: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginTop: space.sm },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   stat: { fontFamily: fonts.display, fontSize: type.stat.size, lineHeight: type.stat.line },
   rows: { gap: space.sm },
   flex: { flex: 1 },

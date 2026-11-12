@@ -2,14 +2,13 @@ import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '@/hooks/useTheme';
 
-const SIZE = 64;
-const STROKE = 7;
-const R = (SIZE - STROKE) / 2;
-const CIRC = 2 * Math.PI * R;
-
 // Progress through the day's set. Takes the sky card's colours when it sits on one. Never red, whatever the progress.
-export function ProgressRing({ done, total, stroke, track }: { done: number; total: number; stroke?: string; track?: string }) {
+export function ProgressRing({ done, total, stroke, track, size = 64 }: { done: number; total: number; stroke?: string; track?: string; size?: number }) {
   const { c } = useTheme();
+  const SIZE = size;
+  const STROKE = Math.round(size / 9);
+  const R = (SIZE - STROKE) / 2;
+  const CIRC = 2 * Math.PI * R;
   const frac = total > 0 ? Math.min(done / total, 1) : 0;
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={`${done} of ${total} done today`}>

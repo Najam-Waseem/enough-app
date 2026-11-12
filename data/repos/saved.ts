@@ -86,8 +86,8 @@ export async function keptOn(date: string): Promise<{ text: string; source: stri
   const [y, m, d] = date.split('-').map(Number);
   const from = new Date(y, m - 1, d).getTime();
   const to = new Date(y, m - 1, d + 1).getTime();
-  const quote = await db.getFirstAsync<{ text: string; author: string; work_id: string | null; at: number }>(
-    `SELECT q.text, q.author, q.work_id, s.created_at AS at FROM saved s JOIN quotes q ON s.ref_type = 'quote' AND q.id = s.ref_id
+  const quote = await db.getFirstAsync<{ text: string; author: string; work_id: string | null; status: string; at: number }>(
+    `SELECT q.text, q.author, q.work_id, q.status, s.created_at AS at FROM saved s JOIN quotes q ON s.ref_type = 'quote' AND q.id = s.ref_id
      WHERE s.created_at >= ? AND s.created_at < ? ORDER BY s.created_at DESC LIMIT 1`,
     from, to,
   );
@@ -98,6 +98,6 @@ export async function keptOn(date: string): Promise<{ text: string; source: stri
   );
   if (mark && (!quote || mark.at > quote.at))
     return { text: mark.text, source: mark.book_title ?? mark.body_md?.match(/^# (.+)$/m)?.[1] ?? 'A read' };
-  if (quote) return { text: quote.text, source: `${quote.author}${quote.work_id ? `, ${quote.work_id}` : ''}` };
+  if (quote) return { text: quote.text, source: `${quote.author}${quote.work_id ? `, ${quote.work_id}` : ''}${quote.status === 'unchecked' ? '. Unverified' : ''}` };
   return null;
 }
