@@ -11,13 +11,13 @@ Mode: Operate. Najam and future users, one-handed, short sessions, evenings ofte
 
 ## Direction contract
 
-THESIS: A day that visibly moves and ends. Today's whole screen is the colour of the time of day; finishing the set turns it to night. Refuses grey-plus-one-accent, cream paper and violet (rejected by Najam).
+THESIS: A day that visibly moves and ends, kept easy on the eye. Today's top card wears a soft tint of the time of day and turns to night when the set is done; bold orange is only for what you act on. Refuses grey-plus-one-accent, cream paper, violet and full-screen saturated colour (all rejected by Najam).
 
 OWN-WORLD: Warm neutral ground #F6F4F1 (light) or #141210 (dark), white or #1F1B18 cards with 20 to 28 radius, orange #C2410C / #FF8A4C for actions; Today drenched: morning gold #FFC93C, afternoon teal #34C3A9, evening sunset #FF7A45, night navy #132140 with a gold ring. Bricolage Grotesque ExtraBold for headings and quotes, Figtree for interface, Newsreader only as the reading serif. Ionicons, outline idle, solid chosen. Pill buttons and chips. Logo: the sun split by the horizon, gold over sunset on navy.
 
 STORY: You see what part of the day it is, today's line, how much is left, and one obvious next step. Finishing feels like the day closing, not a reward.
 
-FIRST VIEWPORT: The whole screen in the field colour: date, the day's short quote in display type, author, ring and "2 of 6 done" in the field's ink; an ink-filled pill "Continue today"; step rows as cards with a round icon tile, title, minutes, a tick when done; "I want to scroll" as an ink-outlined pill above a Material-style tab bar with a pill indicator.
+FIRST VIEWPORT: Calm neutral ground; a large rounded card in the time-of-day tint holding the date, the day's short quote in display type, author, ring and "2 of 6 done"; below it the orange pill "Continue today"; step rows as cards with a round icon tile, title, minutes, a tick when done; "I want to scroll" as an orange-outlined pill above a Material-style tab bar with a pill indicator.
 
 FORM: Pinned brief (Headspace/Calm with Duolingo/Strava energy); first on my list. seed: none (unavailable)
 

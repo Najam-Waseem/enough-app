@@ -9,14 +9,11 @@ type Props = {
   variant?: 'primary' | 'outline' | 'pill' | 'text';
   flex?: boolean;
   disabled?: boolean;
-  // On a colour field (Today) the button takes the field's colours instead of orange, which would vanish on the sunset:
-  // fg is the label (and the ring of an outline), fill the body of a primary button.
-  ink?: { fg: string; fill?: string };
 };
 
 // Pills. primary: filled orange, the one main action. outline and pill: an orange ring. text: a quiet action.
 // Pressing sinks the button a little, unless the phone asks for less motion.
-export function Button({ label, onPress, variant = 'primary', flex, disabled, ink }: Props) {
+export function Button({ label, onPress, variant = 'primary', flex, disabled }: Props) {
   const { c } = useTheme();
   const still = useReduceMotion();
   const primary = variant === 'primary';
@@ -31,14 +28,14 @@ export function Button({ label, onPress, variant = 'primary', flex, disabled, in
       style={({ pressed }) => [
         styles.base,
         variant === 'text' || variant === 'pill' ? styles.small : { minHeight: touch.mainButton },
-        primary && { backgroundColor: ink?.fill ?? c.accent },
-        outlined && { borderWidth: 2, borderColor: ink?.fg ?? c.accent },
+        primary && { backgroundColor: c.accent },
+        outlined && { borderWidth: 2, borderColor: c.accent },
         flex && { flex: 1 },
         disabled && { opacity: 0.4 },
         pressed && !disabled && (still ? { opacity: 0.75 } : { transform: [{ scale: 0.97 }], opacity: 0.9 }),
       ]}
     >
-      <Text style={[styles.label, { color: ink ? ink.fg : primary ? c.onAccent : variant === 'text' ? c.text2 : c.accent }]}>{label}</Text>
+      <Text style={[styles.label, { color: primary ? c.onAccent : variant === 'text' ? c.text2 : c.accent }]}>{label}</Text>
     </Pressable>
   );
 }

@@ -1,7 +1,7 @@
 // Source of truth for colour, type, spacing, radius and motion. Never hard-code these values in screens.
 // Palette name: Sunset (12 Nov 2026, replacing Daylight's violet, which Najam rejected). Warm and energetic: orange
-// actions, and Today drenched in the colour of the time of day (gold morning, teal afternoon, sunset evening, navy night
-// once the set is done). Every text pairing was measured that day: 4.6:1 or better on its own ground, in both schemes.
+// actions on calm grounds, and Today's top card softly tinted by the time of day (gold morning, teal afternoon, sunset
+// evening, navy night once the set is done). Every text pairing was measured that day: 4.6:1 or better on its own ground, in both schemes.
 // error is for things that went wrong, never for streaks or progress.
 
 export const colors = {
@@ -37,15 +37,25 @@ export const colors = {
   },
 } as const;
 
-// Today's whole screen, by time of day; the same in both schemes. ink is text on the field, ink2 its quieter text,
-// ring the progress stroke. Night is the finished day, with the sun as the ring.
+// Today's top card, tinted by the time of day: soft, easy-on-the-eye tones, one set per scheme. Bold colour is kept
+// for what you act on (orange buttons), per Dribbble's colour guide that Najam pointed to (12 Nov 2026).
+// ink is text on the card, ink2 its quieter text, ring the progress stroke. Night is the finished day.
+const night = { bg: '#1B2747', ink: '#F3F1EA', ink2: '#B8C1D9', ring: '#FFC93C', track: 'rgba(243,241,234,0.16)' };
 export const fields = {
-  morning: { bg: '#FFC93C', ink: '#2E1E00', ink2: '#5C3D00', ring: '#2E1E00', track: 'rgba(46,30,0,0.16)', bar: 'dark' },
-  day: { bg: '#34C3A9', ink: '#032B27', ink2: '#0B4A43', ring: '#032B27', track: 'rgba(3,43,39,0.16)', bar: 'dark' },
-  evening: { bg: '#FF7A45', ink: '#2B0C00', ink2: '#5A1F05', ring: '#2B0C00', track: 'rgba(43,12,0,0.16)', bar: 'dark' },
-  night: { bg: '#132140', ink: '#FBF6EE', ink2: '#B8C1D9', ring: '#FFC93C', track: 'rgba(251,246,238,0.16)', bar: 'light' },
+  light: {
+    morning: { bg: '#FFF1CC', ink: '#3A2A00', ink2: '#6B5210', ring: '#B07D00', track: 'rgba(58,42,0,0.12)' },
+    day: { bg: '#DCF2EC', ink: '#063A33', ink2: '#2F5F57', ring: '#1E8C79', track: 'rgba(6,58,51,0.12)' },
+    evening: { bg: '#FFE4D6', ink: '#4A1A05', ink2: '#7A3C20', ring: '#C2410C', track: 'rgba(74,26,5,0.12)' },
+    night,
+  },
+  dark: {
+    morning: { bg: '#2A2312', ink: '#FBEFCB', ink2: '#CDBB8C', ring: '#FFC93C', track: 'rgba(251,239,203,0.14)' },
+    day: { bg: '#11302A', ink: '#DDF5EE', ink2: '#9CC9BE', ring: '#34C3A9', track: 'rgba(221,245,238,0.14)' },
+    evening: { bg: '#33211A', ink: '#FFE6D9', ink2: '#D9AE98', ring: '#FF8A4C', track: 'rgba(255,230,217,0.14)' },
+    night,
+  },
 } as const;
-export type FieldName = keyof typeof fields;
+export type FieldName = keyof typeof fields.light;
 
 export const fonts = {
   display: 'Bricolage-ExtraBold', // headings, the day's quote, big numbers

@@ -9,7 +9,7 @@ import { fields, fonts, space, type } from '@/ui/tokens';
 export default function Done() {
   const today = useToday();
   const summary = today ? `You finished ${today.doneCount} of ${today.steps.length} today.` : ' ';
-  const night = fields.night;
+  const night = fields.light.night; // the same in both schemes
 
   return (
     <Screen bottom bg={night.bg} ink={night.ink}>
