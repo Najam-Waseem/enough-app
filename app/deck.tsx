@@ -65,7 +65,7 @@ export default function Deck() {
       <Animated.View
         accessible
         accessibilityLabel={`Quote by ${q.author}: ${q.text}`}
-        style={[styles.card, { backgroundColor: c.surface, borderColor: c.border, transform: [{ perspective: 1000 }, { rotateY: turn }] }]}
+        style={[styles.card, { backgroundColor: c.surface, borderColor: c.border, transform: [{ perspective: 2400 }, { rotateY: turn }] }]}
       >
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.cardBody}>
           <View style={styles.cardTop}>
