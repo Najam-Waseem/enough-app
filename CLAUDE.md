@@ -2,7 +2,7 @@
 
 Enough is a personal Android app for one user (Najam), installed as a sideloaded APK. It replaces doom scrolling with a short, finite daily session: a quote deck, a 1-minute and a 5-minute read, spaced recall, an urge button, and (later) one capped news edition. The day ends with a "That's enough for today" screen. "Enough" is a working title.
 
-There are no accounts, no server, no sharing and no leaderboards. Everything runs on the phone and works offline. The only network use is the quote-library refresh and, in v1.2, the news fetch. Both cache locally.
+There are no accounts, no server, no sharing and no leaderboards. Everything runs on the phone and works offline. The network is used for the quote-library refresh, the news fetch and the daily video (channel feeds, then YouTube's own player when you watch). All of them cache locally.
 
 ## Where to look
 
@@ -56,11 +56,12 @@ docs/       the specs
 - Log every urge press to `urge_events` with the choice and seconds paused.
 - Database changes go in a new numbered migration. Never edit a migration that has already run.
 - Keep the review log forever. Never delete rows from `reviews`.
-- No network calls except the quote-library refresh (`data/quoteFeed.ts`) and the news fetcher (v1.2). Cache everything in SQLite so the app works offline.
+- No network calls except the quote-library refresh (`data/quoteFeed.ts`), the news fetcher (`data/newsFeed.ts`) and the video fetcher (`data/videoFeed.ts`), plus YouTube's player on the Watch page. Cache everything in SQLite so the app works offline.
+- One video a day, 15 to 20 minutes, no autoplay and no next video. Never a list of videos to browse.
 
 ## Never
 
-- Infinite scroll, "load more", autoplay, endless related items, or pull-to-refresh on the news edition.
+- Infinite scroll, "load more", autoplay, endless related items, or pull-to-refresh on the news edition or the Watch page.
 - Confetti, coins, XP, levels, completion sounds, or red for streak and progress states.
 - A reset-to-zero streak screen, countdown timers on streaks, guilt copy, or notification re-nags.
 - Accounts, login, analytics, crash-reporting services, or any server for user data.

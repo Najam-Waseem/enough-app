@@ -49,9 +49,9 @@ export const READER_FONTS = [
 ] as const;
 export type ReaderFont = (typeof READER_FONTS)[number]['font'];
 
-export type Prefs = { reminder: number; theme: Theme; readerSize: number; readerFont: ReaderFont; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean; newsOn: boolean };
-export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, readerFont: 'serif', onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false, newsOn: false };
-export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', readerFont: 'reader_font', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock', newsOn: 'news_on' } as const;
+export type Prefs = { reminder: number; theme: Theme; readerSize: number; readerFont: ReaderFont; onboarded: boolean; swapFrom: number; wpm: number; lock: boolean; newsOn: boolean; watchOn: boolean };
+export const DEFAULT_PREFS: Prefs = { reminder: REMINDER_OFF, theme: 'system', readerSize: 18, readerFont: 'serif', onboarded: false, swapFrom: SWAP_OFF, wpm: DEFAULT_WPM, lock: false, newsOn: false, watchOn: false };
+export const PREF_KEYS = { reminder: 'reminder_minutes', theme: 'theme', readerSize: 'reader_size', readerFont: 'reader_font', onboarded: 'onboarded', swapFrom: 'swap_from', wpm: 'reading_wpm', lock: 'app_lock', newsOn: 'news_on', watchOn: 'watch_on' } as const;
 
 // App lock: after the app has been away this long, it asks for your fingerprint or phone PIN again.
 export const LOCK_AFTER_MS = 30_000;
@@ -81,5 +81,6 @@ export function parsePrefs(rows: Record<string, string | undefined>): Prefs {
     wpm: rows[PREF_KEYS.wpm] !== undefined && validWpm(wpm) ? wpm : DEFAULT_PREFS.wpm,
     lock: rows[PREF_KEYS.lock] === '1',
     newsOn: rows[PREF_KEYS.newsOn] === '1',
+    watchOn: rows[PREF_KEYS.watchOn] === '1',
   };
 }

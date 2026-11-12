@@ -17,6 +17,8 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 - Palette "Paper and Moss", Newsreader + Inter. Values are in `ui/tokens.ts`.
 - No infinite scroll, confetti, XP, red streak states, guilt copy, or analytics.
 
+- Daily video (Najam, 12 Nov 2026): one video a day as a Watch row on Today, 15 to 20 minutes (14 to 21 accepted), picked like the news and never repeated. A third network use, approved by Najam: YouTube channel feeds and YouTube's own player. No account and no API key. Ten channels (Daily Stoic, Einzelgänger, Pursuit of Wonder, Academy of Ideas, The School of Life, Kings and Generals, Yaqeen Institute, Sisyphus 55, Better Ideas, Ali Abdaal), ids checked with curl. The feeds carry no length, so the player measures it before anything plays and the app skips videos that do not fit. Titles naming the app's figures come first. Off until turned on in Settings.
+
 ## Default (my recommendation, not confirmed by research)
 
 - Storage: `expo-sqlite`. Confirm on a development build.

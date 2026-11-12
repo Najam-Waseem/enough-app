@@ -9,12 +9,13 @@ import { loadSettings } from '@/data/repos/settings';
 import { dueCards, type CardRef } from '@/data/repos/srs';
 import { minutesFor } from '@/core/readingSpeed';
 import { editionFor } from '@/data/repos/news';
+import { videoCandidatesNow, videoFor } from '@/data/repos/videos';
 import { checkinDate, checkinFor, type CheckinKind } from '@/core/checkin';
 import { checkinsOn } from '@/data/repos/checkins';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
 
-export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall' | 'news'; title: string; detail: string; done: boolean; href: string };
+export type Step = { key: 'deck' | 'oneMin' | 'fiveMin' | 'recall' | 'news' | 'watch'; title: string; detail: string; done: boolean; href: string };
 export type Today = { plan: Plan<Quote, ReadSummary, CardRef>; steps: Step[]; doneCount: number; allDone: boolean; checkin: CheckinKind | null };
 
 // Recomputes the plan on every focus. The planner is deterministic, so this is stable all day.
@@ -22,6 +23,7 @@ export function useToday(): Today | null {
   const [today, setToday] = useState<Today | null>(null);
   const wpm = usePrefs((s) => s.prefs.wpm);
   const newsOn = usePrefs((s) => s.prefs.newsOn);
+  const watchOn = usePrefs((s) => s.prefs.watchOn);
   const resumes = useSession((s) => s.resumes); // a fresh start after a break rebuilds for today's date
 
   useFocusEffect(
@@ -57,6 +59,13 @@ export function useToday(): Today | null {
         if (news.length > 0)
           steps.push({ key: 'news', title: 'News', detail: `${news.length} items`, done: has('news_done', 'news'), href: '/news' });
 
+        // One video: the one fixed for today, or, before the player has checked any, the chance of one.
+        if (watchOn) {
+          const fixed = await videoFor(plan.date);
+          if (fixed) steps.push({ key: 'watch', title: 'Watch', detail: `${Math.round((fixed.seconds ?? 0) / 60)} min`, done: fixed.done, href: '/watch' });
+          else if ((await videoCandidatesNow()).length > 0) steps.push({ key: 'watch', title: 'Watch', detail: 'About 15 min', done: false, href: '/watch' });
+        }
+
         const doneCount = steps.filter((s) => s.done).length;
         // The check-in that fits the hour, if it is not written yet. Optional, so it is not a step.
         const now = new Date();
@@ -67,7 +76,7 @@ export function useToday(): Today | null {
       return () => {
         live = false;
       };
-    }, [wpm, newsOn, resumes]),
+    }, [wpm, newsOn, watchOn, resumes]),
   );
 
   return today;

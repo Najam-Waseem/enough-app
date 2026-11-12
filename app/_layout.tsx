@@ -9,6 +9,7 @@ import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { getDb } from '@/data/db';
 import { refreshQuoteFeed } from '@/data/quoteFeed';
 import { refreshNews } from '@/data/newsFeed';
+import { refreshVideos } from '@/data/videoFeed';
 import { usePrefs } from '@/store/prefs';
 import { loadPrefsIntoStore } from '@/services/prefs';
 import { useTheme } from '@/hooks/useTheme';
@@ -43,6 +44,7 @@ export default function RootLayout() {
         setDbReady(true);
         refreshQuoteFeed().catch(() => {}); // weekly, in the background; offline is fine
         if (usePrefs.getState().prefs.newsOn) refreshNews().catch(() => {}); // every 12 hours at most
+        if (usePrefs.getState().prefs.watchOn) refreshVideos().catch(() => {}); // same
       })
       .catch((e) => {
         console.error('Database setup failed', e);

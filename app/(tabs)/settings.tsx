@@ -17,6 +17,7 @@ import { sendTestReminder } from '@/services/reminder';
 import { DEFAULT_WPM } from '@/core/readingSpeed';
 import { canLock, unlock } from '@/services/appLock';
 import { refreshNews } from '@/data/newsFeed';
+import { refreshVideos } from '@/data/videoFeed';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
@@ -60,6 +61,10 @@ export default function Settings() {
   const setNews = async (on: boolean) => {
     await changePref('newsOn', on);
     if (on) refreshNews().catch(() => {}); // the first edition can be ready by the time you look at Today
+  };
+  const setWatch = async (on: boolean) => {
+    await changePref('watchOn', on);
+    if (on) refreshVideos().catch(() => {});
   };
   const testReminder = async () => {
     try {
@@ -177,6 +182,13 @@ export default function Settings() {
           <Chip label="On" on={prefs.newsOn} onPress={() => void setNews(true).catch(console.error)} />
         </View>
         <Body>Up to five items a day, three on AI and tech and two on the economy, from eight outlets. It is fetched when you open the app, twice a day at most, and there is no refresh.</Body>
+
+        <Text style={head}>Watch</Text>
+        <View style={styles.chips}>
+          <Chip label="Off" on={!prefs.watchOn} onPress={() => void setWatch(false).catch(console.error)} />
+          <Chip label="On" on={prefs.watchOn} onPress={() => void setWatch(true).catch(console.error)} />
+        </View>
+        <Body>One video a day, 15 to 20 minutes, from ten channels on Stoicism, history and living well. It plays here, nothing plays on its own, and there is no next video.</Body>
 
         <Text style={head}>App lock</Text>
         <View style={styles.chips}>
