@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import library from '@/content/books/library.json';
@@ -7,12 +7,15 @@ import { bookTexts, type BookText } from '@/content/books/texts';
 import { loadPosition, savePosition } from '@/data/repos/library';
 import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { localDate } from '@/core/dates';
+import { decodePlace, encodePlace, offsetOf, placeAt, type Place } from '@/core/readingPlace';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, radius, space, touch, type } from '@/ui/tokens';
+import { HighlightParagraph } from '@/ui/components/HighlightParagraph';
+import { fonts, space, type } from '@/ui/tokens';
 
-// One chapter of a book. Your place is saved as you scroll, so the book opens where you stopped.
+// One chapter of a book. Your place is saved as you scroll as the paragraph at the top and how far into it,
+// so the book opens on the same text even after the text size or font changes.
 export default function Chapter() {
   const { c } = useTheme();
   const { id, ch } = useLocalSearchParams<{ id: string; ch: string }>();
@@ -21,25 +24,30 @@ export default function Chapter() {
   const font = fonts[usePrefs((s) => s.prefs.readerFont)];
   const meta = library.books.find((b) => b.id === id);
   const [text, setText] = useState<BookText | null>(null);
+  const [marked, setMarked] = useState<string[]>([]);
   const scroll = useRef<ScrollView>(null);
   const y = useRef(0);
-  const restore = useRef<number | null>(null); // where to scroll once the text has been laid out
-  const [marked, setMarked] = useState<string[]>([]);
+  const tops = useRef<number[]>([]);
+  const heights = useRef<number[]>([]);
+  // Where to go once the text is laid out: a paragraph place, or an old pixel offset.
+  const restore = useRef<Place | { y: number } | null>(null);
 
+  const place = () => encodePlace(placeAt(tops.current, heights.current, y.current));
   useEffect(() => {
     // The text is read from the app's files when the chapter opens, then your saved place is looked up.
     const load = bookTexts[id];
     if (load) setText(load());
+    tops.current = [];
+    heights.current = [];
     highlightAnchors(id, 'book').then(setMarked).catch(console.error);
     loadPosition(id)
       .then((p) => {
-        restore.current = p && p.chapter === index ? p.y : 0;
-        if (restore.current > 0) scroll.current?.scrollTo({ y: restore.current, animated: false });
+        restore.current = p && p.chapter === index ? decodePlace(p.place) : null;
       })
       .catch(console.error);
     // Remember the place when you leave, even if you never stopped scrolling.
-    return () => void savePosition(id, index, y.current).catch(console.error);
-  }, [id, index]);
+    return () => void savePosition(id, index, place()).catch(console.error);
+  }, [id, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chapter = text?.chapters[index];
   if (!meta || !chapter)
@@ -52,13 +60,23 @@ export default function Chapter() {
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     y.current = e.nativeEvent.contentOffset.y;
   };
-  const saveNow = () => void savePosition(id, index, y.current).catch(console.error);
+  const saveNow = () => void savePosition(id, index, place()).catch(console.error);
   const next = index + 1 < meta.chapters.length;
-  // A highlight is a whole paragraph, anchored by chapter and paragraph, and becomes a recall card like one in a read.
-  const toggle = async (k: number) => {
-    const anchor = `c${index}p${k}`;
-    const on = await toggleHighlight(id, anchor, chapter.paragraphs[k], localDate(), 'book');
-    setMarked(on ? [...marked, anchor] : marked.filter((a) => a !== anchor));
+  // Scroll to the saved paragraph as soon as it has been laid out.
+  const onParagraphLayout = (k: number, top: number, height: number) => {
+    tops.current[k] = top;
+    heights.current[k] = height;
+    const r = restore.current;
+    if (r && 'para' in r && r.para === k) {
+      const to = offsetOf(r, tops.current, heights.current);
+      if (to !== null) scroll.current?.scrollTo({ y: to, animated: false });
+      restore.current = null;
+    }
+  };
+  // A highlight is a sentence or a whole paragraph, and becomes a recall card like one in a read.
+  const toggle = async (anchor: string, passage: string) => {
+    const on = await toggleHighlight(id, anchor, passage, localDate(), 'book');
+    setMarked((m) => (on ? [...m, anchor] : m.filter((a) => a !== anchor)));
   };
 
   return (
@@ -77,8 +95,9 @@ export default function Chapter() {
         onScrollEndDrag={saveNow}
         onMomentumScrollEnd={saveNow}
         onContentSizeChange={() => {
-          if (restore.current) {
-            scroll.current?.scrollTo({ y: restore.current, animated: false });
+          const r = restore.current;
+          if (r && 'y' in r) {
+            if (r.y > 0) scroll.current?.scrollTo({ y: r.y, animated: false });
             restore.current = null;
           }
         }}
@@ -86,22 +105,18 @@ export default function Chapter() {
         <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
           {chapter.title}
         </Text>
-        <Text style={[styles.hint, { color: c.text2 }]}>Tap a paragraph to highlight it.</Text>
-        {chapter.paragraphs.map((p, k) => {
-          const on = marked.includes(`c${index}p${k}`);
-          return (
-            <Pressable
-              key={k}
-              accessibilityRole="button"
-              accessibilityLabel={`${on ? 'Remove highlight from' : 'Highlight'} paragraph ${k + 1}`}
-              accessibilityState={{ selected: on }}
-              onPress={() => void toggle(k).catch(console.error)}
-              style={[styles.para, on && { backgroundColor: c.accentContainer }]}
-            >
-              <Text style={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{p}</Text>
-            </Pressable>
-          );
-        })}
+        <Text style={[styles.hint, { color: c.text2 }]}>Tap a sentence to highlight it.</Text>
+        {chapter.paragraphs.map((p, k) => (
+          <HighlightParagraph
+            key={k}
+            text={p}
+            base={`c${index}p${k}`}
+            marked={marked}
+            onToggle={(anchor, passage) => void toggle(anchor, passage).catch(console.error)}
+            onLayout={(top, height) => onParagraphLayout(k, top, height)}
+            textStyle={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}
+          />
+        ))}
         <View style={styles.end}>
           {next ? (
             <Button
@@ -127,6 +142,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.serif },
   hint: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  para: { borderRadius: radius.row, padding: space.sm, minHeight: touch.min, justifyContent: 'center' },
   end: { marginTop: space.lg },
 });

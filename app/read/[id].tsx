@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { afterStep, useToday } from '@/hooks/useToday';
@@ -8,9 +8,10 @@ import { logItem } from '@/data/repos/sessions';
 import { highlightAnchors, toggleHighlight } from '@/data/repos/saved';
 import { Body, Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
+import { HighlightParagraph } from '@/ui/components/HighlightParagraph';
 import { usePrefs } from '@/store/prefs';
 import { minutesFor } from '@/core/readingSpeed';
-import { fonts, radius, space, touch, type } from '@/ui/tokens';
+import { fonts, space, type } from '@/ui/tokens';
 
 // shortcut: renders "# Title" plus plain paragraphs only; swap for a markdown renderer if reads need more.
 function parse(md: string) {
@@ -48,10 +49,10 @@ export default function ReadScreen() {
     await logItem(today.plan.date, 'read_done', read.id, minutesFor(read.word_count, wpm));
     afterStep(today, read.duration_min === 1 ? 'oneMin' : 'fiveMin');
   };
-  const toggle = async (k: number) => {
-    const anchor = `p${k}`;
-    const on = await toggleHighlight(read.id, anchor, paragraphs[k], today.plan.date);
-    setMarked(on ? [...marked, anchor] : marked.filter((a) => a !== anchor));
+  // A sentence or, through TalkBack's action, the whole paragraph.
+  const toggle = async (anchor: string, passage: string) => {
+    const on = await toggleHighlight(read.id, anchor, passage, today.plan.date);
+    setMarked((m) => (on ? [...m, anchor] : m.filter((a) => a !== anchor)));
   };
 
   return (
@@ -74,22 +75,17 @@ export default function ReadScreen() {
             {read.locator ? `. ${read.locator}` : ''}
           </Text>
         )}
-        <Text style={[styles.meta, { color: c.text2 }]}>About {read.word_count} words. Tap a paragraph to highlight it.</Text>
-        {paragraphs.map((p, k) => {
-          const on = marked.includes(`p${k}`);
-          return (
-            <Pressable
-              key={k}
-              accessibilityRole="button"
-              accessibilityLabel={`${on ? 'Remove highlight from' : 'Highlight'} paragraph ${k + 1}`}
-              accessibilityState={{ selected: on }}
-              onPress={() => toggle(k).catch(console.error)}
-              style={[styles.para, on && { backgroundColor: c.accentContainer }]}
-            >
-              <Text style={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{p}</Text>
-            </Pressable>
-          );
-        })}
+        <Text style={[styles.meta, { color: c.text2 }]}>About {read.word_count} words. Tap a sentence to highlight it.</Text>
+        {paragraphs.map((p, k) => (
+          <HighlightParagraph
+            key={k}
+            text={p}
+            base={`p${k}`}
+            marked={marked}
+            onToggle={(anchor, passage) => void toggle(anchor, passage).catch(console.error)}
+            textStyle={[styles.body, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}
+          />
+        ))}
         <View style={styles.end}>
           <Button label="Finish" onPress={finish} />
         </View>
@@ -105,7 +101,6 @@ const styles = StyleSheet.create({
   content: { gap: space.sm, paddingBottom: space.xl },
   title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line, marginBottom: space.md },
-  para: { borderRadius: radius.row, padding: space.sm, minHeight: touch.min, justifyContent: 'center' },
   body: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   end: { marginTop: space.lg },
 });
