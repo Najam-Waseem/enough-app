@@ -11,13 +11,13 @@ Mode: Operate. Najam and future users, one-handed, short sessions, evenings ofte
 
 ## Direction contract
 
-THESIS: A day that visibly moves and ends. Today opens on a sky card whose colour is the time of day; the set fills it, and finishing it turns the sky to night. Refuses grey-plus-one-accent and cream paper.
+THESIS: A day that visibly moves and ends. Today's whole screen is the colour of the time of day; finishing the set turns it to night. Refuses grey-plus-one-accent, cream paper and violet (rejected by Najam).
 
-OWN-WORLD: Cool near-white #F3F4FB (light) or ink #100F1C (dark) ground, white or #1B1A2C cards with 24 to 28 radius, violet #5B3DF5 / #A794FF as the action colour, fields: morning coral #FF8F62, day sky #4FC4FF, evening violet #5B3DF5, night #1C1A3B with lime #C8F560. Bricolage Grotesque ExtraBold for headings and quotes, Figtree for interface, Newsreader only as the reading serif. Ionicons, outline when idle, solid when chosen. Pill buttons and chips.
+OWN-WORLD: Warm neutral ground #F6F4F1 (light) or #141210 (dark), white or #1F1B18 cards with 20 to 28 radius, orange #C2410C / #FF8A4C for actions; Today drenched: morning gold #FFC93C, afternoon teal #34C3A9, evening sunset #FF7A45, night navy #132140 with a gold ring. Bricolage Grotesque ExtraBold for headings and quotes, Figtree for interface, Newsreader only as the reading serif. Ionicons, outline idle, solid chosen. Pill buttons and chips. Logo: the sun split by the horizon, gold over sunset on navy.
 
 STORY: You see what part of the day it is, today's line, how much is left, and one obvious next step. Finishing feels like the day closing, not a reward.
 
-FIRST VIEWPORT: Full-width sky card (date, quote in display type, author, ring and "2 of 6 done" in the field's ink); below it the violet pill "Continue today"; then step rows as white cards with a round icon tile, title, minutes, a check when done; "I want to scroll" pinned above a Material-style tab bar with a pill indicator behind the active icon.
+FIRST VIEWPORT: The whole screen in the field colour: date, the day's short quote in display type, author, ring and "2 of 6 done" in the field's ink; an ink-filled pill "Continue today"; step rows as cards with a round icon tile, title, minutes, a tick when done; "I want to scroll" as an ink-outlined pill above a Material-style tab bar with a pill indicator.
 
 FORM: Pinned brief (Headspace/Calm with Duolingo/Strava energy); first on my list. seed: none (unavailable)
 

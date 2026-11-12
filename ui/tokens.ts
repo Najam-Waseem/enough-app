@@ -1,49 +1,49 @@
 // Source of truth for colour, type, spacing, radius and motion. Never hard-code these values in screens.
-// Palette name: Daylight (12 Nov 2026, replacing Paper and Moss). A day that visibly moves and ends: Today's sky card
-// takes the colour of the time of day and turns to night when the set is done. Every text pairing below was measured
-// that day: body and secondary text 4.7:1 or better on its own ground, in both schemes.
+// Palette name: Sunset (12 Nov 2026, replacing Daylight's violet, which Najam rejected). Warm and energetic: orange
+// actions, and Today drenched in the colour of the time of day (gold morning, teal afternoon, sunset evening, navy night
+// once the set is done). Every text pairing was measured that day: 4.6:1 or better on its own ground, in both schemes.
 // error is for things that went wrong, never for streaks or progress.
 
 export const colors = {
   light: {
-    bg: '#F3F4FB',
+    bg: '#F6F4F1',
     surface: '#FFFFFF',
-    surfaceVariant: '#E9EAF5',
-    text: '#16142B',
-    text2: '#565975',
-    accent: '#5B3DF5', // violet: actions, selection, links
+    surfaceVariant: '#EEEAE5',
+    text: '#1F1A17',
+    text2: '#5E5650',
+    accent: '#C2410C', // orange: actions, selection, links
     onAccent: '#FFFFFF',
-    outline: '#8C8FAA',
-    border: '#E2E3F0',
-    track: '#E2E3F0',
-    accentContainer: '#ECE7FF',
-    go: '#14824F', // done ticks
+    outline: '#8F857C',
+    border: '#E6E0D9',
+    track: '#E6E0D9',
+    accentContainer: '#FFE6D9',
+    go: '#167A4A', // done ticks
     error: '#B23A1E',
   },
   dark: {
-    bg: '#100F1C',
-    surface: '#1B1A2C',
-    surfaceVariant: '#252438',
-    text: '#F3F2FB',
-    text2: '#ACABC4',
-    accent: '#A794FF',
-    onAccent: '#140F33',
-    outline: '#6F6E8A',
-    border: '#2A293F',
-    track: '#2E2D45',
-    accentContainer: '#2D2657',
-    go: '#5FD99A',
+    bg: '#141210',
+    surface: '#1F1B18',
+    surfaceVariant: '#2A2521',
+    text: '#F7F2EC',
+    text2: '#B9AFA6',
+    accent: '#FF8A4C',
+    onAccent: '#2A0E02',
+    outline: '#7A7068',
+    border: '#2F2A26',
+    track: '#3A332E',
+    accentContainer: '#3A2318',
+    go: '#5ED69A',
     error: '#FF9C80',
   },
 } as const;
 
-// The sky card on Today, by time of day; the same in both schemes. ink is text on the field, ink2 its quieter text,
-// ring the progress stroke. Night is the finished day.
+// Today's whole screen, by time of day; the same in both schemes. ink is text on the field, ink2 its quieter text,
+// ring the progress stroke. Night is the finished day, with the sun as the ring.
 export const fields = {
-  morning: { bg: '#FF8F62', ink: '#2B1007', ink2: '#5A2412', ring: '#2B1007', track: 'rgba(43,16,7,0.18)' },
-  day: { bg: '#4FC4FF', ink: '#04263A', ink2: '#0E4562', ring: '#04263A', track: 'rgba(4,38,58,0.18)' },
-  evening: { bg: '#5B3DF5', ink: '#FFFFFF', ink2: '#E4DDFF', ring: '#FFFFFF', track: 'rgba(255,255,255,0.25)' },
-  night: { bg: '#1C1A3B', ink: '#F3F2FB', ink2: '#B9B6DA', ring: '#C8F560', track: 'rgba(243,242,251,0.16)' },
+  morning: { bg: '#FFC93C', ink: '#2E1E00', ink2: '#5C3D00', ring: '#2E1E00', track: 'rgba(46,30,0,0.16)', bar: 'dark' },
+  day: { bg: '#34C3A9', ink: '#032B27', ink2: '#0B4A43', ring: '#032B27', track: 'rgba(3,43,39,0.16)', bar: 'dark' },
+  evening: { bg: '#FF7A45', ink: '#2B0C00', ink2: '#5A1F05', ring: '#2B0C00', track: 'rgba(43,12,0,0.16)', bar: 'dark' },
+  night: { bg: '#132140', ink: '#FBF6EE', ink2: '#B8C1D9', ring: '#FFC93C', track: 'rgba(251,246,238,0.16)', bar: 'light' },
 } as const;
 export type FieldName = keyof typeof fields;
 
