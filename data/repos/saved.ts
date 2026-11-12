@@ -79,3 +79,25 @@ export async function listHighlights(): Promise<SavedHighlight[]> {
     `SELECT h.id, h.text, r.body_md, b.title AS book_title, h.note FROM highlights h ${HIGHLIGHT_SOURCES} ORDER BY h.created_at DESC`,
   );
 }
+
+// The line you kept on a given day, for the end of the day: the newest quote you saved or passage you highlighted.
+export async function keptOn(date: string): Promise<{ text: string; source: string } | null> {
+  const db = await getDb();
+  const [y, m, d] = date.split('-').map(Number);
+  const from = new Date(y, m - 1, d).getTime();
+  const to = new Date(y, m - 1, d + 1).getTime();
+  const quote = await db.getFirstAsync<{ text: string; author: string; work_id: string | null; at: number }>(
+    `SELECT q.text, q.author, q.work_id, s.created_at AS at FROM saved s JOIN quotes q ON s.ref_type = 'quote' AND q.id = s.ref_id
+     WHERE s.created_at >= ? AND s.created_at < ? ORDER BY s.created_at DESC LIMIT 1`,
+    from, to,
+  );
+  const mark = await db.getFirstAsync<{ text: string; body_md: string | null; book_title: string | null; at: number }>(
+    `SELECT h.text, r.body_md, b.title AS book_title, h.created_at AS at FROM highlights h ${HIGHLIGHT_SOURCES}
+     WHERE h.created_at >= ? AND h.created_at < ? ORDER BY h.created_at DESC LIMIT 1`,
+    from, to,
+  );
+  if (mark && (!quote || mark.at > quote.at))
+    return { text: mark.text, source: mark.book_title ?? mark.body_md?.match(/^# (.+)$/m)?.[1] ?? 'A read' };
+  if (quote) return { text: quote.text, source: `${quote.author}${quote.work_id ? `, ${quote.work_id}` : ''}` };
+  return null;
+}

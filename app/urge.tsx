@@ -1,22 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, BackHandler, Easing, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useNavigation, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useToday } from '@/hooks/useToday';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { logUrge, type UrgeChoice } from '@/data/repos/urge';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, space, type } from '@/ui/tokens';
+import { fonts, motion, space, type } from '@/ui/tokens';
 
 const PAUSE_S = 10;
+const CIRCLE = 168;
 
-// 10-second pause, then three choices. Skip works at any time. Every visit writes one urge_events row.
+// A 10-second pause with a breathing circle, then three choices. "Go back to my day" works from the first moment:
+// in the one sec study (PNAS 2023) that one-tap way out did most of the work. Every visit writes one urge_events row.
 export default function Urge() {
   const { c } = useTheme();
   const today = useToday();
+  const still = useReduceMotion();
   const started = useRef(Date.now());
   const logged = useRef(false);
   const [left, setLeft] = useState(PAUSE_S);
+  const breath = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -26,6 +31,20 @@ export default function Urge() {
     }, 250);
     return () => clearInterval(t);
   }, []);
+
+  // In over 4 seconds, out over 6, for as long as the screen is open. With reduce motion the circle stays still.
+  useEffect(() => {
+    if (still) return;
+    const ease = Easing.inOut(Easing.sin);
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(breath, { toValue: 1, duration: motion.breathe.inMs, easing: ease, useNativeDriver: true }),
+        Animated.timing(breath, { toValue: 0, duration: motion.breathe.outMs, easing: ease, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [still, breath]);
 
   // Leaving by the back gesture still counts as a press. beforeRemove (not unmount) so dev remounts don't log.
   const nav = useNavigation();
@@ -43,31 +62,29 @@ export default function Urge() {
   };
   const oneMin = today?.plan.oneMin;
   const ready = left === 0;
+  const scale = breath.interpolate({ inputRange: [0, 1], outputRange: [0.62, 1] });
 
   return (
     <Screen bottom>
       <ScrollView contentContainerStyle={styles.center}>
-        <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
-          Take a breath first
-        </Text>
-        <Text style={[styles.body, { color: c.text2 }]}>
-          The urge usually passes. If you still want to scroll after this, you can.
-        </Text>
-        <View
-          accessible
-          accessibilityLiveRegion="polite"
-          accessibilityLabel={ready ? 'Pause finished' : `${left} seconds left`}
-          style={styles.count}
-        >
-          <Text style={[styles.number, { color: c.accent }]}>{left}</Text>
-          <Text style={[styles.body, { color: c.text2 }]}>seconds</Text>
+        <View style={[styles.ring, { backgroundColor: c.accentContainer }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Animated.View style={[styles.core, { backgroundColor: c.accent, transform: [{ scale: still ? 0.8 : scale }] }]} />
         </View>
+        <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
+          Breathe with the circle.
+        </Text>
+        <Text style={[styles.body, { color: c.text2 }]}>In as it grows, out as it shrinks. The urge usually passes.</Text>
+        <Text accessibilityLiveRegion="polite" style={[styles.count, { color: c.text2 }]}>
+          {ready ? 'You can choose now.' : `${left} seconds`}
+        </Text>
       </ScrollView>
 
       <View style={styles.choices}>
+        <Button label="Go back to my day" onPress={choose('skip', () => router.back())} />
         {oneMin && (
           <Button
-            label="Read for one minute"
+            label="Read something short"
+            variant="outline"
             disabled={!ready}
             onPress={choose('read', () => router.replace(`/read/${oneMin.id}` as Href))}
           />
@@ -78,18 +95,18 @@ export default function Urge() {
           disabled={!ready}
           onPress={choose('breathe', () => router.replace({ pathname: '/breathe', params: { min: '1' } }))}
         />
-        <Button label="Close the app" variant="outline" disabled={!ready} onPress={choose('close', () => BackHandler.exitApp())} />
-        <Button label="Skip the pause" variant="text" onPress={choose('skip', () => router.back())} />
+        <Button label="Close Enough" variant="text" disabled={!ready} onPress={choose('close', () => BackHandler.exitApp())} />
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flexGrow: 1, justifyContent: 'center', gap: space.lg },
-  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
-  body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
-  count: { alignItems: 'center', marginTop: space.xl },
-  number: { fontFamily: fonts.display, fontSize: type.quoteHero.size * 2, lineHeight: type.quoteHero.line * 2 },
-  choices: { gap: space.sm },
+  center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: space.md, paddingVertical: space.lg },
+  ring: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, alignItems: 'center', justifyContent: 'center', marginBottom: space.lg },
+  core: { width: CIRCLE * 0.66, height: CIRCLE * 0.66, borderRadius: CIRCLE * 0.33 },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, textAlign: 'center' },
+  body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line, textAlign: 'center', maxWidth: 320 },
+  count: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
+  choices: { gap: space.sm, paddingBottom: space.sm },
 });

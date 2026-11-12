@@ -30,7 +30,7 @@ export function Row({ title, detail, onPress, icon, done }: { title: string; det
 
 const styles = StyleSheet.create({
   row: {
-    minHeight: touch.mainButton + space.sm,
+    minHeight: touch.mainButton,
     borderWidth: 1,
     borderRadius: radius.row,
     paddingHorizontal: space.md,

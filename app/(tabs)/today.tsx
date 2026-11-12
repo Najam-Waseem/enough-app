@@ -89,12 +89,6 @@ export default function Today() {
           <Text style={[styles.meta, { color: sky.ink2 }]}>Nothing is planned for today. That's enough for today.</Text>
         ) : (
           <>
-
-            <Button
-              label={allDone ? 'Finish today' : doneCount === 0 ? 'Start today' : 'Continue today'}
-              onPress={() => router.push((allDone ? '/done' : next!.href) as Href)}
-            />
-
             <View style={styles.rows}>
               {steps.map((s) => (
                 <Row
@@ -117,7 +111,14 @@ export default function Today() {
           </>
         )}
       </ScrollView>
-      <View style={styles.urge}>
+      {/* The one main action sits low, in the thumb's reach, with the urge button just under it. */}
+      <View style={styles.actions}>
+        {steps.length > 0 && (
+          <Button
+            label={allDone ? 'Finish today' : doneCount === 0 ? 'Start today' : 'Continue today'}
+            onPress={() => router.push((allDone ? '/done' : next!.href) as Href)}
+          />
+        )}
         <Button label="I want to scroll" variant="pill" onPress={() => router.push('/urge')} />
       </View>
     </Screen>
@@ -125,7 +126,7 @@ export default function Today() {
 }
 
 const styles = StyleSheet.create({
-  sky: { borderRadius: radius.quoteCard, padding: space.xl, gap: space.lg },
+  sky: { borderRadius: radius.quoteCard, padding: space.lg, gap: space.md },
   date: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
   hero: { gap: space.sm },
   quote: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
@@ -133,8 +134,8 @@ const styles = StyleSheet.create({
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginTop: space.sm },
   stat: { fontFamily: fonts.display, fontSize: type.stat.size, lineHeight: type.stat.line },
-  rows: { gap: space.sm, marginTop: space.sm },
+  rows: { gap: space.sm },
   flex: { flex: 1 },
-  scroll: { gap: space.lg, paddingBottom: space.lg },
-  urge: { marginBottom: space.lg },
+  scroll: { gap: space.md, paddingBottom: space.sm },
+  actions: { gap: space.sm, paddingTop: space.sm, marginBottom: space.md },
 });

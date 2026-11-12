@@ -55,6 +55,9 @@ export const fields = {
     night,
   },
 } as const;
+// The logo's colours: the sun split by the horizon. sunInk is text on the sun (10.5:1).
+export const brand = { sun: '#FFC93C', sunset: '#FF7A45', sunInk: '#2E1E00' } as const;
+
 export type FieldName = keyof typeof fields.light;
 
 export const fonts = {
@@ -91,8 +94,10 @@ export const touch = {
 } as const;
 
 export const motion = {
-  microMs: 120, // 100 to 150
-  componentMs: 300, // 250 to 350
+  microMs: 100, // feedback (NN/g: about 100 ms)
+  componentMs: 250, // a screen or element coming in
+  exitMs: 200, // and going out, a little faster
+  dayEndMs: 1000, // the one slow moment: the day turning to night on Done
   breathe: { inMs: 4000, outMs: 6000 },
 } as const;
 

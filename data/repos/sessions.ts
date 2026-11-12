@@ -51,3 +51,9 @@ export async function resetHistory() {
     await tx.runAsync('DELETE FROM sessions');
   });
 }
+
+export async function minutesOn(date: string): Promise<number> {
+  const db = await getDb();
+  const r = await db.getFirstAsync<{ minutes_read: number }>('SELECT minutes_read FROM sessions WHERE date = ?', date);
+  return Math.round(r?.minutes_read ?? 0);
+}
