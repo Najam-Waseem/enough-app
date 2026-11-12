@@ -56,6 +56,8 @@ export default function Library() {
 const styles = StyleSheet.create({
   list: { gap: space.sm, paddingBottom: space.xl },
   card: { minHeight: touch.mainButton, borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.xs },
-  title: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  // shortcut: a title that only just fits got an empty second line on the Pixel 7 (Douglass); a little room on the right
+  // keeps titles off that edge. Not yet checked on the phone; if the gap stays, measure with onTextLayout.
+  title: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line, paddingRight: space.xs },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
 });
