@@ -62,7 +62,7 @@ export default function ReadScreen() {
         <Text style={[styles.kind, { color: c.text2 }]}>{read.duration_min === 1 ? 'Short read' : 'Long read'}</Text>
         <View style={styles.spacer} />
       </View>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         {title && (
           <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
             {title}

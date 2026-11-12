@@ -7,6 +7,7 @@ import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { logUrge, type UrgeChoice } from '@/data/repos/urge';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
+import { Sun } from '@/ui/components/Sun';
 import { fonts, motion, space, type } from '@/ui/tokens';
 
 const PAUSE_S = 10;
@@ -66,12 +67,15 @@ export default function Urge() {
 
   return (
     <Screen bottom>
-      <ScrollView contentContainerStyle={styles.center}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.center}>
         <View style={[styles.ring, { backgroundColor: c.accentContainer }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Animated.View style={[styles.core, { backgroundColor: c.accent, transform: [{ scale: still ? 0.8 : scale }] }]} />
+          {/* The sun breathes with you: it grows as you breathe in and shrinks as you breathe out. */}
+          <Animated.View style={{ transform: [{ scale: still ? 0.8 : scale }] }}>
+            <Sun mood="day" size={CIRCLE * 0.8} />
+          </Animated.View>
         </View>
         <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
-          Breathe with the circle.
+          Breathe with the sun.
         </Text>
         <Text style={[styles.body, { color: c.text2 }]}>In as it grows, out as it shrinks. The urge usually passes.</Text>
         <Text accessibilityLiveRegion="polite" style={[styles.count, { color: c.text2 }]}>
@@ -104,7 +108,6 @@ export default function Urge() {
 const styles = StyleSheet.create({
   center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: space.md, paddingVertical: space.lg },
   ring: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, alignItems: 'center', justifyContent: 'center', marginBottom: space.lg },
-  core: { width: CIRCLE * 0.66, height: CIRCLE * 0.66, borderRadius: CIRCLE * 0.33 },
   title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, textAlign: 'center' },
   body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line, textAlign: 'center', maxWidth: 320 },
   count: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },

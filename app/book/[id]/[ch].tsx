@@ -87,7 +87,7 @@ export default function Chapter() {
           {meta.title}
         </Text>
       </View>
-      <ScrollView
+      <ScrollView showsVerticalScrollIndicator={false}
         ref={scroll}
         contentContainerStyle={styles.content}
         scrollEventThrottle={200}

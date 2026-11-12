@@ -19,6 +19,8 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 
 - Daily video (Najam, 12 Nov 2026): one video a day as a Watch row on Today, 15 to 20 minutes (14 to 21 accepted), picked like the news and never repeated. A third network use, approved by Najam: YouTube channel feeds and YouTube's own player. No account and no API key. Ten channels (Daily Stoic, Einzelgänger, Pursuit of Wonder, Academy of Ideas, The School of Life, Kings and Generals, Yaqeen Institute, Sisyphus 55, Better Ideas, Ali Abdaal), ids checked with curl. The feeds carry no length, so the player measures it before anything plays and the app skips videos that do not fit. Titles naming the app's figures come first. Off until turned on in Settings.
 
+- Character and 3D (Najam, 13 Nov 2026, after the UI/UX research advised against a mascot): one character, the sun from the logo, on Today, the urge pause (it is the breathing circle) and Done. Its face follows the time of day (waking, bright, sleepy, asleep when the day is done) and never reacts to what you did: no praise, no nagging, no rewards. It is shaded as a sphere and bobs and blinks gently. 3D is kept small: step rows tip back under the thumb and quote cards turn over in 3D. Everything holds still with reduce motion. Drawn with react-native-svg; no new library. Scroll bars hidden on every scrolling screen.
+
 ## Default (my recommendation, not confirmed by research)
 
 - Storage: `expo-sqlite`. Confirm on a development build.

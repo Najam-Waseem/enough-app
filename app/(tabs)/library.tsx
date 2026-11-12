@@ -22,7 +22,7 @@ export default function Library() {
 
   return (
     <Screen title="Library">
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         <Body>Public-domain books, stored on your phone.</Body>
         {library.books.map((b) => {
           const pos = positions[b.id];

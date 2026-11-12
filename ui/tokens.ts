@@ -56,7 +56,7 @@ export const fields = {
   },
 } as const;
 // The logo's colours: the sun split by the horizon. sunInk is text on the sun (10.5:1).
-export const brand = { sun: '#FFC93C', sunset: '#FF7A45', sunInk: '#2E1E00' } as const;
+export const brand = { sun: '#FFC93C', sunset: '#FF7A45', sunInk: '#2E1E00', sunLight: '#FFF0B3', cheek: '#FF9A6B' } as const;
 
 export type FieldName = keyof typeof fields.light;
 

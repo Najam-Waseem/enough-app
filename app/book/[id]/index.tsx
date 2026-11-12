@@ -44,7 +44,7 @@ export default function Book() {
         {book.translator ? `, translated by ${book.translator}` : ''}
       </Text>
       {pos && book.chapters[pos.chapter] && <Button label={`Continue at ${book.chapters[pos.chapter].title}`} onPress={() => open(pos.chapter)} />}
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         {book.chapters.map((ch, i) => (
           <Row key={i} title={ch.title} detail={`${minutesFor(ch.words, wpm)} min`} onPress={() => open(i)} />
         ))}

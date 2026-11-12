@@ -1,13 +1,16 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
 // A plan row: a round icon tile, the title, and how long it takes. Done rows show a tick and can't be opened again.
+// Pressing tips the card back a little in 3D, unless the phone asks for less motion.
 export function Row({ title, detail, onPress, icon, done }: { title: string; detail: string; onPress?: () => void; icon?: IconName; done?: boolean }) {
   const { c } = useTheme();
+  const still = useReduceMotion();
   return (
     <Pressable
       accessibilityRole="button"
@@ -15,7 +18,12 @@ export function Row({ title, detail, onPress, icon, done }: { title: string; det
       accessibilityState={{ disabled: !onPress }}
       disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, { backgroundColor: c.surface, borderColor: c.border }, pressed && { backgroundColor: c.surfaceVariant }]}
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: c.surface, borderColor: c.border },
+        pressed && { backgroundColor: c.surfaceVariant },
+        pressed && !still && { transform: [{ perspective: 600 }, { rotateX: '10deg' }, { scale: 0.98 }] },
+      ]}
     >
       {icon && (
         <View style={[styles.tile, { backgroundColor: done ? 'transparent' : c.accentContainer, borderColor: done ? c.go : 'transparent' }]}>

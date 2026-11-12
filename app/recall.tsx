@@ -57,7 +57,7 @@ export default function Recall() {
         <View style={styles.spacer} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={[styles.label, { color: c.text2 }]}>What do you remember?</Text>
         <Text accessibilityRole="header" style={[styles.cue, { color: c.text }]}>
           {card.cue}

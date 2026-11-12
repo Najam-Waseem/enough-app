@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { afterStep, useToday } from '@/hooks/useToday';
 import { logItem } from '@/data/repos/sessions';
 import { saveQuote, savedQuoteIds } from '@/data/repos/saved';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
-import { fonts, radius, space, type } from '@/ui/tokens';
+import { fonts, motion, radius, space, type } from '@/ui/tokens';
 
 // A finite deck: N cards, then Finish. There is no card N+1.
 export default function Deck() {
@@ -15,6 +16,9 @@ export default function Deck() {
   const today = useToday();
   const [i, setI] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
+  const still = useReduceMotion();
+  // -1 to 1: the card turning away (to 1) and the next one turning in (from -1).
+  const flip = useRef(new Animated.Value(0)).current;
   const quotes = today?.plan.quotes ?? [];
   const q = quotes[i];
 
@@ -28,6 +32,17 @@ export default function Deck() {
 
   if (!today || !q) return <Screen />;
   const last = i === quotes.length - 1;
+
+  // The card turns over in 3D to the next quote; with reduce motion it simply changes.
+  const next = () => {
+    if (still) return setI(i + 1);
+    Animated.timing(flip, { toValue: 1, duration: motion.exitMs, easing: Easing.in(Easing.quad), useNativeDriver: true }).start(() => {
+      setI(i + 1);
+      flip.setValue(-1);
+      Animated.timing(flip, { toValue: 0, duration: motion.componentMs, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+    });
+  };
+  const turn = flip.interpolate({ inputRange: [-1, 0, 1], outputRange: ['-90deg', '0deg', '90deg'] });
 
   const finish = async () => {
     await logItem(today.plan.date, 'deck_done', 'deck');
@@ -47,12 +62,12 @@ export default function Deck() {
         <View style={[styles.bar, { backgroundColor: c.accent, width: `${((i + 1) / quotes.length) * 100}%` }]} />
       </View>
 
-      <View
+      <Animated.View
         accessible
         accessibilityLabel={`Quote by ${q.author}: ${q.text}`}
-        style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}
+        style={[styles.card, { backgroundColor: c.surface, borderColor: c.border, transform: [{ perspective: 1000 }, { rotateY: turn }] }]}
       >
-        <ScrollView contentContainerStyle={styles.cardBody}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.cardBody}>
           <View style={styles.cardTop}>
             <Text style={[styles.kicker, { color: c.text2 }]}>{(q.work_id ?? '').toUpperCase()}</Text>
             {q.status === 'unchecked' && (
@@ -62,7 +77,7 @@ export default function Deck() {
           <Text style={[styles.quote, { color: c.text }]}>{q.text}</Text>
           <Text style={[styles.author, { color: c.text }]}>{q.author}</Text>
         </ScrollView>
-      </View>
+      </Animated.View>
 
       <View style={styles.actions}>
         <Button
@@ -75,7 +90,7 @@ export default function Deck() {
             saveQuote(q.id, today.plan.date).catch(console.error);
           }}
         />
-        <Button label={last ? 'Finish' : 'Next'} flex onPress={last ? finish : () => setI(i + 1)} />
+        <Button label={last ? 'Finish' : 'Next'} flex onPress={last ? finish : next} />
       </View>
     </Screen>
   );

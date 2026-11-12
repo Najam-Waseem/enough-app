@@ -105,7 +105,7 @@ export default function Saved() {
       />
       {!found && <Button label="Write in your journal" variant="outline" onPress={() => router.push('/journal')} />}
       {!found && <Button label="Your week" variant="outline" onPress={() => router.push('/review' as Href)} />}
-      <ScrollView contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
         {none && <Body>{found ? 'Nothing matches that.' : 'Nothing saved yet.'}</Body>}
 
         {shown.quotes.total > 0 && <Text style={head}>{label('Quotes', shown.quotes)}</Text>}

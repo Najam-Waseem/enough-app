@@ -111,7 +111,7 @@ export default function Settings() {
   const head = [styles.head, { color: c.text2 }];
   return (
     <Screen title="Settings">
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         <Text style={head}>Quotes a day</Text>
         <View style={styles.chips}>
           {DECK_SIZES.map((n) => (

@@ -31,7 +31,7 @@ export default function News() {
 
   return (
     <Screen title="News" bottom>
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         {items.length === 0 && <Body>There's no news to show yet. You're offline, or the feeds haven't been fetched today.</Body>}
         {items.map((i) => (
           <Pressable

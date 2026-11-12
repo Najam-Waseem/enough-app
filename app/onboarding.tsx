@@ -51,7 +51,7 @@ export default function Onboarding() {
       <Text style={[styles.count, { color: c.text2 }]}>
         {step + 1} of {STEPS}
       </Text>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         {step === 0 && (
           <>
             <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>

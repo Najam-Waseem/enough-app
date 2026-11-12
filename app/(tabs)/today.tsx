@@ -10,6 +10,7 @@ import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
 import { ProgressRing } from '@/ui/components/ProgressRing';
 import { Row, type IconName } from '@/ui/components/Row';
+import { Sun } from '@/ui/components/Sun';
 import { fields, fonts, radius, space, type, type FieldName } from '@/ui/tokens';
 
 // Today's top card takes a soft tint of the time of day, and turns to night once the set is done.
@@ -52,14 +53,16 @@ export default function Today() {
   const long = (hero?.text.length ?? 0) > 120;
   const unverified = hero?.status === 'unchecked';
   const dateLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  const sky = fields[scheme][fieldFor(new Date().getHours(), allDone)];
+  const part = fieldFor(new Date().getHours(), allDone);
+  const sky = fields[scheme][part];
 
   return (
     <Screen>
-      <ScrollView style={styles.flex} contentContainerStyle={styles.scroll}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.flex} contentContainerStyle={styles.scroll}>
         <View style={[styles.sky, { backgroundColor: sky.bg }]}>
         {/* Date and progress share the top line, so the whole day fits on one screen. */}
         <View style={styles.top}>
+          <Sun mood={part} size={52} />
           <View style={styles.flex}>
             <Text style={[styles.date, { color: sky.ink2 }]}>{dateLabel}</Text>
             {steps.length > 0 && (

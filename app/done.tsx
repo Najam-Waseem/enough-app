@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, BackHandler, Easing, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
 import { StatusBar } from 'expo-status-bar';
 import { useToday } from '@/hooks/useToday';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
@@ -8,6 +7,7 @@ import { keptOn } from '@/data/repos/saved';
 import { minutesOn } from '@/data/repos/sessions';
 import { Screen } from '@/ui/components/Screen';
 import { Button } from '@/ui/components/Button';
+import { Sun } from '@/ui/components/Sun';
 import { brand, fields, fonts, motion, space, type } from '@/ui/tokens';
 
 // The day ends here on purpose, under the night sky, on its best moment: the line you kept today (peak-end rule),
@@ -44,10 +44,9 @@ export default function Done() {
       {/* Mounted after the app's own status bar, so it wins while Done is open: light icons on the night sky. */}
       <StatusBar style="light" />
       <Animated.View style={[styles.center, { opacity: fade }]}>
-        <Svg width={72} height={72} viewBox="0 0 64 64" style={styles.mark} accessibilityElementsHidden importantForAccessibility="no">
-          <Path d="M8 29a24 24 0 0 1 48 0z" fill={brand.sun} />
-          <Path d="M8 35h48a24 24 0 0 1-48 0z" fill={brand.sunset} />
-        </Svg>
+        <View style={styles.mark}>
+          <Sun mood="night" size={96} />
+        </View>
         <Text accessibilityRole="header" style={[styles.title, { color: night.ink }]}>
           That's enough for today.
         </Text>

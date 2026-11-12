@@ -30,7 +30,7 @@ export default function Journal() {
       <View style={styles.top}>
         <Button label="Close" variant="text" onPress={() => router.back()} />
       </View>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text accessibilityRole="header" style={[styles.prompt, { color: c.text }]}>
           {prompt?.text ?? 'Write a line about today.'}
         </Text>

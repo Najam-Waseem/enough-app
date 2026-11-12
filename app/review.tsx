@@ -34,7 +34,7 @@ export default function Review() {
 
   return (
     <Screen title="Your week" bottom>
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         <View style={[styles.card, card]}>
           <Text style={[styles.big, { color: c.text }]}>{w.daysFinished} of 7 days finished</Text>
           <Text style={[styles.meta, { color: c.text2 }]}>

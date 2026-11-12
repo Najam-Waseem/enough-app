@@ -48,7 +48,7 @@ export default function Calibrate() {
     <Screen title="Reading speed" bottom>
       {phase === 'ready' && <Body>Read the passage at your usual pace, as you would any evening. Tap Start, read, then tap I've finished.</Body>}
       {phase === 'reading' && (
-        <ScrollView contentContainerStyle={styles.text}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.text}>
           {paragraphs.map((p, i) => (
             <Text key={i} style={[styles.para, { color: c.text, fontFamily: font, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>
               {p}
