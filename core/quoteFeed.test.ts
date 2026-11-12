@@ -1,4 +1,4 @@
-import { parseFeed } from './quoteFeed';
+import { parseFeed, parseZenFeed } from './quoteFeed';
 
 const q = (id: unknown, quote: unknown, author: unknown) => ({ id, quote, author });
 
@@ -52,5 +52,21 @@ describe('fixCase', () => {
   it('leaves normal quotes alone', () => {
     const normal = ['Be the change you seek.', 'Nothing can bring you peace but yourself.', 'The Bay of Bengal is hit by cyclones.'];
     expect(fixCase(normal)).toEqual(normal);
+  });
+});
+
+describe('parseZenFeed', () => {
+  test('takes text and author, gives a stable id from the text', () => {
+    const a = parseZenFeed([{ q: 'The truth is heavy, therefore few care to carry it.', a: 'Winston Churchill', c: '51', h: '' }]);
+    const b = parseZenFeed([{ q: 'The truth is heavy, therefore few care to carry it.', a: 'Somebody', c: '51', h: '' }]);
+    expect(a).toHaveLength(1);
+    expect(a[0].author).toBe('Winston Churchill');
+    expect(a[0].id).toMatch(/^z[0-9a-z]+$/);
+    expect(a[0].id).toBe(b[0].id);
+  });
+  test('drops the rate-limit notice and anything malformed', () => {
+    expect(parseZenFeed([{ q: 'Too many requests. Obtain an auth key for unlimited access.', a: 'zenquotes.io' }])).toEqual([]);
+    expect(parseZenFeed({ quotes: [] })).toEqual([]);
+    expect(parseZenFeed([{ q: 3, a: 'x' }])).toEqual([]);
   });
 });

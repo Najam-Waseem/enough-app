@@ -4,23 +4,47 @@ const MIN_WORDS = 3;
 const MAX_WORDS = 60; // docs/content-spec.md hard max
 
 // A third-party feed is untrusted: keep well-formed quotes of a sensible length, drop repeats.
-export function parseFeed(json: unknown): FeedQuote[] {
-  const list = (json as { quotes?: unknown } | null)?.quotes;
-  if (!Array.isArray(list)) return [];
+function keep(items: { id: string; quote: unknown; author: unknown }[]): FeedQuote[] {
   const seen = new Set<string>();
   const out: FeedQuote[] = [];
-  for (const item of list) {
-    const { id, quote, author } = (item ?? {}) as Record<string, unknown>;
-    if (typeof id !== 'number' || typeof quote !== 'string' || typeof author !== 'string') continue;
+  for (const { id, quote, author } of items) {
+    if (typeof quote !== 'string' || typeof author !== 'string') continue;
     const text = quote.trim();
     const who = author.trim();
     const words = text.split(/\s+/).length;
     if (!who || words < MIN_WORDS || words > MAX_WORDS || seen.has(text)) continue;
     seen.add(text);
-    out.push({ id: `f${id}`, text, author: who });
+    out.push({ id, text, author: who });
   }
   const fixed = fixCase(out.map((q) => q.text));
   return out.map((q, i) => ({ ...q, text: fixed[i] }));
+}
+
+type Raw = Record<string, unknown> | null | undefined;
+
+// DummyJSON: { quotes: [{ id, quote, author }] }.
+export function parseFeed(json: unknown): FeedQuote[] {
+  const list = (json as { quotes?: unknown } | null)?.quotes;
+  if (!Array.isArray(list)) return [];
+  return keep((list as Raw[]).filter((i) => typeof i?.id === 'number').map((i) => ({ id: `f${i!.id}`, quote: i!.quote, author: i!.author })));
+}
+
+// ZenQuotes: [{ q, a }] with no id, so the id is a hash of the text and the same quote always gets the same one.
+// Its "Too many requests" notice arrives as a quote by "zenquotes.io", which is dropped.
+export function parseZenFeed(json: unknown): FeedQuote[] {
+  if (!Array.isArray(json)) return [];
+  return keep(
+    (json as Raw[])
+      .filter((i) => typeof i?.q === 'string' && i.a !== 'zenquotes.io')
+      .map((i) => ({ id: `z${hash((i!.q as string).trim())}`, quote: i!.q, author: i!.a })),
+  );
+}
+
+// FNV-1a, 32 bits, in base 36: short and stable.
+function hash(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
 }
 
 const WORD = /[A-Za-z][A-Za-z']*/g;

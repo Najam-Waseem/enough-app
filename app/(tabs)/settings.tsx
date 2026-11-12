@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { localDate } from '@/core/dates';
@@ -207,6 +207,8 @@ export default function Settings() {
         <Body>{info ? `${info.count} quotes. Last updated: ${when}.` : ' '}</Body>
         <Button label="Update quotes" variant="outline" onPress={() => update().catch(console.error)} />
         {note !== '' && <Body>{note}</Body>}
+        {/* ZenQuotes asks for this credit, with a link, when its free API is used. */}
+        <Button label="Some quotes are provided by ZenQuotes API" variant="text" onPress={() => void Linking.openURL('https://zenquotes.io/')} />
 
         {__DEV__ && (
           <>
