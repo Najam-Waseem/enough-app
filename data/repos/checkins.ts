@@ -14,3 +14,8 @@ export async function saveCheckin(date: string, kind: CheckinKind, text: string)
     await tx.runAsync('INSERT INTO checkins (date, kind, text) VALUES (?, ?, ?)', date, kind, text.trim().slice(0, CHECKIN_MAX));
   });
 }
+
+export async function deleteCheckin(date: string, kind: CheckinKind) {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM checkins WHERE date = ? AND kind = ?', date, kind);
+}
