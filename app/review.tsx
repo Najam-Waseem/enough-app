@@ -100,6 +100,6 @@ const styles = StyleSheet.create({
   list: { gap: space.md, paddingVertical: space.md },
   card: { borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.sm },
   line: { minHeight: touch.min, justifyContent: 'center' },
-  big: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  big: { fontFamily: fonts.card, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
 });

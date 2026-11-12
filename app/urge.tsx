@@ -87,9 +87,9 @@ export default function Urge() {
 
 const styles = StyleSheet.create({
   center: { flexGrow: 1, justifyContent: 'center', gap: space.lg },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
   count: { alignItems: 'center', marginTop: space.xl },
-  number: { fontFamily: fonts.serif, fontSize: type.quoteHero.size * 2, lineHeight: type.quoteHero.line * 2 },
+  number: { fontFamily: fonts.display, fontSize: type.quoteHero.size * 2, lineHeight: type.quoteHero.line * 2 },
   choices: { gap: space.sm },
 });

@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   spacer: { width: 48 },
   kind: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
   content: { gap: space.sm, paddingBottom: space.xl },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line, marginBottom: space.md },
   body: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   end: { marginTop: space.lg },

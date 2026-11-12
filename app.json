@@ -13,7 +13,7 @@
     "android": {
       "package": "com.najam.enough",
       "adaptiveIcon": {
-        "backgroundColor": "#F6F1E7",
+        "backgroundColor": "#5B3DF5",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -27,13 +27,13 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
-          "color": "#3F6246"
+          "color": "#5B3DF5"
         }
       ],
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F6F1E7",
+          "backgroundColor": "#5B3DF5",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 220
         }

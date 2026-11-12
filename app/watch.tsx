@@ -127,7 +127,7 @@ export default function Watch() {
 
 const styles = StyleSheet.create({
   player: { aspectRatio: 16 / 9, width: '100%', overflow: 'hidden', marginTop: space.md },
-  title: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  title: { fontFamily: fonts.card, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   flex: { flex: 1 },
 });

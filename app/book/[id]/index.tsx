@@ -55,7 +55,7 @@ export default function Book() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   list: { gap: space.sm, paddingTop: space.md },
 });

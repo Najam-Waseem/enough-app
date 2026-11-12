@@ -1,5 +1,6 @@
 # Usage: powershell -File tools/make-logo.ps1
-# Draws the Enough logo into assets/logo/: a serif "E" and a full stop. Colours from ui/tokens.ts, letter in Newsreader.
+# Draws the Enough logo into assets/logo/: a chunky "E" and a full stop, the sun of the morning field.
+# Daylight theme (12 Nov 2026): colours from ui/tokens.ts, letter in Bricolage Grotesque ExtraBold.
 Add-Type -AssemblyName System.Drawing
 $root = Join-Path $PSScriptRoot '..'
 $out = Join-Path $root 'assets\logo'
@@ -7,10 +8,10 @@ New-Item -ItemType Directory -Force $out | Out-Null
 Get-ChildItem $out -Filter 'concept-*' | Remove-Item
 
 function C($hex) { [System.Drawing.ColorTranslator]::FromHtml($hex) }
-$paper = C '#F6F1E7'; $ink = C '#2A2622'; $moss = C '#3F6246'; $night = C '#15130F'; $mossLight = C '#9CC3A0'; $bone = C '#E8E2D6'
+$violet = C '#5B3DF5'; $white = C '#FFFFFF'; $coral = C '#FF8F62'; $night = C '#1C1A3B'; $lime = C '#C8F560'
 
 $pfc = New-Object System.Drawing.Text.PrivateFontCollection
-$pfc.AddFontFile((Resolve-Path (Join-Path $root 'node_modules\@expo-google-fonts\newsreader\400Regular\Newsreader_400Regular.ttf')).Path)
+$pfc.AddFontFile((Resolve-Path (Join-Path $root 'node_modules\@expo-google-fonts\bricolage-grotesque\800ExtraBold\BricolageGrotesque_800ExtraBold.ttf')).Path)
 $serif = $pfc.Families[0]
 
 # The E outline, filled with the non-zero rule so overlapping contours do not punch holes (that caused the chipped corners before).
@@ -41,9 +42,9 @@ function Save-Png($name, $bg, $letter, $dotColour) {
   $b.Save("$out\$name.png", 'Png'); $g.Dispose(); $b.Dispose()
 }
 
-Save-Png 'icon'                 $paper $ink  $moss        # launcher icon, light
-Save-Png 'icon-dark'            $night $bone $mossLight   # launcher icon, dark
-Save-Png 'icon-foreground'      $null  $ink  $moss        # adaptive icon foreground, transparent
+Save-Png 'icon'                 $violet $white $coral     # launcher icon
+Save-Png 'icon-dark'            $night  $white $lime      # dark variant: the finished day
+Save-Png 'icon-foreground'      $null   $white $coral     # adaptive icon foreground, on the violet background in app.json
 Save-Png 'icon-monochrome'      $null  ([System.Drawing.Color]::Black) ([System.Drawing.Color]::Black)  # Android themed icon
 
 # Preview: rounded and circular masks at 400, 96 and 48 px.

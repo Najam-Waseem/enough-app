@@ -52,7 +52,7 @@ export default function Journal() {
 const styles = StyleSheet.create({
   top: { flexDirection: 'row' },
   content: { gap: space.lg, paddingVertical: space.lg },
-  prompt: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  prompt: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   input: {
     minHeight: touch.mainButton * 4,
     borderWidth: 1,

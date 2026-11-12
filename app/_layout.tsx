@@ -5,7 +5,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Newsreader_400Regular } from '@expo-google-fonts/newsreader';
-import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
+import { Figtree_400Regular, Figtree_700Bold } from '@expo-google-fonts/figtree';
 import { getDb } from '@/data/db';
 import { refreshQuoteFeed } from '@/data/quoteFeed';
 import { refreshNews } from '@/data/newsFeed';
@@ -25,8 +26,10 @@ export default function RootLayout() {
   // Registered under the family names in ui/tokens.ts.
   const [fontsLoaded] = useFonts({
     Newsreader: Newsreader_400Regular,
-    Inter: Inter_400Regular,
-    'Inter-SemiBold': Inter_600SemiBold,
+    Figtree: Figtree_400Regular,
+    'Figtree-Bold': Figtree_700Bold,
+    'Bricolage-ExtraBold': BricolageGrotesque_800ExtraBold,
+    'Bricolage-SemiBold': BricolageGrotesque_600SemiBold,
   });
   const [dbReady, setDbReady] = useState(false);
   const { locked, tryUnlock } = useAppLock();

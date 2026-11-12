@@ -60,7 +60,7 @@ export default function Checkin() {
 }
 
 const styles = StyleSheet.create({
-  prompt: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  prompt: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   input: {
     minHeight: touch.mainButton,
     borderWidth: 1,

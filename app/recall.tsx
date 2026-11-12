@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   count: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line },
   content: { gap: space.lg, paddingVertical: space.lg },
   label: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  cue: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  cue: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   input: {
     minHeight: touch.mainButton * 2,
     borderWidth: 1,
@@ -111,6 +111,6 @@ const styles = StyleSheet.create({
     lineHeight: type.ui.line,
   },
   answer: { borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.sm },
-  answerText: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  answerText: { fontFamily: fonts.card, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   rates: { flexDirection: 'row', gap: space.sm },
 });

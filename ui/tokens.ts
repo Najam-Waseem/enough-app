@@ -1,49 +1,65 @@
-// Source of truth for colour, type, spacing, radius and motion.
-// Palette name: Paper and Moss. Never hard-code these values in screens.
-// error: a muted clay for things that went wrong (never for streaks or progress). Checked 12 Nov 2026:
-// light #9A4A2F is 5.5:1 on bg, 5.8:1 on surface, 5.1:1 on surfaceVariant; dark #D9957D is 7.6, 7.1 and 6.4:1.
+// Source of truth for colour, type, spacing, radius and motion. Never hard-code these values in screens.
+// Palette name: Daylight (12 Nov 2026, replacing Paper and Moss). A day that visibly moves and ends: Today's sky card
+// takes the colour of the time of day and turns to night when the set is done. Every text pairing below was measured
+// that day: body and secondary text 4.7:1 or better on its own ground, in both schemes.
+// error is for things that went wrong, never for streaks or progress.
 
 export const colors = {
   light: {
-    bg: '#F6F1E7',
-    surface: '#FBF8F1',
-    surfaceVariant: '#EFE8DA',
-    text: '#2A2622',
-    text2: '#5E564C',
-    accent: '#3F6246',
+    bg: '#F3F4FB',
+    surface: '#FFFFFF',
+    surfaceVariant: '#E9EAF5',
+    text: '#16142B',
+    text2: '#565975',
+    accent: '#5B3DF5', // violet: actions, selection, links
     onAccent: '#FFFFFF',
-    outline: '#8A8173',
-    // used in the reference mocks, not in the original palette table
-    border: '#E4DCCB',
-    track: '#DDD3C0',
-    accentContainer: '#DCE6DA',
-    error: '#9A4A2F',
+    outline: '#8C8FAA',
+    border: '#E2E3F0',
+    track: '#E2E3F0',
+    accentContainer: '#ECE7FF',
+    go: '#14824F', // done ticks
+    error: '#B23A1E',
   },
   dark: {
-    bg: '#15130F',
-    surface: '#1D1A15',
-    surfaceVariant: '#26221C',
-    text: '#E8E2D6',
-    text2: '#B3AA9B',
-    accent: '#9CC3A0',
-    onAccent: '#10200F',
-    outline: '#7A7266',
-    border: '#2E2A23',
-    track: '#3A352C',
-    accentContainer: '#2B3A2D',
-    error: '#D9957D',
+    bg: '#100F1C',
+    surface: '#1B1A2C',
+    surfaceVariant: '#252438',
+    text: '#F3F2FB',
+    text2: '#ACABC4',
+    accent: '#A794FF',
+    onAccent: '#140F33',
+    outline: '#6F6E8A',
+    border: '#2A293F',
+    track: '#2E2D45',
+    accentContainer: '#2D2657',
+    go: '#5FD99A',
+    error: '#FF9C80',
   },
 } as const;
 
+// The sky card on Today, by time of day; the same in both schemes. ink is text on the field, ink2 its quieter text,
+// ring the progress stroke. Night is the finished day.
+export const fields = {
+  morning: { bg: '#FF8F62', ink: '#2B1007', ink2: '#5A2412', ring: '#2B1007', track: 'rgba(43,16,7,0.18)' },
+  day: { bg: '#4FC4FF', ink: '#04263A', ink2: '#0E4562', ring: '#04263A', track: 'rgba(4,38,58,0.18)' },
+  evening: { bg: '#5B3DF5', ink: '#FFFFFF', ink2: '#E4DDFF', ring: '#FFFFFF', track: 'rgba(255,255,255,0.25)' },
+  night: { bg: '#1C1A3B', ink: '#F3F2FB', ink2: '#B9B6DA', ring: '#C8F560', track: 'rgba(243,242,251,0.16)' },
+} as const;
+export type FieldName = keyof typeof fields;
+
 export const fonts = {
-  serif: 'Newsreader', // quotes and reader body
-  sans: 'Inter', // everything else
-  sansStrong: 'Inter-SemiBold', // buttons, labels that need weight 600
+  display: 'Bricolage-ExtraBold', // headings, the day's quote, big numbers
+  card: 'Bricolage-SemiBold', // several lines of display text in a list: saved quotes, headlines
+  serif: 'Newsreader', // the reading serif, only where the reader chose it
+  sans: 'Figtree', // interface and the reading sans
+  sansStrong: 'Figtree-Bold', // buttons, labels, row titles
 } as const;
 
 // sizes in sp, lineHeight in sp
 export const type = {
-  quoteHero: { size: 30, line: 38, family: 'serif' },
+  quoteHero: { size: 28, line: 34, family: 'display' },
+  quoteLong: { size: 22, line: 28, family: 'display' }, // a long quote on the sky card
+  stat: { size: 20, line: 26, family: 'display' }, // "2 of 6 done"
   readerBody: { size: 18, line: 29, family: 'serif', min: 15, max: 26 },
   ui: { size: 16, line: 24, family: 'sans' },
   label: { size: 14, line: 20, family: 'sans' },
@@ -52,8 +68,8 @@ export const type = {
 
 export const radius = {
   quoteCard: 28,
-  button: 16,
-  row: 16,
+  button: 28, // pills: half the main button height
+  row: 20,
   pill: 24,
 } as const;
 

@@ -124,7 +124,7 @@ export default function Onboarding() {
 const styles = StyleSheet.create({
   count: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   content: { gap: space.md, paddingVertical: space.lg },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line, marginBottom: space.sm },
   head: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line, marginTop: space.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   actions: { gap: space.xs },

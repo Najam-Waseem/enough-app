@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 type Props = {
@@ -10,8 +11,11 @@ type Props = {
   disabled?: boolean;
 };
 
+// Pills. primary: filled violet, the one main action. outline and pill: a violet ring. text: a quiet action.
+// Pressing sinks the button a little, unless the phone asks for less motion.
 export function Button({ label, onPress, variant = 'primary', flex, disabled }: Props) {
   const { c } = useTheme();
+  const still = useReduceMotion();
   const primary = variant === 'primary';
   const outlined = variant === 'outline' || variant === 'pill';
   return (
@@ -24,11 +28,11 @@ export function Button({ label, onPress, variant = 'primary', flex, disabled }: 
       style={({ pressed }) => [
         styles.base,
         variant === 'text' || variant === 'pill' ? styles.small : { minHeight: touch.mainButton },
-        variant === 'pill' && { borderRadius: radius.pill },
         primary && { backgroundColor: c.accent },
-        outlined && { borderWidth: 1.5, borderColor: c.accent },
+        outlined && { borderWidth: 2, borderColor: c.accent },
         flex && { flex: 1 },
-        (pressed || disabled) && { opacity: disabled ? 0.4 : 0.8 },
+        disabled && { opacity: 0.4 },
+        pressed && !disabled && (still ? { opacity: 0.75 } : { transform: [{ scale: 0.97 }], opacity: 0.9 }),
       ]}
     >
       <Text style={[styles.label, { color: primary ? c.onAccent : variant === 'text' ? c.text2 : c.accent }]}>{label}</Text>
@@ -37,7 +41,7 @@ export function Button({ label, onPress, variant = 'primary', flex, disabled }: 
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
+  base: { borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
   small: { minHeight: touch.min },
   label: { fontFamily: fonts.sansStrong, fontSize: type.ui.size, lineHeight: type.ui.line },
 });

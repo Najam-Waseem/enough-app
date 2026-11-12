@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   where: { flex: 1, textAlign: 'right', fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   content: { gap: space.lg, paddingVertical: space.lg },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.serif },
   hint: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   end: { marginTop: space.lg },

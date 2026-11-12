@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   list: { gap: space.sm, paddingBottom: space.xl },
   head: { fontFamily: fonts.sansStrong, fontSize: type.label.size, lineHeight: type.label.line, marginTop: space.md },
   card: { borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.sm },
-  text: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  text: { fontFamily: fonts.card, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
   note: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
   noteInput: {

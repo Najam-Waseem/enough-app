@@ -5,18 +5,19 @@ import { useTheme } from '@/hooks/useTheme';
 import { fonts, space, type } from '@/ui/tokens';
 
 // Edge-to-edge screen with an optional title. Pads for the status bar, and for the nav bar when `bottom`.
-export function Screen({ title, bottom, children }: { title?: string; bottom?: boolean; children?: ReactNode }) {
+// bg and ink: a screen that is one colour field (the night sky on Done) instead of the usual ground.
+export function Screen({ title, bottom, children, bg, ink }: { title?: string; bottom?: boolean; children?: ReactNode; bg?: string; ink?: string }) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <View
       style={[
         styles.root,
-        { backgroundColor: c.bg, paddingTop: insets.top + space.xl, paddingBottom: bottom ? insets.bottom + space.lg : 0 },
+        { backgroundColor: bg ?? c.bg, paddingTop: insets.top + space.xl, paddingBottom: bottom ? insets.bottom + space.lg : 0 },
       ]}
     >
       {title && (
-        <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
+        <Text accessibilityRole="header" style={[styles.title, { color: ink ?? c.text }]}>
           {title}
         </Text>
       )}
@@ -33,6 +34,6 @@ export function Body({ children, tone }: { children: ReactNode; tone?: 'error' }
 
 const styles = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: space.xl, gap: space.md },
-  title: { fontFamily: fonts.serif, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
+  title: { fontFamily: fonts.display, fontSize: type.quoteHero.size, lineHeight: type.quoteHero.line },
   body: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
 });

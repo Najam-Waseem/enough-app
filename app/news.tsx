@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   list: { gap: space.sm, paddingBottom: space.lg },
   card: { borderWidth: 1, borderRadius: radius.row, padding: space.lg, gap: space.sm, minHeight: touch.min },
   meta: { fontFamily: fonts.sans, fontSize: type.label.size, lineHeight: type.label.line },
-  title: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
+  title: { fontFamily: fonts.card, fontSize: type.readerBody.size, lineHeight: type.readerBody.line },
   snippet: { fontFamily: fonts.sans, fontSize: type.ui.size, lineHeight: type.ui.line },
-  end: { fontFamily: fonts.serif, fontSize: type.readerBody.size, lineHeight: type.readerBody.line, marginTop: space.lg, textAlign: 'center' },
+  end: { fontFamily: fonts.display, fontSize: type.readerBody.size, lineHeight: type.readerBody.line, marginTop: space.lg, textAlign: 'center' },
 });
