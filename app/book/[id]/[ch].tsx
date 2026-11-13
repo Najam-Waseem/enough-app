@@ -18,7 +18,9 @@ import { fonts, space, type } from '@/ui/tokens';
 // so the book opens on the same text even after the text size or font changes.
 export default function Chapter() {
   const { c } = useTheme();
-  const { id, ch } = useLocalSearchParams<{ id: string; ch: string }>();
+  // random=1: a random page from the Library. It opens at a random paragraph and never moves your saved place.
+  const { id, ch, random } = useLocalSearchParams<{ id: string; ch: string; random?: string }>();
+  const visit = random === '1';
   const index = Number(ch);
   const size = usePrefs((s) => s.prefs.readerSize);
   const font = fonts[usePrefs((s) => s.prefs.readerFont)];
@@ -36,10 +38,16 @@ export default function Chapter() {
   useEffect(() => {
     // The text is read from the app's files when the chapter opens, then your saved place is looked up.
     const load = bookTexts[id];
-    if (load) setText(load());
+    const loaded = load ? load() : null;
+    setText(loaded);
     tops.current = [];
     heights.current = [];
     highlightAnchors(id, 'book').then(setMarked).catch(console.error);
+    if (visit) {
+      const n = loaded?.chapters[index]?.paragraphs.length ?? 0;
+      restore.current = n > 0 ? { para: Math.floor(Math.random() * n), frac: 0 } : null;
+      return;
+    }
     loadPosition(id)
       .then((p) => {
         restore.current = p && p.chapter === index ? decodePlace(p.place) : null;
@@ -60,7 +68,9 @@ export default function Chapter() {
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     y.current = e.nativeEvent.contentOffset.y;
   };
-  const saveNow = () => void savePosition(id, index, place()).catch(console.error);
+  const saveNow = () => {
+    if (!visit) savePosition(id, index, place()).catch(console.error);
+  };
   const next = index + 1 < meta.chapters.length;
   // Scroll to the saved paragraph as soon as it has been laid out.
   const onParagraphLayout = (k: number, top: number, height: number) => {
@@ -105,7 +115,7 @@ export default function Chapter() {
         <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
           {chapter.title}
         </Text>
-        <Text style={[styles.hint, { color: c.text2 }]}>Tap a sentence to highlight it.</Text>
+        <Text style={[styles.hint, { color: c.text2 }]}>{visit ? 'A random page. ' : ''}Tap a sentence to highlight it.</Text>
         {chapter.paragraphs.map((p, k) => (
           <HighlightParagraph
             key={k}

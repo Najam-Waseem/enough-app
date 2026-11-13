@@ -21,6 +21,8 @@ Three states. Claude Code: don't change a Settled item without asking. Treat Def
 
 - Character and 3D (Najam, 13 Nov 2026, after the UI/UX research advised against a mascot): one character, the sun from the logo, on Today, the urge pause (it is the breathing circle) and Done. Its face follows the time of day (waking, bright, sleepy, asleep when the day is done) and never reacts to what you did: no praise, no nagging, no rewards. It is shaded as a sphere and bobs and blinks gently. 3D is kept small: step rows tip back under the thumb and quote cards turn over in 3D. Everything holds still with reduce motion. Drawn with react-native-svg; no new library. Scroll bars hidden on every scrolling screen.
 
+- Reduce motion and random page (13 Nov 2026): Settings has its own Reduce motion switch, on top of the phone's Remove animations setting (the research found Android does not always pass that on). The Library has "Open a random page": a random chapter of a random book at a random paragraph, which never moves your saved place.
+
 ## Default (my recommendation, not confirmed by research)
 
 - Storage: `expo-sqlite`. Confirm on a development build.

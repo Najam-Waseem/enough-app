@@ -22,7 +22,7 @@ export type BackupTable = keyof typeof BACKUP_TABLES;
 export const TABLE_ORDER = Object.keys(BACKUP_TABLES) as BackupTable[]; // srs_cards before reviews
 
 // Only these preference keys travel with a backup; internal markers stay out.
-export const BACKUP_SETTING_KEYS = ['deck_size', 'recall_cap', 'curated_share', 'reminder_minutes', 'theme', 'reader_size', 'onboarded', 'swap_from', 'reading_wpm', 'news_on', 'reader_font', 'watch_on'] as const;
+export const BACKUP_SETTING_KEYS = ['deck_size', 'recall_cap', 'curated_share', 'reminder_minutes', 'theme', 'reader_size', 'onboarded', 'swap_from', 'reading_wpm', 'news_on', 'reader_font', 'watch_on', 'reduce_motion'] as const;
 
 export type Backup = {
   app: 'enough';

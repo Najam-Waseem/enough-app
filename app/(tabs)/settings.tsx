@@ -190,6 +190,13 @@ export default function Settings() {
         </View>
         <Body>One video a day, 15 to 20 minutes, from ten channels on Stoicism, history and living well. It plays here, nothing plays on its own, and there is no next video.</Body>
 
+        <Text style={head}>Reduce motion</Text>
+        <View style={styles.chips}>
+          <Chip label="Off" on={!prefs.reduceMotion} onPress={() => void setPref('reduceMotion', false)} />
+          <Chip label="On" on={prefs.reduceMotion} onPress={() => void setPref('reduceMotion', true)} />
+        </View>
+        <Body>Stops the moving sun, the breathing circle's movement, the card turns and the fades. Your phone's own Remove animations setting does the same.</Body>
+
         <Text style={head}>App lock</Text>
         <View style={styles.chips}>
           <Chip label="Off" on={!prefs.lock} onPress={() => void setLock(false).catch(console.error)} />

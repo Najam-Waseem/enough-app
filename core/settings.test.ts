@@ -47,7 +47,7 @@ describe('parsePrefs', () => {
   });
 
   it('reads stored values', () => {
-    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', reader_font: 'sans', onboarded: '1', swap_from: '1320', reading_wpm: '240', app_lock: '1', news_on: '1', watch_on: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, readerFont: 'sans', onboarded: true, swapFrom: 1320, wpm: 240, lock: true, newsOn: true, watchOn: true });
+    expect(parsePrefs({ reminder_minutes: '1080', theme: 'dark', reader_size: '22', reader_font: 'sans', onboarded: '1', swap_from: '1320', reading_wpm: '240', app_lock: '1', news_on: '1', watch_on: '1', reduce_motion: '1' })).toEqual({ reminder: 1080, theme: 'dark', readerSize: 22, readerFont: 'sans', onboarded: true, swapFrom: 1320, wpm: 240, lock: true, newsOn: true, watchOn: true, reduceMotion: true });
   });
 
   it('ignores values it does not offer', () => {

@@ -7,6 +7,7 @@ import { allPositions, type Position } from '@/data/repos/library';
 import { minutesFor } from '@/core/readingSpeed';
 import { usePrefs } from '@/store/prefs';
 import { Body, Screen } from '@/ui/components/Screen';
+import { Button } from '@/ui/components/Button';
 import { fonts, radius, space, touch, type } from '@/ui/tokens';
 
 // Public-domain books you can read on the phone. Tapping one opens it where you stopped.
@@ -24,6 +25,15 @@ export default function Library() {
     <Screen title="Library">
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
         <Body>Public-domain books, stored on your phone.</Body>
+        {/* An easy way in: a random chapter of a random book, opened at a random paragraph. Your saved places stay put. */}
+        <Button
+          label="Open a random page"
+          variant="outline"
+          onPress={() => {
+            const b = library.books[Math.floor(Math.random() * library.books.length)];
+            router.push(`/book/${b.id}/${Math.floor(Math.random() * b.chapters.length)}?random=1` as Href);
+          }}
+        />
         {library.books.map((b) => {
           const pos = positions[b.id];
           const where = pos ? b.chapters[pos.chapter]?.title : null;
