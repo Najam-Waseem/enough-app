@@ -14,7 +14,7 @@ export default function Checkin() {
   const { c } = useTheme();
   const { kind: raw, date: given } = useLocalSearchParams<{ kind: string; date?: string }>();
   const kind: CheckinKind = raw === 'evening' ? 'evening' : 'morning';
-  const date = given && /^d{4}-d{2}-d{2}$/.test(given) ? given : checkinDate();
+  const date = given && /^\d{4}-\d{2}-\d{2}$/.test(given) ? given : checkinDate();
   const [text, setText] = useState('');
   const [exists, setExists] = useState(false);
 
