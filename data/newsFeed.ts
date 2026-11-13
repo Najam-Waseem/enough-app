@@ -1,5 +1,5 @@
 import { FEEDS, NEWS_STALE_MS, parseRss } from '@/core/news';
-import { getDb } from './db';
+import { exclusive, getDb } from './db';
 
 // The news fetcher (v1.2), one of the app's two network uses. It runs when the app opens, at most every 12 hours,
 // asks each feed only for what changed (ETag, Last-Modified) and stores the items, so the edition works offline.
@@ -33,15 +33,15 @@ export async function refreshNews(force = false): Promise<number | null> {
       if (f.etag) headers['If-None-Match'] = f.etag;
       if (f.last_modified) headers['If-Modified-Since'] = f.last_modified;
       const res = await fetch(f.url, { headers, signal: ctl.signal });
-      reached++;
       if (res.status === 304) {
         await db.runAsync('UPDATE feeds SET fetched_at = ? WHERE id = ?', Date.now(), f.id);
+        reached++;
         continue;
       }
       if (!res.ok) continue;
       const items = parseRss(await res.text());
       const now = Date.now();
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         for (const i of items) {
           const r = await tx.runAsync(
             'INSERT OR IGNORE INTO digest_items (id, feed_id, title, link, snippet, published_at, fetched_at) VALUES (?,?,?,?,?,?,?)',
@@ -51,6 +51,7 @@ export async function refreshNews(force = false): Promise<number | null> {
         }
         await tx.runAsync('UPDATE feeds SET etag = ?, last_modified = ?, fetched_at = ? WHERE id = ?', res.headers.get('etag'), res.headers.get('last-modified'), now, f.id);
       });
+      reached++; // counted only once saved, so a failed save is tried again next time
     } catch {
       // offline, timed out or a bad feed: the others still count, and stored items keep working
     } finally {

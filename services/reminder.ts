@@ -3,7 +3,7 @@ import { REMINDER_OFF } from '@/core/settings';
 
 const CHANNEL = 'daily';
 
-// Show a reminder even while Enough is open, so "Send a test reminder" is visible where you tapped it.
+// Show the daily reminder even if it fires while Enough is open.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
 });
@@ -27,13 +27,3 @@ export async function setReminder(minutes: number): Promise<'off' | 'on' | 'deni
   return 'on';
 }
 
-// Sends one reminder in five seconds, to check that notifications reach you on this phone.
-// It does not touch the daily reminder.
-export async function sendTestReminder(): Promise<'sent' | 'denied'> {
-  if (!(await allowed())) return 'denied';
-  await Notifications.scheduleNotificationAsync({
-    content: { title: 'Enough', body: 'This is a test. Your daily reminder looks like this.' },
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5, channelId: CHANNEL },
-  });
-  return 'sent';
-}

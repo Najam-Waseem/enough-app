@@ -1,5 +1,5 @@
 import { compileEdition, NEWS_FRESH_MS, type StoredItem } from '@/core/news';
-import { getDb } from '../db';
+import { exclusive, getDb } from '../db';
 
 type Row = { id: string; feed_id: string; source: string; topic: 'ai' | 'economy'; title: string; link: string; snippet: string | null; published_at: number | null; fetched_at: number };
 const toItem = (r: Row): StoredItem => ({
@@ -19,7 +19,7 @@ export async function editionFor(date: string): Promise<StoredItem[]> {
   const shown = await db.getAllAsync<{ item_id: string }>('SELECT item_id FROM news_editions');
   const edition = compileEdition(recent.map(toItem), new Set(shown.map((s) => s.item_id)), now);
   if (edition.length === 0) return [];
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     for (const [i, item] of edition.entries())
       await tx.runAsync('INSERT OR IGNORE INTO news_editions (date, item_id, position) VALUES (?, ?, ?)', date, item.id, i);
   });

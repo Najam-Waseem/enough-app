@@ -1,4 +1,4 @@
-import { getDb } from '../db';
+import { exclusive, getDb } from '../db';
 import { createCard } from './srs';
 
 export type SavedQuote = { id: string; text: string; author: string; work_id: string | null; status: string; note?: string | null };
@@ -24,7 +24,7 @@ export async function savedQuoteIds(): Promise<string[]> {
 // Saving a quote also puts it on the recall ladder. Saving twice does nothing.
 export async function saveQuote(quoteId: string, date: string) {
   const db = await getDb();
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     const have = await tx.getFirstAsync("SELECT 1 FROM saved WHERE ref_type = 'quote' AND ref_id = ?", quoteId);
     if (have) return;
     await tx.runAsync("INSERT INTO saved (ref_type, ref_id, created_at) VALUES ('quote', ?, ?)", quoteId, Date.now());
@@ -51,7 +51,7 @@ export async function highlightAnchors(refId: string, source: HighlightSource = 
 export async function toggleHighlight(refId: string, anchor: string, text: string, date: string, source: HighlightSource = 'read'): Promise<boolean> {
   const db = await getDb();
   let on = false;
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     const row = await tx.getFirstAsync<{ id: number }>(
       'SELECT id FROM highlights WHERE ref_type = ? AND ref_id = ? AND anchor = ?', source, refId, anchor,
     );

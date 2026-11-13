@@ -13,7 +13,7 @@ import { backupFileName, parseBackup } from '@/core/backup';
 import { exportBackup, restoreBackup } from '@/data/exportImport';
 import { readBackupFile, saveBackupFile } from '@/services/backupFile';
 import { changePref, loadPrefsIntoStore } from '@/services/prefs';
-import { sendTestReminder } from '@/services/reminder';
+
 import { DEFAULT_WPM } from '@/core/readingSpeed';
 import { canLock, unlock } from '@/services/appLock';
 import { refreshNews } from '@/data/newsFeed';
@@ -60,19 +60,11 @@ export default function Settings() {
   };
   const setNews = async (on: boolean) => {
     await changePref('newsOn', on);
-    if (on) refreshNews().catch(() => {}); // the first edition can be ready by the time you look at Today
+    if (on) refreshNews(true).catch(() => {}); // the first edition can be ready by the time you look at Today
   };
   const setWatch = async (on: boolean) => {
     await changePref('watchOn', on);
-    if (on) refreshVideos().catch(() => {});
-  };
-  const testReminder = async () => {
-    try {
-      setReminderNote((await sendTestReminder()) === 'sent' ? { text: 'A test reminder will arrive in a few seconds.' } : { text: NOTIFICATIONS_OFF, error: true });
-    } catch (e) {
-      console.error(e);
-      setReminderNote({ text: "The test reminder couldn't be sent.", error: true });
-    }
+    if (on) refreshVideos(true).catch(() => {});
   };
   const exportIt = async () => {
     try {
@@ -140,7 +132,6 @@ export default function Settings() {
             <Chip key={m} label={reminderLabel(m)} on={prefs.reminder === m} onPress={() => void setPref('reminder', m)} />
           ))}
         </View>
-        <Button label="Send a test reminder" variant="outline" onPress={() => void testReminder()} />
         {reminderNote.text !== '' && <Body tone={reminderNote.error ? 'error' : undefined}>{reminderNote.text}</Body>}
 
         <Text style={head}>Late-night swap</Text>

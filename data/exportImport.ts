@@ -1,5 +1,5 @@
 import { BACKUP_SETTING_KEYS, BACKUP_TABLES, buildBackup, countRows, TABLE_ORDER, type Backup, type BackupTable, type Row } from '@/core/backup';
-import { getDb } from './db';
+import { exclusive, getDb } from './db';
 
 export async function exportBackup(): Promise<Backup> {
   const db = await getDb();
@@ -23,7 +23,7 @@ export async function restoreBackup(b: Backup): Promise<{ ok: true; added: numbe
     const row = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${t}`);
     if ((row?.n ?? 0) > 0) return { ok: false, reason: 'This phone already has your data. A backup can only be restored into a fresh install, so nothing is overwritten.' };
   }
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     for (const t of TABLE_ORDER) {
       const cols = BACKUP_TABLES[t];
       for (const r of b.tables[t]) {

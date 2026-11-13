@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { applyRating, nextDue, type Rating } from '@/core/recallLadder';
-import { getDb } from '../db';
+import { exclusive, getDb } from '../db';
 
 export type CardRef = { id: number; due: string };
 export type CardView = { id: number; step: number; cue: string; answer: string };
@@ -52,7 +52,7 @@ export async function cardViews(ids: number[]): Promise<CardView[]> {
 export async function rateCard(card: { id: number; step: number }, rating: Rating, date: string, recallText: string) {
   const { step, due } = applyRating(card.step, rating, date);
   const db = await getDb();
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     await tx.runAsync(
       'INSERT INTO reviews (srs_card_id, ts, rating, recall_text) VALUES (?, ?, ?, ?)',
       card.id, Date.now(), rating, recallText || null,

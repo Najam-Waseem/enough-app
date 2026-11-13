@@ -1,5 +1,5 @@
 import { parseFeed, parseZenFeed, type FeedQuote } from '@/core/quoteFeed';
-import { getDb } from './db';
+import { exclusive, getDb } from './db';
 
 // Two free public feeds, so the library keeps growing if one changes or goes away. Both show as Unverified.
 // ZenQuotes asks for attribution with a link when used without a key; Settings shows it under Quote library.
@@ -41,8 +41,7 @@ export async function refreshQuoteFeed(force = false): Promise<number | null> {
   for (const s of SOURCES) {
     const quotes = s.parse(await fetchJson(s.url));
     if (quotes.length === 0) continue;
-    reached++;
-    await db.withExclusiveTransactionAsync(async (tx) => {
+    await exclusive(db, async (tx) => {
       for (const q of quotes) {
         const r = await tx.runAsync(
           `INSERT INTO quotes (id, text, author, work_id, locator, translator, edition_year, categories, status, verified_against, license)
@@ -53,6 +52,7 @@ export async function refreshQuoteFeed(force = false): Promise<number | null> {
         added += r.changes;
       }
     });
+    reached++;
   }
   if (reached === 0) return null; // the saved library keeps working
   await db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', FETCHED_KEY, String(Date.now()));

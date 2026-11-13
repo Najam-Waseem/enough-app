@@ -1,4 +1,4 @@
-import { getDb } from '../db';
+import { exclusive, getDb } from '../db';
 
 export type ItemKind = 'quote_shown' | 'read_done' | 'deck_done' | 'recall_done' | 'news_done';
 
@@ -20,7 +20,7 @@ export async function itemsOn(date: string): Promise<{ kind: ItemKind; ref_id: s
 // Logs an item. Finishing a deck or a read completes the day (the low bar in docs/decisions.md).
 export async function logItem(date: string, kind: ItemKind, refId: string, minutes = 0) {
   const db = await getDb();
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     const res = await tx.runAsync(
       'INSERT OR IGNORE INTO session_items (date, kind, ref_id, ts) VALUES (?,?,?,?)',
       date, kind, refId, Date.now(),
@@ -46,7 +46,7 @@ export async function completedDates(): Promise<string[]> {
 // Never touches reviews, which are kept forever.
 export async function resetHistory() {
   const db = await getDb();
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     await tx.runAsync('DELETE FROM session_items');
     await tx.runAsync('DELETE FROM sessions');
   });

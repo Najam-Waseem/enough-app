@@ -1,5 +1,5 @@
 import { CHANNELS, parseYouTubeFeed, VIDEO_STALE_MS } from '@/core/video';
-import { getDb } from './db';
+import { exclusive, getDb } from './db';
 
 // The video fetcher, one of the app's network uses (Najam, 12 Nov 2026). Runs when the app opens, at most every
 // 12 hours, and stores what it finds so the Watch row works from the cache.
@@ -37,9 +37,8 @@ export async function refreshVideos(force = false): Promise<number | null> {
       let xml: string | null = null;
       for (const url of feedUrls(ch.id)) if (!xml) xml = await fetchText(url);
       if (!xml) continue;
-      reached++;
       const now = Date.now();
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         for (const v of parseYouTubeFeed(xml!)) {
           const r = await tx.runAsync(
             'INSERT OR IGNORE INTO videos (id, channel_id, title, published_at, fetched_at) VALUES (?, ?, ?, ?, ?)',
@@ -48,6 +47,7 @@ export async function refreshVideos(force = false): Promise<number | null> {
           added += r.changes;
         }
       });
+      reached++; // counted only once saved, so a failed save is tried again next time
     } catch {
       // offline or a bad feed: the other channels still count, and stored videos keep working
     }

@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
+import { exclusive } from './db';
 import { fixCase } from '@/core/quoteFeed';
 import quoteSeed from '../content/quotes.seed.json';
 import modernSeed from '../content/quotes.modern.json';
@@ -11,7 +12,7 @@ import promptSeed from '../content/prompts.seed.json';
 
 // Safe on every launch. Quotes follow the bundled files; reads and prompts are insert-or-ignore.
 export async function seedContent(db: SQLiteDatabase) {
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     for (const q of [...quoteSeed.quotes, ...modernSeed.quotes, ...attributedSeed.quotes, ...historicalSeed.quotes]) {
       // Hand-picked quotes follow the bundled files, so a corrected quote reaches phones that already have it.
       await tx.runAsync(
@@ -59,7 +60,7 @@ export async function fixFeedCase(db: SQLiteDatabase) {
   if (await db.getFirstAsync("SELECT 1 FROM settings WHERE key = 'feed_case_v1'")) return;
   const rows = await db.getAllAsync<{ id: string; text: string }>(`SELECT id, text FROM quotes WHERE categories LIKE '%"feed"%'`);
   const fixed = fixCase(rows.map((r) => r.text));
-  await db.withExclusiveTransactionAsync(async (tx) => {
+  await exclusive(db, async (tx) => {
     for (let i = 0; i < rows.length; i++)
       if (fixed[i] !== rows[i].text) await tx.runAsync('UPDATE quotes SET text = ? WHERE id = ?', fixed[i], rows[i].id);
     await tx.runAsync("INSERT OR REPLACE INTO settings (key, value) VALUES ('feed_case_v1', '1')");
